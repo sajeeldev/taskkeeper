@@ -29,17 +29,17 @@ Check: build passes, nav and footer look like the design at 1440, 768 and 390px.
 
 Goal: the home page matches the design, driven by content files.
 
-- [ ] `content/services.ts`, `content/pricing.ts`, `content/faq.ts`
-- [ ] Hero with the live board (`components/LiveBoard`, client)
-- [ ] Facts marquee
-- [ ] Handover section ("You keep" / "We take on")
-- [ ] Services bento (`components/ServiceBento`), each card linking to its service page
-- [ ] Plan builder (`components/PlanBuilder`, client): results open Cal.com, WhatsApp or email with the chosen services
-- [ ] How it works steps
-- [ ] Hours section (`components/HoursTimeline`, client): London and Karachi photos as pre-sized WebP
-- [ ] Pricing preview (`components/PricingPlans`)
-- [ ] FAQ (`components/Faq`), plain `<details>`, no JavaScript
-- [ ] Closing CTA (`components/Cta`)
+- [x] `content/services.ts`, `content/pricing.ts`, `content/faq.ts`
+- [x] Hero with the live board (`components/LiveBoard`, client)
+- [x] Facts marquee
+- [x] Handover section ("You keep" / "We take on")
+- [x] Services bento (`components/ServiceBento`), each card linking to its service page
+- [x] Plan builder (`components/PlanBuilder`, client): results open Cal.com, WhatsApp or email with the chosen services
+- [x] How it works steps
+- [x] Hours section (`components/HoursTimeline`, client): London and Karachi photos as pre-sized WebP
+- [x] Pricing preview (`components/PricingPlans`)
+- [x] FAQ (`components/Faq`), plain `<details>`, no JavaScript
+- [x] Closing CTA (`components/Cta`)
 
 Check: side-by-side with the design at three sizes, keyboard use, reduced motion, no sideways scroll.
 

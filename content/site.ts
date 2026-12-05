@@ -1,4 +1,6 @@
-// Site-wide details. Edit here; nav, footer and (later) pages read from this file.
+// Site-wide details. Edit here; nav, footer and pages read from this file.
+
+import { services } from "./services";
 
 type Link = { label: string; href: string };
 
@@ -30,14 +32,7 @@ export const site = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] as Link[],
-  // shortcut: names and slugs only; Phase 2's content/services.ts becomes the source.
-  services: [
-    { label: "Sales Outsourcing", href: "/services/sales-outsourcing" },
-    { label: "Lead Generation", href: "/services/lead-generation" },
-    { label: "Appointment Setting", href: "/services/appointment-setting" },
-    { label: "Customer Support", href: "/services/customer-support" },
-    { label: "Virtual Assistance", href: "/services/virtual-assistance" },
-  ] as Link[],
+  services: services.map((s) => ({ label: s.name, href: `/services/${s.slug}` })) as Link[],
   company: [
     { label: "How it works", href: "/how-it-works" },
     { label: "Pricing", href: "/pricing" },

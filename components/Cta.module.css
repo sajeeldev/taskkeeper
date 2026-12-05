@@ -1,0 +1,80 @@
+.cta {
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+.cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -520px;
+  width: 1400px;
+  height: 900px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(31, 91, 255, 0.55),
+    rgba(34, 180, 94, 0.12) 60%,
+    transparent
+  );
+}
+.cta h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+.cta h2 em {
+  background: linear-gradient(100deg, #3ee07f, #a9f7c8 55%, #3ee07f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cta :global(.lead) {
+  margin: 24px auto 0;
+}
+.contact {
+  margin-top: clamp(56px, 7vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--nline);
+  border-radius: var(--r-lg);
+  background: rgba(6, 10, 22, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-align: left;
+}
+.contact > * {
+  padding: 24px 28px;
+  border-left: 1px solid var(--nline);
+}
+.contact > :first-child {
+  border-left: 0;
+}
+.contact small {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--nmuted);
+  margin-bottom: 6px;
+}
+.contact a,
+.contact span {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.contact a:hover {
+  color: var(--green-hi);
+}
+
+@media (max-width: 1020px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+  .contact > * {
+    border-left: 0;
+    border-top: 1px solid var(--nline);
+  }
+  .contact > :first-child {
+    border-top: 0;
+  }
+}

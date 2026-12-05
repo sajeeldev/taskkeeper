@@ -25,10 +25,17 @@ export function teamTime(date: Date, hours: Hours, teamTimeZone: string) {
       : h >= hours.close
         ? "tomorrow"
         : "today";
+  const ukMinutes = h * 60 + Number(uk.minute);
+  const teamMinutes = Number(team.hour) * 60 + Number(team.minute);
   return {
     uk: `${uk.hour}:${uk.minute}`,
     team: `${team.hour}:${team.minute}`,
     open,
+    next,
+    /** Minutes since midnight in the UK, for the hours timeline. */
+    ukMinutes,
+    /** Team clock minus UK clock, in hours (5 in UK winter, 4 in summer for Karachi). */
+    offset: ((((teamMinutes - ukMinutes) % 1440) + 1440) % 1440) / 60,
     status: open ? "We’re at our desks right now" : `We’re back at ${hours.open}am UK time ${next}`,
   };
 }
