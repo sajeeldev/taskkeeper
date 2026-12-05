@@ -1,0 +1,26 @@
+[
+ {
+  "file": "assets/london.jpg",
+  "title": "City of London skyline 27.12.2019",
+  "creator": "QuintusPetillius",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=85303462"
+ },
+ {
+  "file": "assets/london-wide.jpg",
+  "title": "City of London Skyline from Canary Wharf - Sept 2008",
+  "creator": "Diliff",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=4675911"
+ },
+ {
+  "file": "assets/karachi.jpg",
+  "title": "Karachi Skyline",
+  "creator": "Ktownboy103",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=174898053"
+ }
+]

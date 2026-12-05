@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Design references and docs, not app code:
+    "design/**",
+    "docs/**",
   ]),
 ]);
 
