@@ -1,4 +1,5 @@
 import { Arrow } from "./icons";
+import JsonLd from "./JsonLd";
 import { site } from "@/content/site";
 import type { Qa } from "@/content/faq";
 import styles from "./Faq.module.css";
@@ -33,6 +34,17 @@ export default function Faq({ items }: { items: Qa[] }) {
           ))}
         </div>
       </div>
+      {/* Built from the same items as the accordion, so it always matches the visible text. */}
+      <JsonLd
+        data={{
+          "@type": "FAQPage",
+          mainEntity: items.map((x) => ({
+            "@type": "Question",
+            name: x.q,
+            acceptedAnswer: { "@type": "Answer", text: x.a },
+          })),
+        }}
+      />
     </section>
   );
 }

@@ -6,6 +6,7 @@ const description = "The terms that apply to using the Taskkeeper website and se
 export const metadata: Metadata = {
   title: "Terms",
   description,
+  alternates: { canonical: "/terms" },
 };
 
 export default function Terms() {

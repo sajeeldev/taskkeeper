@@ -6,6 +6,7 @@ const description = "How Taskkeeper collects, uses and protects personal data.";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description,
+  alternates: { canonical: "/privacy" },
 };
 
 export default function Privacy() {

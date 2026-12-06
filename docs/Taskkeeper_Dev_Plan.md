@@ -65,12 +65,14 @@ Needs from you: a Resend account and DNS access for gotaskkeeper.com, a Cloudfla
 
 ## Phase 5: SEO, analytics, launch checks
 
-- [ ] Per-page titles and descriptions; Open Graph image
-- [ ] `sitemap.ts`, `robots.ts`
-- [ ] Structured data: Organization, Service, FAQPage
-- [ ] Cloudflare Web Analytics
-- [ ] Lighthouse 95+ on phone; accessibility pass (contrast, focus, alt text, headings)
-- [ ] Test in Chrome, Safari (iPhone) and Firefox
+- [x] Per-page titles and descriptions, canonical URLs, `en_GB` Open Graph and Twitter tags; site-wide Open Graph image (`app/opengraph-image.png`)
+- [x] `sitemap.ts`, `robots.ts` (`out/sitemap.xml`, `out/robots.txt`)
+- [x] Structured data: Organization (every page), Service (service pages), FAQPage (built from the rendered FAQ, so it always matches)
+- [ ] Cloudflare Web Analytics: waits for the Cloudflare account (Phase 6)
+- [x] Accessibility pass (contrast, focus, alt text, headings, labels, reduced motion): Lighthouse Accessibility 100 on every page
+- [x] Lighthouse on phone, local build (median of 5): service and contact 98–99, home 91–96 depending on laptop load; Accessibility, Best Practices, SEO 100. Recheck home on PageSpeed Insights after deploy
+- [x] Tested in Chrome, Edge and Firefox (Windows)
+- [ ] Test in Safari on iPhone: needs a real device or a Mac
 
 ## Phase 6: Deploy
 

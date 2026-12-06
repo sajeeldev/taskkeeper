@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import LiveBoard from "@/components/LiveBoard";
 import Logo from "@/components/Logo";
@@ -15,6 +16,8 @@ import { facts, youKeep, weTake } from "@/content/home";
 import { faq } from "@/content/faq";
 import { site } from "@/content/site";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 

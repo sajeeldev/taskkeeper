@@ -9,7 +9,11 @@ import { howItWorks as c } from "@/content/pages";
 import { site } from "@/content/site";
 import styles from "@/app/inner.module.css";
 
-export const metadata: Metadata = { title: { absolute: c.title }, description: c.description };
+export const metadata: Metadata = {
+  title: { absolute: c.title },
+  description: c.description,
+  alternates: { canonical: "/how-it-works" },
+};
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 

@@ -4,7 +4,11 @@ import Cta from "@/components/Cta";
 import { about as c } from "@/content/pages";
 import styles from "@/app/inner.module.css";
 
-export const metadata: Metadata = { title: { absolute: c.title }, description: c.description };
+export const metadata: Metadata = {
+  title: { absolute: c.title },
+  description: c.description,
+  alternates: { canonical: "/about" },
+};
 
 export default function About() {
   return (

@@ -7,7 +7,11 @@ import { pricingFaq } from "@/content/faq";
 import { pricing as c } from "@/content/pages";
 import styles from "@/app/inner.module.css";
 
-export const metadata: Metadata = { title: { absolute: c.title }, description: c.description };
+export const metadata: Metadata = {
+  title: { absolute: c.title },
+  description: c.description,
+  alternates: { canonical: "/pricing" },
+};
 
 export default function Pricing() {
   return (

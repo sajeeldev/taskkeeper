@@ -6,6 +6,7 @@ import { ServiceViz } from "@/components/ServiceBento";
 import Steps from "@/components/Steps";
 import Faq from "@/components/Faq";
 import Cta from "@/components/Cta";
+import JsonLd from "@/components/JsonLd";
 import { Arrow, Tick } from "@/components/icons";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
@@ -21,7 +22,13 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const s = services.find((x) => x.slug === slug);
-  return s ? { title: { absolute: s.page.title }, description: s.page.description } : {};
+  return s
+    ? {
+        title: { absolute: s.page.title },
+        description: s.page.description,
+        alternates: { canonical: `/services/${s.slug}` },
+      }
+    : {};
 }
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
@@ -135,6 +142,22 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       </section>
 
       <Cta />
+      {/* No offers/price until prices are confirmed. */}
+      <JsonLd
+        data={{
+          "@type": "Service",
+          name: s.name,
+          serviceType: s.name,
+          description: p.description,
+          url: `${site.url}/services/${s.slug}`,
+          provider: {
+            "@type": "Organization",
+            "@id": `${site.url}/#organization`,
+            name: site.name,
+          },
+          areaServed: { "@type": "Country", name: "United Kingdom" },
+        }}
+      />
     </>
   );
 }

@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import { site } from "@/content/site";
 import styles from "@/app/inner.module.css";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
 
 // Static export writes this to out/404.html, which Cloudflare Pages serves for unknown paths.
 export default function NotFound() {

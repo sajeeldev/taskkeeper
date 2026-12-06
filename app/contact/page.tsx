@@ -7,7 +7,11 @@ import { contact as c } from "@/content/pages";
 import { site, whatsappUrl } from "@/content/site";
 import styles from "@/app/inner.module.css";
 
-export const metadata: Metadata = { title: { absolute: c.title }, description: c.description };
+export const metadata: Metadata = {
+  title: { absolute: c.title },
+  description: c.description,
+  alternates: { canonical: "/contact" },
+};
 
 export default function Contact() {
   const whatsapp = whatsappUrl("Hi Taskkeeper, I’d like to talk about outsourcing some tasks.");

@@ -3,6 +3,7 @@ import { Geist, Instrument_Serif } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import JsonLd from "@/components/JsonLd";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -23,6 +24,10 @@ export const metadata: Metadata = {
   },
   description:
     "Lead generation, appointment setting, customer support and virtual assistants for UK businesses. Working UK hours, at a fraction of the cost of hiring.",
+  // Pages set only title, description and alternates.canonical; og/twitter title, description
+  // and url follow from those, and the image comes from app/opengraph-image.tsx.
+  openGraph: { siteName: site.name, locale: "en_GB", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,6 +48,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Reveal />
+        {/* Phone, address and social profiles are added here once they exist (no placeholders). */}
+        <JsonLd
+          data={{
+            "@type": "Organization",
+            "@id": `${site.url}/#organization`,
+            name: site.name,
+            url: site.url,
+            logo: `${site.url}/logo.svg`,
+            slogan: site.tagline,
+            description: site.summary,
+            email: site.email,
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              email: site.email,
+              areaServed: "GB",
+              availableLanguage: "English",
+            },
+          }}
+        />
       </body>
     </html>
   );

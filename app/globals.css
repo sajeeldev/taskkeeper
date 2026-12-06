@@ -317,8 +317,19 @@ h3 {
   opacity: 1;
   transform: none;
 }
-[data-hero] [data-rv] {
-  transition-duration: 1s;
+/* Hero text animates in with CSS on first paint instead of waiting for JS (keeps LCP fast). */
+.js [data-hero] [data-rv] {
+  opacity: 1;
+  transform: none;
+  animation: rv-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+/* 0.01, not 0: Chrome skips fully transparent text as an LCP candidate. */
+@keyframes rv-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(26px);
+  }
 }
 
 @media (max-width: 1020px) {

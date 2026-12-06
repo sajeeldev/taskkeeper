@@ -6,6 +6,7 @@ const description = "The cookies the Taskkeeper website uses and how to control 
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description,
+  alternates: { canonical: "/cookies" },
 };
 
 export default function Cookies() {

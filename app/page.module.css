@@ -146,7 +146,7 @@
   line-height: 1.22;
 }
 :global(.js) .say span {
-  color: #c3cadb;
+  color: #6b7489;
   transition: color 0.35s;
 }
 :global(.js) .say span:global(.on) {

@@ -50,6 +50,8 @@
 }
 .eyebrow a {
   color: var(--ntext);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .eyebrow a:hover {
   color: var(--green-hi);
