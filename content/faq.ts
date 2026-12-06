@@ -28,3 +28,14 @@ export const faq: Qa[] = [
     a: "Yes. Scale up or down from month to month.",
   },
 ];
+
+/** /pricing FAQ (copy deck section 4). */
+export const pricingFaq: Qa[] = [
+  { q: "Are there setup fees?", a: "[None / £X: confirm]" },
+  {
+    q: "Do prices include VAT?",
+    a: "[State this clearly once your tax position is confirmed.]",
+  },
+  { q: "How do I pay?", a: "Monthly, by [bank transfer / card: confirm]." },
+  { q: "Can I cancel?", a: "Yes, with [30 days’] notice." },
+];

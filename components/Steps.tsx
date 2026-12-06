@@ -5,14 +5,14 @@ import { Tick } from "./icons";
 import { steps } from "@/content/home";
 import styles from "./Steps.module.css";
 
-/** How-it-works steps on a line that fills (--p) as you scroll; each node lights when the fill reaches it. */
-export default function Steps() {
+/** How-it-works steps (home copy by default) on a line that fills (--p) as you scroll; each node lights when the fill reaches it. */
+export default function Steps({ items = steps }: { items?: typeof steps }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const box = ref.current!;
     const line = box.querySelector<HTMLElement>(`.${styles.line}`)!;
-    const items = [...box.querySelectorAll<HTMLElement>(`.${styles.step}`)];
+    const nodes = [...box.querySelectorAll<HTMLElement>(`.${styles.step}`)];
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let ticking = false;
     const frame = () => {
@@ -23,7 +23,7 @@ export default function Steps() {
       box.style.setProperty("--p", String(still ? 1 : p));
       const lr = line.getBoundingClientRect();
       const vertical = innerWidth <= 600;
-      for (const st of items) {
+      for (const st of nodes) {
         let on: boolean;
         if (!lr.width && !lr.height) {
           // Line hidden (tablet): light each step as it scrolls into view.
@@ -58,7 +58,7 @@ export default function Steps() {
       <div className={styles.line} aria-hidden="true">
         <i />
       </div>
-      {steps.map((s, i) => (
+      {items.map((s, i) => (
         <div
           key={s.title}
           className={styles.step}

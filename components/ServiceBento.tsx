@@ -112,6 +112,11 @@ const VIZ: Record<string, React.ReactNode> = {
   ),
 };
 
+/** A service's example visual; also the hero visual on its service page. */
+export function ServiceViz({ slug }: { slug: string }) {
+  return VIZ[slug];
+}
+
 /** The five services as a bento grid; each card links to its service page. */
 export default function ServiceBento() {
   return (

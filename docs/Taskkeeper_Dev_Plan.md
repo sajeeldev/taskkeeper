@@ -45,13 +45,13 @@ Check: side-by-side with the design at three sizes, keyboard use, reduced motion
 
 ## Phase 3: Inner pages
 
-- [ ] `/services/[slug]`: one template, five pages from `content/services.ts`
-- [ ] `/how-it-works`
-- [ ] `/pricing` (reuses `PricingPlans` and `Faq`)
-- [ ] `/about`
-- [ ] `/contact`: form UI, booking embed or button, WhatsApp, email, hours
-- [ ] `/privacy`, `/cookies`, `/terms`: layout ready, text supplied by you
-- [ ] Custom 404 page
+- [x] `/services/[slug]`: one template, five pages from `content/services.ts`
+- [x] `/how-it-works`
+- [x] `/pricing` (reuses `PricingPlans` and `Faq`)
+- [x] `/about` (founder name, story and photo still `[placeholders]`)
+- [x] `/contact`: form UI, booking button, WhatsApp (shown once the number is set), email, live hours. Until Phase 4 the form opens the visitor's email app
+- [x] `/privacy`, `/cookies`, `/terms`: layout ready, text supplied by you
+- [x] Custom 404 page (`out/404.html`)
 
 Check: every link in nav and footer works; every page reads well on a phone.
 
