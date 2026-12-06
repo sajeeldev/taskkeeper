@@ -1,33 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { Arrow } from "./icons";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import styles from "./ContactForm.module.css";
 
-// shortcut: no backend yet, so submitting opens the visitor's email app with the message filled in.
-// Phase 4 points the form at /api/contact (field names below are what that function reads).
-export default function ContactForm() {
-  const [opened, setOpened] = useState(false);
+type Turnstile = {
+  render(el: HTMLElement, o: { sitekey: string; theme: "light" }): string;
+  reset(id: string): void;
+  remove(id: string): void;
+};
+declare global {
+  interface Window {
+    turnstile?: Turnstile;
+  }
+}
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+// shortcut: with no key at build time this is Cloudflare's always-passes test key, which real secrets reject;
+// set NEXT_PUBLIC_TURNSTILE_SITE_KEY in Cloudflare's build settings (docs/Taskkeeper_Contact_Form_Setup.md).
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+
+// Posts to functions/api/contact.ts, which reads these field names plus cf-turnstile-response and the website honeypot.
+export default function ContactForm() {
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | null>(null);
+
+  const renderWidget = () => {
+    if (box.current && window.turnstile && !widget.current) {
+      widget.current = window.turnstile.render(box.current, { sitekey: SITE_KEY, theme: "light" });
+    }
+  };
+  useEffect(
+    () => () => {
+      if (widget.current) window.turnstile?.remove(widget.current);
+      widget.current = null;
+    },
+    [],
+  );
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const picked = f.getAll("services").join(", ") || "Not sure yet";
-    const body = [
-      `Name: ${f.get("name")}`,
-      `Company: ${f.get("company")}`,
-      `Email: ${f.get("email")}`,
-      `Phone: ${f.get("phone") || "-"}`,
-      `Services: ${picked}`,
-      "",
-      String(f.get("message")),
-    ].join("\n");
-    const subject = `Enquiry from ${f.get("name")}, ${f.get("company")}`;
-    location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    const form = e.currentTarget;
+    setState("sending");
+    let failed = "";
+    try {
+      const res = await fetch("/api/contact", { method: "POST", body: new FormData(form) });
+      const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) form.reset();
+      else failed = data.error || "Something went wrong on our side.";
+    } catch {
+      failed = "We couldn’t reach our server. Please check your connection.";
+    }
+    // Turnstile tokens work once, so every attempt needs a fresh one.
+    if (widget.current) window.turnstile?.reset(widget.current);
+    setError(failed);
+    setState(failed ? "error" : "sent");
   };
 
   return (
@@ -38,12 +70,18 @@ export default function ContactForm() {
       method="post"
       encType="text/plain"
       onSubmit={onSubmit}
-      aria-describedby="form-note"
+      aria-busy={state === "sending"}
     >
-      <p id="form-note" className={styles.notice}>
-        Our online form isn’t live yet. Sending opens your email app with your message ready to go,
-        or email us at <a href={`mailto:${site.email}`}>{site.email}</a>.
-      </p>
+      <Script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        onReady={renderWidget}
+      />
+      <noscript>
+        <p className={styles.notice}>
+          With JavaScript off, sending opens your email app with your message ready to go. Or email
+          us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </noscript>
       <div className={styles.row}>
         <label>
           <span>
@@ -89,17 +127,30 @@ export default function ContactForm() {
         </span>
         <textarea name="message" rows={5} required maxLength={2000} />
       </label>
-      <button className="btn btn-ink" type="submit">
-        Send message <Arrow />
+      <label className={styles.trap} aria-hidden="true">
+        Leave this empty
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </label>
+      <div ref={box} className={styles.turnstile} />
+      <button className="btn btn-ink" type="submit" disabled={state === "sending"}>
+        {state === "sending" ? "Sending…" : "Send message"} <Arrow />
       </button>
       <p className={styles.small}>
         We’ll only use your details to reply to your enquiry. See our{" "}
         <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <p className={styles.done} role="status">
-        {opened &&
-          `Your email app should now open with your message. If it didn’t, email us at ${site.email}.`}
+        {state === "sending" && "Sending your message…"}
+        {state === "sent" && "Thanks, we’ve got your message. We’ll reply within one working day."}
       </p>
+      <div role="alert">
+        {state === "error" && (
+          <p className={styles.error}>
+            Sorry, your message didn’t send. {error} Please try again, or email us at{" "}
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        )}
+      </div>
     </form>
   );
 }

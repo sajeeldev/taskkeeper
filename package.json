@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:contact": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON functions/api/contact.test.mts"
   },
   "dependencies": {
     "next": "16.5.0",

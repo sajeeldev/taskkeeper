@@ -49,7 +49,7 @@ Check: side-by-side with the design at three sizes, keyboard use, reduced motion
 - [x] `/how-it-works`
 - [x] `/pricing` (reuses `PricingPlans` and `Faq`)
 - [x] `/about` (founder name, story and photo still `[placeholders]`)
-- [x] `/contact`: form UI, booking button, WhatsApp (shown once the number is set), email, live hours. Until Phase 4 the form opens the visitor's email app
+- [x] `/contact`: form UI, booking button, WhatsApp (shown once the number is set), email, live hours. The form posts to `/api/contact` (Phase 4)
 - [x] `/privacy`, `/cookies`, `/terms`: layout ready, text supplied by you
 - [x] Custom 404 page (`out/404.html`)
 
@@ -57,9 +57,10 @@ Check: every link in nav and footer works; every page reads well on a phone.
 
 ## Phase 4: Contact form
 
-- [ ] `functions/api/contact.ts`: Cloudflare Pages Function, validates input, checks Turnstile, sends through Resend
-- [ ] Form states: sending, sent, error, with a fallback email link
-- [ ] Turnstile and Resend keys kept in Cloudflare environment variables, never in the repo
+- [x] `functions/api/contact.ts`: Cloudflare Pages Function, validates input, checks Turnstile, sends through Resend. Tested locally with Wrangler and Turnstile test keys; validation self-check `npm run test:contact`
+- [x] Form states: sending, sent, error, with a fallback email link (also shown with JavaScript off)
+- [x] Turnstile and Resend keys kept in Cloudflare environment variables, never in the repo (`.dev.vars` gitignored, `.dev.vars.example` holds test values only)
+- [ ] Real keys: create the Turnstile widget and Resend account, verify the domain, set the variables, send a test enquiry. Steps: `docs/Taskkeeper_Contact_Form_Setup.md`
 
 Needs from you: a Resend account and DNS access for gotaskkeeper.com, a Cloudflare account.
 
