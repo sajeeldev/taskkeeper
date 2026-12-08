@@ -57,12 +57,12 @@ Check: every link in nav and footer works; every page reads well on a phone.
 
 ## Phase 4: Contact form
 
-- [x] `app/api/contact/route.ts` (Vercel function; validation in `lib/contact.ts`): validates input, checks Turnstile, sends through Resend. Tested locally with `next start` and Turnstile test keys; validation self-check `npm run test:contact`. Moved from a Cloudflare Pages Function on 9 Dec 2026 when hosting changed to Vercel
+- [x] `app/api/contact/route.ts` (Vercel function; validation in `lib/contact.ts`): validates input, checks Turnstile when its keys are set (optional, off for now), sends through Resend. Tested locally with `next start` and Turnstile test keys; validation self-check `npm run test:contact`. Moved from a Cloudflare Pages Function on 9 Dec 2026 when hosting changed to Vercel
 - [x] Form states: sending, sent, error, with a fallback email link (also shown with JavaScript off)
 - [x] Turnstile and Resend keys kept in Vercel environment variables, never in the repo (`.env.local` gitignored, `.env.example` holds test values only)
-- [ ] Real keys: create the Turnstile widget and Resend account, verify the domain, set the variables, send a test enquiry. Steps: `docs/Taskkeeper_Contact_Form_Setup.md`
+- [ ] Real keys: Resend domain verified (9 Dec 2026); add `RESEND_API_KEY` in Vercel, redeploy, send a test enquiry. Turnstile optional, later. Steps: `docs/Taskkeeper_Contact_Form_Setup.md`
 
-Needs from you: a Resend account, DNS access for gotaskkeeper.com, and a free Cloudflare account only for the Turnstile keys.
+Needs from you: a Resend account and DNS access for gotaskkeeper.com. Turnstile (free Cloudflare account) is optional.
 
 ## Phase 5: SEO, analytics, launch checks
 
@@ -92,7 +92,7 @@ Needs from you: a Resend account, DNS access for gotaskkeeper.com, and a free Cl
 | Founder name, story and photo; team photo | Phase 3 |
 | Privacy, Cookies and Terms text | Phase 3 |
 | Company registration details | Phase 3 |
-| Vercel account (Pro plan for a business site), Resend account, free Cloudflare account for Turnstile, DNS access | Phase 4 |
+| Vercel account (Pro plan for a business site), Resend account, DNS access (free Cloudflare account only if Turnstile is switched on) | Phase 4 |
 
 Until these arrive, pages show the `[bracket]` placeholders from the copy deck, so nothing blocks the build.
 

@@ -16,8 +16,9 @@ const SERVICES = [...services.map((s) => s.name), "Not sure yet"];
 const EMAIL = /^[^\s@<>()[\]",;:]+@[^\s@<>()[\]",;:]+\.[^\s@<>()[\]",;:]+$/;
 const CONTROL = /[\u0000-\u001f\u007f]/;
 
-/** Checks the submitted form. Returns the cleaned enquiry, "spam" for a filled honeypot, or a message for the visitor. */
-export function validate(f: FormData): Enquiry | "spam" | string {
+/** Checks the submitted form. Returns the cleaned enquiry, "spam" for a filled honeypot, or a message for the visitor.
+ *  needToken: true when Turnstile is switched on (TURNSTILE_SECRET_KEY set). */
+export function validate(f: FormData, needToken = true): Enquiry | "spam" | string {
   if (str(f, "website")) return "spam";
 
   const line = (key: string, label: string, max: number, required = true) => {
@@ -45,7 +46,7 @@ export function validate(f: FormData): Enquiry | "spam" | string {
     if (message.length > 2000) return "Your message must be 2000 characters or fewer.";
 
     const token = str(f, "cf-turnstile-response");
-    if (!token || token.length > 2048) return "Please complete the spam check.";
+    if ((needToken && !token) || token.length > 2048) return "Please complete the spam check.";
 
     return { name, company, email, phone, services: picked, message, token };
   } catch (msg) {

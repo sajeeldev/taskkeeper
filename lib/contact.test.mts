@@ -71,5 +71,7 @@ assert.equal(
   "Your message must be 2000 characters or fewer.",
 );
 assert.equal(validate(form({ "cf-turnstile-response": "" })), "Please complete the spam check.");
+// Turnstile switched off: no token needed.
+assert.equal(typeof validate(form({ "cf-turnstile-response": "" }), false), "object");
 
 console.log("contact validation: all checks passed");

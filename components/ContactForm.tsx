@@ -19,9 +19,9 @@ declare global {
   }
 }
 
-// shortcut: with no key at build time this is Cloudflare's always-passes test key, which real secrets reject;
-// set NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel's environment variables (docs/Taskkeeper_Contact_Form_Setup.md).
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+// Turnstile is optional: with no site key at build time the widget isn't shown and only the honeypot guards the form.
+// Set NEXT_PUBLIC_TURNSTILE_SITE_KEY together with TURNSTILE_SECRET_KEY in Vercel (docs/Taskkeeper_Contact_Form_Setup.md).
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 // Posts to app/api/contact/route.ts, which reads these field names plus cf-turnstile-response and the website honeypot.
 export default function ContactForm() {
@@ -31,7 +31,7 @@ export default function ContactForm() {
   const widget = useRef<string | null>(null);
 
   const renderWidget = () => {
-    if (box.current && window.turnstile && !widget.current) {
+    if (SITE_KEY && box.current && window.turnstile && !widget.current) {
       widget.current = window.turnstile.render(box.current, { sitekey: SITE_KEY, theme: "light" });
     }
   };
@@ -72,10 +72,12 @@ export default function ContactForm() {
       onSubmit={onSubmit}
       aria-busy={state === "sending"}
     >
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        onReady={renderWidget}
-      />
+      {SITE_KEY && (
+        <Script
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+          onReady={renderWidget}
+        />
+      )}
       <noscript>
         <p className={styles.notice}>
           With JavaScript off, sending opens your email app with your message ready to go. Or email
@@ -131,7 +133,7 @@ export default function ContactForm() {
         Leave this empty
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </label>
-      <div ref={box} className={styles.turnstile} />
+      {SITE_KEY && <div ref={box} className={styles.turnstile} />}
       <button className="btn btn-ink" type="submit" disabled={state === "sending"}>
         {state === "sending" ? "Sending…" : "Send message"} <Arrow />
       </button>
