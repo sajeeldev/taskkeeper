@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
-// Static export for Cloudflare Pages (see docs/Taskkeeper_Tech_Stack.md).
-// cacheComponents and partialPrefetching are not supported with output: "export".
+// Hosted on Vercel: pages are prerendered, and app/api/contact runs as a function (see docs/Taskkeeper_Tech_Stack.md).
+// Images stay unoptimized: they are pre-sized WebP, so Vercel's image optimisation (and its free-plan limits) isn't needed.
 const nextConfig: NextConfig = {
-  output: "export",
   images: { unoptimized: true },
 };
 

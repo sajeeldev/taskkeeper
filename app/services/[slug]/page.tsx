@@ -12,7 +12,7 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import styles from "@/app/inner.module.css";
 
-// Static export: only the five slugs exist; anything else is the 404 page.
+// Only the five slugs exist; anything else is the 404 page.
 export const dynamicParams = false;
 
 export function generateStaticParams() {

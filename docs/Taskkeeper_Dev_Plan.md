@@ -51,25 +51,25 @@ Check: side-by-side with the design at three sizes, keyboard use, reduced motion
 - [x] `/about` (founder name, story and photo still `[placeholders]`)
 - [x] `/contact`: form UI, booking button, WhatsApp (shown once the number is set), email, live hours. The form posts to `/api/contact` (Phase 4)
 - [x] `/privacy`, `/cookies`, `/terms`: layout ready, text supplied by you
-- [x] Custom 404 page (`out/404.html`)
+- [x] Custom 404 page (`app/not-found.tsx`)
 
 Check: every link in nav and footer works; every page reads well on a phone.
 
 ## Phase 4: Contact form
 
-- [x] `functions/api/contact.ts`: Cloudflare Pages Function, validates input, checks Turnstile, sends through Resend. Tested locally with Wrangler and Turnstile test keys; validation self-check `npm run test:contact`
+- [x] `app/api/contact/route.ts` (Vercel function; validation in `lib/contact.ts`): validates input, checks Turnstile, sends through Resend. Tested locally with `next start` and Turnstile test keys; validation self-check `npm run test:contact`. Moved from a Cloudflare Pages Function on 9 Dec 2026 when hosting changed to Vercel
 - [x] Form states: sending, sent, error, with a fallback email link (also shown with JavaScript off)
-- [x] Turnstile and Resend keys kept in Cloudflare environment variables, never in the repo (`.dev.vars` gitignored, `.dev.vars.example` holds test values only)
+- [x] Turnstile and Resend keys kept in Vercel environment variables, never in the repo (`.env.local` gitignored, `.env.example` holds test values only)
 - [ ] Real keys: create the Turnstile widget and Resend account, verify the domain, set the variables, send a test enquiry. Steps: `docs/Taskkeeper_Contact_Form_Setup.md`
 
-Needs from you: a Resend account and DNS access for gotaskkeeper.com, a Cloudflare account.
+Needs from you: a Resend account, DNS access for gotaskkeeper.com, and a free Cloudflare account only for the Turnstile keys.
 
 ## Phase 5: SEO, analytics, launch checks
 
 - [x] Per-page titles and descriptions, canonical URLs, `en_GB` Open Graph and Twitter tags; site-wide Open Graph image (`app/opengraph-image.png`)
-- [x] `sitemap.ts`, `robots.ts` (`out/sitemap.xml`, `out/robots.txt`)
+- [x] `sitemap.ts`, `robots.ts` (`/sitemap.xml`, `/robots.txt`)
 - [x] Structured data: Organization (every page), Service (service pages), FAQPage (built from the rendered FAQ, so it always matches)
-- [ ] Cloudflare Web Analytics: waits for the Cloudflare account (Phase 6)
+- [ ] Analytics: Vercel Web Analytics (cookieless) once the Vercel project exists (Phase 6)
 - [x] Accessibility pass (contrast, focus, alt text, headings, labels, reduced motion): Lighthouse Accessibility 100 on every page
 - [x] Lighthouse on phone, local build (median of 5): service and contact 98–99, home 91–96 depending on laptop load; Accessibility, Best Practices, SEO 100. Recheck home on PageSpeed Insights after deploy
 - [x] Tested in Chrome, Edge and Firefox (Windows)
@@ -77,7 +77,7 @@ Needs from you: a Resend account and DNS access for gotaskkeeper.com, a Cloudfla
 
 ## Phase 6: Deploy
 
-- [ ] Cloudflare Pages project connected to GitHub; build `npm run build`, output `out`
+- [ ] Vercel project connected to GitHub (`sajeeldev/taskkeeper`), framework preset Next.js, default build settings
 - [ ] Preview deploy from `dev-sajeel`; production from `master` after merge
 - [ ] Custom domain gotaskkeeper.com with HTTPS, `www` redirect
 - [ ] Final run through every page on the live domain
@@ -92,7 +92,7 @@ Needs from you: a Resend account and DNS access for gotaskkeeper.com, a Cloudfla
 | Founder name, story and photo; team photo | Phase 3 |
 | Privacy, Cookies and Terms text | Phase 3 |
 | Company registration details | Phase 3 |
-| Resend account, Cloudflare account, DNS access | Phase 4 |
+| Vercel account (Pro plan for a business site), Resend account, free Cloudflare account for Turnstile, DNS access | Phase 4 |
 
 Until these arrive, pages show the `[bracket]` placeholders from the copy deck, so nothing blocks the build.
 

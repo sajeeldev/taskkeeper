@@ -20,10 +20,10 @@ declare global {
 }
 
 // shortcut: with no key at build time this is Cloudflare's always-passes test key, which real secrets reject;
-// set NEXT_PUBLIC_TURNSTILE_SITE_KEY in Cloudflare's build settings (docs/Taskkeeper_Contact_Form_Setup.md).
+// set NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel's environment variables (docs/Taskkeeper_Contact_Form_Setup.md).
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
 
-// Posts to functions/api/contact.ts, which reads these field names plus cf-turnstile-response and the website honeypot.
+// Posts to app/api/contact/route.ts, which reads these field names plus cf-turnstile-response and the website honeypot.
 export default function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
-// Static export needs this to write out/sitemap.xml at build time.
+// Built once at build time, not on each request.
 export const dynamic = "force-static";
 
 const pages = [

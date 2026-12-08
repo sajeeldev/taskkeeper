@@ -1,5 +1,5 @@
 // Self-check for the contact form's validation. Run: npm run test:contact (Node 22.18+ runs TypeScript directly).
-// Not a route: Pages only routes files that export onRequest handlers.
+// Excluded from the Next type check in tsconfig.json (it imports with a .ts extension).
 
 import assert from "node:assert/strict";
 import * as nodeModule from "node:module";
