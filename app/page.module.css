@@ -72,6 +72,10 @@
   color: var(--nmuted);
   max-width: 34em;
 }
+.sub b {
+  color: var(--ntext);
+  font-weight: 500;
+}
 .terms {
   margin-top: 22px;
   font-size: 0.875rem;
@@ -399,4 +403,30 @@
     left: 14px;
     bottom: 14px;
   }
+}
+
+/* starting prices under the plans */
+.from {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.from b {
+  color: var(--text);
+  font-weight: 600;
+}
+.from a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand-blue);
+  font-weight: 500;
+}
+.from svg {
+  width: 14px;
+  height: 14px;
 }

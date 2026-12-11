@@ -82,11 +82,54 @@ Needs from you: a Resend account and DNS access for gotaskkeeper.com. Turnstile 
 - [ ] Custom domain gotaskkeeper.com with HTTPS, `www` redirect
 - [ ] Final run through every page on the live domain
 
+## Phase 7: Content blueprint update (12 Dec 2026)
+
+Source: [Taskkeeper_Website_Blueprint.md](Taskkeeper_Website_Blueprint.md) (a ChatGPT draft, applied with judgement) and the new logo `design/brand/taskkeeper-logo-source.jpg`.
+
+- [x] Positioning: "Digital Solutions & Business Support" around three pillars (build your online presence / generate new opportunities / reliable operational support). Tagline kept as the home H1
+- [x] Three new services: Web Design & Development, Digital Marketing, Branding & Graphic Design (eight in all, `content/services.ts`), plus a `/services` overview
+- [x] Service template follows the blueprint order where content exists: overview, problems solved, what's included (+ features and platforms for web), process, FAQ, call to action
+- [x] Nav: Services menu (three pillar columns, keyboard and mobile), Industries, About, Pricing, FAQ, Contact; main button "Get a free quote" → `/contact`; Cal.com booking kept as the second action
+- [x] New pages: `/industries` (no regulated-service claims), `/faq` (27 questions in four groups; unknown answers left as `[Confirm …]`)
+- [x] Pricing: blueprint starting prices as "From £…" cards with a scope note; monthly plans kept
+- [x] **Prices hidden for now (12 Dec 2026, owner's request):** `showPricing = false` in `content/site.ts` removes the Pricing nav/footer link, the home pricing section, prices on service cards, the plan builder and service pages, and `/pricing` from the sitemap (the route serves the 404 page). FAQ answers and page descriptions no longer quote prices. The prices stay in `content/pricing.ts` and `content/services.ts`; set the switch to `true` to bring them back
+- [x] Contact: ehsan@gotaskkeeper.com; quote form with full name, business email, company, phone, country, service, budget, description, contact method and a required privacy consent; validation and tests updated
+- [x] New logo traced to SVG (`public/logo.svg`, `components/Logo.tsx`, `app/icon.svg` with a dark-mode variant, `app/apple-icon.png`, Open Graph image); colour tokens aligned with the logo
+- [x] SEO: UK keyword titles and descriptions per page, sitemap, Service JSON-LD for all eight, one FAQPage on `/faq`
+- [x] Removed the dialer question ("Do you call from a UK number?")
+
+### Deliberately not built yet (no real content)
+
+Blog, Our Work / portfolio, Case Studies, Testimonials, Careers, Partner With Us, Referral Program, Resources, Refund Policy, live chat or chatbot, CRM integration. Add each once there is genuine content: no demo work shown as client work, no invented testimonials. GA4 is not planned (Vercel Web Analytics instead). `favicon.ico` is skipped on purpose: Next marks it `sizes="any"`, which makes Chrome prefer it over the SVG icon.
+
+### Fill in before publishing
+
+Every placeholder still on the site, by file. Search for `[` in these files to find them.
+
+| Placeholder | File |
+|---|---|
+| UK phone number | `content/site.ts` (`phone`) |
+| WhatsApp number (empty hides WhatsApp buttons) | `content/site.ts` (`whatsapp`) |
+| LinkedIn company page (empty hides it) | `content/site.ts` (`social`) |
+| Registered company name, number and address | `components/Footer.tsx` |
+| Hourly prices `£[X]` (virtual assistance, customer support), hidden while `showPricing` is false | `content/pricing.ts`, `content/services.ts` |
+| Confirm the blueprint's starting prices (£250 website, £100 landing page, £500 e-commerce, £200 redesign, £40/month maintenance, £100 SEO, £40 logo, £150/month social media). The blueprint calls them proposed introductory prices. Hidden while `showPricing` is false | `content/pricing.ts`, `content/services.ts` (notes and FAQs) |
+| Notice period `[30 days’]`, `[one-month]` pilot | `content/faq.ts`, `content/pricing.ts` |
+| Setup fees, VAT, payment method and project deposit terms | `content/faq.ts` (`pricingFaq`) |
+| Proposal turnaround `[two working days]`, `[weekly]` reports, named contact `[confirm]` | `content/pages.ts` (`howItWorks`), `content/faq.ts` |
+| Website timeline, domain and hosting, maintenance scope, ownership terms | `content/faq.ts`, `content/services.ts` (web FAQ) |
+| Platforms you support (WordPress, Elementor, Shopify, WooCommerce, HTML, CSS, JavaScript) | `app/services/[slug]/page.tsx` note; list in `content/services.ts` (`tech`) |
+| Social media package contents; design file formats, ownership and printing | `content/services.ts` (marketing and branding FAQs) |
+| Whether you take clients outside the UK | `content/faq.ts` |
+| Closing deals or not; extended support hours; dedicated assistant and replacement policy; PECR/CTPS screening | `content/services.ts`, `content/faq.ts` |
+| Founder name, story and photo | `content/pages.ts` (`about`), `app/about/page.tsx` |
+| Privacy, Cookies and Terms text (the form now asks for privacy consent, so the Privacy Policy must be live first) | `components/LegalPage.tsx` |
+
 ## Needed from you before launch
 
 | Item | Needed by |
 |---|---|
-| Logo file (SVG or high-res PNG) | Phase 1 |
+| ~~Logo file~~ received 12 Dec 2026 (traced to SVG) | Phase 1 |
 | WhatsApp business number, UK phone number | Phase 1 |
 | Prices, VAT, setup fees, notice period, pilot terms | Phase 2 |
 | Founder name, story and photo; team photo | Phase 3 |

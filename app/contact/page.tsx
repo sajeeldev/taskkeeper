@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function Contact() {
-  const whatsapp = whatsappUrl("Hi Taskkeeper, I’d like to talk about outsourcing some tasks.");
+  const whatsapp = whatsappUrl("Hi Taskkeeper, I’d like to talk about my business.");
 
   return (
     <>
@@ -24,8 +24,8 @@ export default function Contact() {
         <div className={`wrap ${styles.contact}`}>
           <div className={styles.reach}>
             <div className={`dark ${styles.book}`} data-rv>
-              <h2>Book a free call</h2>
-              <p>Fifteen minutes on what’s taking your time. Pick a slot that suits you.</p>
+              <h2>Prefer to talk first?</h2>
+              <p>Book a free 15-minute call about what you need. Pick a slot that suits you.</p>
               <a className="btn btn-go" href={site.bookingUrl}>
                 Book a free 15-minute call <Arrow />
               </a>
@@ -46,6 +46,8 @@ export default function Contact() {
                 <dd>{site.phone}</dd>
                 <dt>Hours</dt>
                 <dd>{site.hours.label}</dd>
+                <dt>Delivery</dt>
+                <dd>Remote services for UK businesses</dd>
                 <dt>Right now</dt>
                 <dd>
                   London{" "}
@@ -64,7 +66,7 @@ export default function Contact() {
             </div>
           </div>
           <div data-rv style={{ "--d": 1 } as React.CSSProperties}>
-            <h2 className={`${styles.h3} ${styles.formH}`}>Send us a message</h2>
+            <h2 className={`${styles.h3} ${styles.formH}`}>Request a free quote</h2>
             <ContactForm />
           </div>
         </div>

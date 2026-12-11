@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Steps from "@/components/Steps";
 import HoursTimeline from "@/components/HoursTimeline";
@@ -22,8 +23,11 @@ export default function HowItWorks() {
     <>
       <PageHero h1={c.h1} sub={c.sub}>
         <div className="cta-row">
-          <a className="btn btn-go" href={site.bookingUrl}>
-            Book a free 15-minute call <Arrow />
+          <Link className="btn btn-go" href={site.quoteUrl}>
+            Get a free quote <Arrow />
+          </Link>
+          <a className="btn btn-ghost" href={site.bookingUrl}>
+            Book a free 15-minute call
           </a>
         </div>
       </PageHero>
@@ -32,7 +36,7 @@ export default function HowItWorks() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="steps-h" data-rv>
-              From first call <em>to first report</em>
+              From first message <em>to finished work</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
               Four stages. You always know which one you’re in, and who to talk to.

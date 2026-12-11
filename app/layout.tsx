@@ -19,13 +19,13 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Taskkeeper | Outsourced Sales & Support for UK Businesses",
+    default: "Taskkeeper | Website Development, Sales Outsourcing & Business Support UK",
     template: "%s | Taskkeeper",
   },
   description:
-    "Lead generation, appointment setting, customer support and virtual assistants for UK businesses. Working UK hours, at a fraction of the cost of hiring.",
+    "Digital solutions and business support for UK businesses: website development, sales outsourcing, lead generation, appointment setting, virtual assistants and customer support.",
   // Pages set only title, description and alternates.canonical; og/twitter title, description
-  // and url follow from those, and the image comes from app/opengraph-image.tsx.
+  // and url follow from those, and the image comes from app/opengraph-image.png.
   openGraph: { siteName: site.name, locale: "en_GB", type: "website" },
   twitter: { card: "summary_large_image" },
 };
@@ -58,6 +58,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             logo: `${site.url}/logo.svg`,
             slogan: site.tagline,
             description: site.summary,
+            areaServed: { "@type": "Country", name: "United Kingdom" },
+            ...(site.social.length && { sameAs: site.social.map((l) => l.href) }),
             email: site.email,
             contactPoint: {
               "@type": "ContactPoint",

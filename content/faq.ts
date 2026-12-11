@@ -1,41 +1,177 @@
-// Home FAQ. Answers in [brackets] need confirming before launch.
+// FAQ copy: the /faq page groups, the home FAQ (a selection of them) and the /pricing FAQ.
+// Answers only state what the rest of the site already says. [Bracketed] answers need confirming before launch.
 
 export type Qa = { q: string; a: string };
 
-export const faq: Qa[] = [
-  {
+const general = {
+  what: {
+    q: "What is Taskkeeper?",
+    a: "A business support and digital solutions company for UK businesses. We build websites, find and contact new prospects, and take on day-to-day admin and customer support, delivered remotely during UK business hours.",
+  },
+  services: {
+    q: "What services does Taskkeeper provide?",
+    a: "Web design and development, sales outsourcing, lead generation, appointment setting, virtual assistance, customer support, digital marketing, and branding and graphic design. Use one, or combine them.",
+  },
+  countries: {
+    q: "Which countries do you serve?",
+    a: "We focus on businesses in the UK. [Confirm whether you also take clients outside the UK.]",
+  },
+  small: {
+    q: "Do you work with startups and small businesses?",
+    a: "Yes. We’re built for small and growing businesses, with no enterprise minimums and no long contracts.",
+  },
+  project: {
+    q: "Can I hire Taskkeeper for one project?",
+    a: "Yes. Websites, landing pages, redesigns, logos and other design work are quoted as one-off projects.",
+  },
+  monthly: {
+    q: "Do you offer ongoing monthly support?",
+    a: "Yes. Virtual assistance, customer support, sales, lead generation, social media and website maintenance run monthly, on a rolling agreement with [30 days’] notice.",
+  },
+  quote: {
+    q: "How can I request a quote?",
+    a: "Fill in the form on our contact page, email ehsan@gotaskkeeper.com, or book a free 15-minute call. Quotes are free, and we reply within one working day.",
+  },
+  based: {
     q: "Where is your team based?",
     a: "In Pakistan. We work UK business hours, and our team speaks fluent English. Your customers and prospects deal with trained professionals who represent your business properly.",
   },
-  {
+  data: {
     q: "How do you keep our data safe?",
     a: "Every team member signs an NDA. We only access the systems we need, share passwords through a secure password manager, and follow UK GDPR rules for personal data.",
   },
+};
+
+const sales = {
+  uk: {
+    q: "Do you provide UK business outreach?",
+    a: "Yes. Our sales, lead generation and appointment-setting work focuses on UK businesses, during UK business hours.",
+  },
+  calling: {
+    q: "Can you handle cold calling?",
+    a: "Yes. Calling prospects, following up and qualifying interest is a core part of our sales outsourcing. We agree scripts and tone with you before the first call.",
+  },
+  meetings: {
+    q: "Do you provide appointment setting?",
+    a: "Yes. We open the conversation, qualify interest against your criteria and book meetings straight into your calendar.",
+  },
+  crm: {
+    q: "Can you work with our existing CRM?",
+    a: "Yes. We work in your tools: your CRM, inbox, helpdesk and calendar. If you don’t have them yet, we’ll help you set them up.",
+  },
+  qualify: {
+    q: "How do you qualify leads?",
+    a: "We agree the criteria with you before we start, such as need, budget, timing and who makes the decision, and check every lead against them.",
+  },
+  reports: {
+    q: "Do you provide daily or weekly reports?",
+    a: "You get regular reports on calls, conversations and meetings booked. [Confirm: weekly as standard, daily on request?]",
+  },
+};
+
+const support = {
+  dedicated: {
+    q: "Can I hire a dedicated virtual assistant?",
+    a: "Yes. You get a dedicated assistant who learns how you work. [confirm]",
+  },
+  channels: {
+    q: "Do you provide email and chat support?",
+    a: "Yes. We handle email, live chat and phone support in your business name and tone, inside your helpdesk.",
+  },
+  hours: {
+    q: "Can you work UK business hours?",
+    a: "Yes. We work Monday to Friday, 9am to 5pm UK time. [Extended hours on request: confirm]",
+  },
+  time: {
+    q: "Can you provide part-time or full-time support?",
+    a: "Yes. Part-time (20 hours a week) or full-time (40 hours a week), and you can change the hours from month to month.",
+  },
+};
+
+const web: Qa[] = [
   {
-    q: "Do I have to sign a long contract?",
-    a: "No. We work on a monthly rolling agreement with [30 days’] notice.",
+    q: "How long does it take to build a website?",
+    a: "It depends on the size of the site. [Confirm a typical timeline, for example for a five-page business website.]",
   },
   {
-    q: "How quickly can you start?",
-    a: "Usually within two weeks of agreeing the plan.",
+    q: "Do you develop WordPress websites?",
+    a: "Yes. We build WordPress websites, including WooCommerce online shops.",
+  },
+  { q: "Can you create Shopify stores?", a: "Yes. We set up and customise Shopify stores." },
+  {
+    q: "Are your websites mobile-friendly?",
+    a: "Yes. Every site we build is responsive, so it works on phones, tablets and desktops.",
   },
   {
-    q: "Which tools do you use?",
-    a: "Yours: your CRM, inbox, helpdesk and calendar. If you don’t have them yet, we’ll help you set them up.",
+    q: "Do you provide domain and hosting?",
+    a: "[Confirm whether you register domains and provide hosting, or help clients set up their own.]",
   },
   {
-    q: "Can I change the hours later?",
-    a: "Yes. Scale up or down from month to month.",
+    q: "Can you redesign an existing website?",
+    a: "Yes. We quote each redesign on the size of the site and what needs to change.",
+  },
+  {
+    q: "Do you provide website maintenance?",
+    a: "Yes, as a monthly service. [Confirm what maintenance includes.]",
+  },
+  {
+    q: "Will I own my website after completion?",
+    a: "[Confirm ownership terms: who owns the site, content and domain once the final invoice is paid.]",
   },
 ];
 
-/** /pricing FAQ (copy deck section 4). */
+/** /faq page, in order. Each group renders as its own accordion. */
+export const faqGroups: { id: string; title: [string, string]; lead: string; items: Qa[] }[] = [
+  {
+    id: "general",
+    title: ["General", "questions"],
+    lead: "Who we are, what we do and how to get started.",
+    items: Object.values(general),
+  },
+  {
+    id: "websites",
+    title: ["Website", "development"],
+    lead: "Building, redesigning and looking after your website.",
+    items: web,
+  },
+  {
+    id: "sales",
+    title: ["Sales and", "lead generation"],
+    lead: "Outreach, calling, meetings and reporting.",
+    items: Object.values(sales),
+  },
+  {
+    id: "support",
+    title: ["Assistance and", "customer support"],
+    lead: "Virtual assistants and customer support for your business.",
+    items: Object.values(support),
+  },
+];
+
+/** Home FAQ. */
+export const faq: Qa[] = [
+  general.what,
+  general.project,
+  general.based,
+  general.data,
+  {
+    q: "Do I have to sign a long contract?",
+    a: "No. Monthly services run on a rolling agreement with [30 days’] notice. Projects are quoted up front.",
+  },
+  sales.crm,
+];
+
+/** /pricing FAQ. */
 export const pricingFaq: Qa[] = [
+  {
+    q: "Are the website and design prices fixed?",
+    a: "They’re starting prices. Your quote depends on the scope, and we confirm it in writing before any work starts.",
+  },
   { q: "Are there setup fees?", a: "[None / £X: confirm]" },
   {
     q: "Do prices include VAT?",
     a: "[State this clearly once your tax position is confirmed.]",
   },
-  { q: "How do I pay?", a: "Monthly, by [bank transfer / card: confirm]." },
-  { q: "Can I cancel?", a: "Yes, with [30 days’] notice." },
+  { q: "How do I pay?", a: "[Bank transfer / card: confirm, and deposit terms for projects.]" },
+  { q: "Can I cancel?", a: "Monthly services can be cancelled with [30 days’] notice." },
 ];

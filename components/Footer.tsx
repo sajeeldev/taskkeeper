@@ -15,12 +15,19 @@ export default function Footer() {
               <span>{site.name}</span>
             </Link>
             <p className={styles.tag}>{site.tagline}</p>
-            <p className={styles.summary}>{site.summary}</p>
+            <p className={styles.summary}>
+              Digital solutions and business support to help your business move forward.
+            </p>
             <ul className={styles.contact}>
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
               <li>{site.phone}</li>
+              {site.social.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
             </ul>
           </div>
           <nav aria-label="Services">

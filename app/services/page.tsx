@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHero from "@/components/PageHero";
+import ServiceBento from "@/components/ServiceBento";
+import Steps from "@/components/Steps";
+import Cta from "@/components/Cta";
+import { Arrow } from "@/components/icons";
+import { servicesPage as c } from "@/content/pages";
+import { site } from "@/content/site";
+import styles from "@/app/inner.module.css";
+
+export const metadata: Metadata = {
+  title: { absolute: c.title },
+  description: c.description,
+  alternates: { canonical: "/services" },
+};
+
+export default function Services() {
+  return (
+    <>
+      <PageHero h1={c.h1} sub={c.sub}>
+        <div className="cta-row">
+          <Link className="btn btn-go" href={site.quoteUrl}>
+            Get a free quote <Arrow />
+          </Link>
+          <Link className="btn btn-ghost" href="/#plan">
+            Not sure? Build your plan
+          </Link>
+        </div>
+      </PageHero>
+
+      <section className={`sec ${styles.soft}`} data-theme="light" aria-labelledby="all-h">
+        <div className="wrap">
+          <h2 id="all-h" className={styles.sr}>
+            All services
+          </h2>
+          <ServiceBento />
+        </div>
+      </section>
+
+      <section className="sec" data-theme="light" aria-labelledby="how-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="how-h" data-rv>
+              How it <em>works</em>
+            </h2>
+            <p className="lead" data-rv style={{ "--d": 1 } as React.CSSProperties}>
+              The same four stages for every service, whether it’s a one-off website or ongoing
+              support. <Link href="/how-it-works">More on how we work</Link>.
+            </p>
+          </div>
+          <Steps />
+        </div>
+      </section>
+
+      <Cta />
+    </>
+  );
+}

@@ -1,5 +1,7 @@
 # Taskkeeper — Website Copy (v1)
 
+> **Superseded in part (12 Dec 2026):** the site now follows the broader positioning in [Taskkeeper_Website_Blueprint.md](Taskkeeper_Website_Blueprint.md), the contact email is ehsan@gotaskkeeper.com, and the live copy is in `content/*.ts`. Kept for reference.
+
 _5 December 2026_
 
 **How to use this:**

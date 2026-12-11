@@ -15,7 +15,7 @@
   font-size: 0.9375rem;
 }
 .notice a,
-.small a {
+.consent a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -37,6 +37,7 @@
 .form input[type="text"],
 .form input[type="email"],
 .form input[type="tel"],
+.form select,
 .form textarea {
   width: 100%;
   font: inherit;
@@ -52,6 +53,7 @@
   min-height: 130px;
 }
 .form input:focus-visible,
+.form select:focus-visible,
 .form textarea:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 1px;
@@ -93,9 +95,19 @@
 .form button {
   justify-self: start;
 }
-.small {
-  font-size: 0.875rem;
+.form .consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
   color: var(--muted);
+}
+.consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--green);
 }
 .done {
   font-weight: 500;

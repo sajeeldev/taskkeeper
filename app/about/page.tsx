@@ -36,6 +36,16 @@ export default function About() {
           <h2 id="values-h" className={styles.h2s} data-rv>
             What we <em>stand for</em>
           </h2>
+          <div className={`${styles.cols} ${styles.mv}`}>
+            <div className={styles.card} data-rv>
+              <h3>Our mission</h3>
+              <p className={styles.body}>{c.mission}</p>
+            </div>
+            <div className={styles.card} data-rv style={{ "--d": 1 } as React.CSSProperties}>
+              <h3>Our vision</h3>
+              <p className={styles.body}>{c.vision}</p>
+            </div>
+          </div>
           <ul className={styles.values}>
             {c.values.map((v, i) => (
               <li key={v.name} data-rv style={{ "--d": i } as React.CSSProperties}>

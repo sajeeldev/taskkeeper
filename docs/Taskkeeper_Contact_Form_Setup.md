@@ -1,6 +1,6 @@
 # Contact form: finishing setup
 
-The form posts to `/api/contact` (`app/api/contact/route.ts`, which runs as a Vercel function). It checks the fields (`lib/contact.ts`) and sends the enquiry through Resend to hello@gotaskkeeper.com, with Reply-To set to the visitor.
+The form posts to `/api/contact` (`app/api/contact/route.ts`, which runs as a Vercel function). It checks the fields (`lib/contact.ts`) and sends the enquiry through Resend to ehsan@gotaskkeeper.com (`site.email` in `content/site.ts`), with Reply-To set to the visitor.
 
 Only Resend is required. The Turnstile spam check is optional and currently **off**: without its keys the widget isn't shown and a hidden honeypot field is the only bot filter. Switch Turnstile on if spam arrives.
 
@@ -12,7 +12,7 @@ Only Resend is required. The Turnstile spam check is optional and currently **of
 4. Wait for the domain to show **Verified**.
 5. **API Keys** → **Create API key**, permission **Sending access**, domain `gotaskkeeper.com`. Copy it (starts with `re_`); Resend shows it once.
 
-Make sure the hello@gotaskkeeper.com mailbox exists, or set `CONTACT_TO` to an address that does.
+Make sure the ehsan@gotaskkeeper.com mailbox exists, or set `CONTACT_TO` to an address that does.
 
 ## 2. Turnstile (spam check, optional)
 
@@ -33,7 +33,7 @@ Vercel project → **Settings** → **Environment Variables**. Add for **Product
 | `RESEND_API_KEY` | Resend API key | Required. Mark **Sensitive** |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key | Optional, with the secret. Read at build time |
 | `TURNSTILE_SECRET_KEY` | Turnstile secret key | Optional, with the site key. Mark **Sensitive** |
-| `CONTACT_TO` | `hello@gotaskkeeper.com` | Optional (this is the default) |
+| `CONTACT_TO` | `ehsan@gotaskkeeper.com` | Optional (this is the default) |
 | `CONTACT_FROM` | `Taskkeeper website <website@gotaskkeeper.com>` | Optional (this is the default) |
 
 Never put these keys in the repo, committed files or chat messages.

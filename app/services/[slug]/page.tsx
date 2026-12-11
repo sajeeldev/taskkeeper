@@ -12,7 +12,7 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import styles from "@/app/inner.module.css";
 
-// Only the five slugs exist; anything else is the 404 page.
+// Only the slugs in content/services.ts exist; anything else is the 404 page.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -39,6 +39,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   if (!s) notFound();
   const p = s.page;
 
+  const quote = `${site.quoteUrl}?service=${s.slug}`;
+
+  // Section order follows the content blueprint: overview, problems, included, features, process, FAQ, call to action.
   return (
     <>
       <PageHero
@@ -46,20 +49,43 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         sub={p.sub}
         eyebrow={
           <>
-            <Link href="/#services">Services</Link> / {s.name}
+            <Link href="/services">Services</Link> / {s.name}
           </>
         }
         aside={<ServiceViz slug={s.slug} />}
       >
         <div className="cta-row">
-          <a className="btn btn-go" href={site.bookingUrl}>
-            Book a free 15-minute call <Arrow />
-          </a>
-          <Link className="btn btn-ghost" href="/pricing">
-            See pricing
+          <Link className="btn btn-go" href={quote}>
+            {p.cta} <Arrow />
           </Link>
+          <a className="btn btn-ghost" href={site.bookingUrl}>
+            Book a free call
+          </a>
         </div>
       </PageHero>
+
+      <section className="sec" data-theme="light" aria-labelledby="ov-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="ov-h" data-rv>
+              Service <em>overview</em>
+            </h2>
+            <p className="lead" data-rv style={d(1)}>
+              {p.overview}
+            </p>
+          </div>
+          <h3 className={styles.kicker} data-rv>
+            Problems we solve
+          </h3>
+          <ul className={styles.probs}>
+            {p.problems.map((x, i) => (
+              <li key={x} data-rv style={d(i)}>
+                {x}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className={`sec ${styles.soft}`} data-theme="light" aria-labelledby="inc-h">
         <div className="wrap">
@@ -71,10 +97,11 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
               {s.short}
             </p>
           </div>
-          <div className={styles.cols}>
+          {/* Website-type services also list their features, side by side with what's offered. */}
+          <div className={p.features ? styles.cols : undefined}>
             <div className={styles.card} data-rv>
-              <h3>What we take on</h3>
-              <ul className={styles.ticks}>
+              {p.features && <h3>What we offer</h3>}
+              <ul className={`${styles.ticks} ${p.features ? "" : styles.ticks3}`}>
                 {p.included.map((x) => (
                   <li key={x}>
                     <Tick />
@@ -82,22 +109,34 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                   </li>
                 ))}
               </ul>
-              {p.note && <p className={styles.note}>{p.note}</p>}
+              {site.showPricing ? (
+                <p className={styles.note}>
+                  {p.note && <>{p.note} </>}
+                  Price: <b>{s.price}</b>. <Link href="/pricing">See pricing</Link>
+                </p>
+              ) : (
+                p.note && <p className={styles.note}>{p.note}</p>
+              )}
             </div>
-            <div className={styles.card} data-rv style={d(1)}>
-              <h3>Who it’s for</h3>
-              <ul className={styles.ticks}>
-                {p.forWho.map((x) => (
-                  <li key={x}>
-                    <Tick />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <p className={styles.note}>
-                Price: <b>{s.price}</b>. <Link href="/pricing">See pricing</Link>
-              </p>
-            </div>
+            {p.features && (
+              <div className={styles.card} data-rv style={d(1)}>
+                <h3>Features and benefits</h3>
+                <ul className={styles.ticks}>
+                  {p.features.map((x) => (
+                    <li key={x}>
+                      <Tick />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+                {p.tech && (
+                  <p className={styles.note}>
+                    Platforms and tools: <b>{p.tech.join(", ")}</b>. [Confirm the platforms you
+                    support.]
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -110,7 +149,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             </h2>
             <p className="lead" data-rv style={d(1)}>
               {p.how ??
-                "Four stages, from a 15-minute call to regular reports. You always know which stage you’re in, and who to talk to."}
+                "Four simple stages, from your first message to regular reviews. You always know which stage you’re in, and who to talk to."}
             </p>
           </div>
           <Steps />
@@ -141,7 +180,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         </div>
       </section>
 
-      <Cta />
+      <Cta label={p.cta} href={quote} />
       {/* No offers/price until prices are confirmed. */}
       <JsonLd
         data={{

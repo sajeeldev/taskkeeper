@@ -1,18 +1,33 @@
 // Validation for the contact form, used by app/api/contact/route.ts. Kept out of the route so lib/contact.test.mts can run it in plain Node.
+// The choice lists are exported so components/ContactForm.tsx offers exactly what the server accepts.
 
 import { services } from "../content/services";
 
 export type Enquiry = {
   name: string;
-  company: string;
   email: string;
+  company: string;
   phone: string;
-  services: string[];
+  country: string;
+  service: string;
+  budget: string;
+  contact: string;
   message: string;
   token: string;
 };
 
-const SERVICES = [...services.map((s) => s.name), "Not sure yet"];
+export const SERVICES = [...services.map((s) => s.name), "Not sure yet"];
+export const BUDGETS = [
+  "Under £250",
+  "£250 to £500",
+  "£500 to £1,000",
+  "£1,000 to £2,500",
+  "£2,500 to £5,000",
+  "Over £5,000",
+  "Not sure yet",
+];
+export const METHODS = ["Email", "Phone", "WhatsApp"];
+
 const EMAIL = /^[^\s@<>()[\]",;:]+@[^\s@<>()[\]",;:]+\.[^\s@<>()[\]",;:]+$/;
 const CONTROL = /[\u0000-\u001f\u007f]/;
 
@@ -28,27 +43,38 @@ export function validate(f: FormData, needToken = true): Enquiry | "spam" | stri
     if (CONTROL.test(v)) throw `Please check your ${label}.`;
     return v;
   };
+  const pick = (key: string, list: string[], msg: string, required = true) => {
+    const v = str(f, key);
+    if ((required || v) && !list.includes(v)) throw msg;
+    return v;
+  };
 
   try {
-    const name = line("name", "name", 100);
-    const company = line("company", "company name", 100);
-    const email = line("email", "email address", 200);
+    const name = line("name", "full name", 100);
+    const email = line("email", "business email", 200);
     if (!EMAIL.test(email)) return "Please enter a valid email address.";
+    const company = line("company", "company name", 100);
     const phone = line("phone", "phone number", 30, false);
     if (!/^[0-9+()\-. ]*$/.test(phone)) return "Please enter a valid phone number.";
-
-    const picked = [...new Set(f.getAll("services").map(String))];
-    if (picked.some((s) => !SERVICES.includes(s))) return "Please choose services from the list.";
+    const country = line("country", "country", 60);
+    const service = pick("service", SERVICES, "Please choose a service from the list.");
+    const budget = pick("budget", BUDGETS, "Please choose a budget from the list.", false);
 
     // Browsers send line breaks as \r\n; count them as one character, like the textarea's maxlength does.
     const message = str(f, "message").replace(/\r\n?/g, "\n").trim();
-    if (!message) return "Please tell us how we can help.";
-    if (message.length > 2000) return "Your message must be 2000 characters or fewer.";
+    if (!message) return "Please describe your project or what you need.";
+    if (message.length > 2000) return "Your description must be 2000 characters or fewer.";
+
+    const contact = pick("contact", METHODS, "Please choose how we should contact you.");
+    if (contact !== "Email" && !phone) {
+      return `Please add a phone number so we can reach you by ${contact === "Phone" ? "phone" : "WhatsApp"}.`;
+    }
+    if (str(f, "consent") !== "yes") return "Please agree to the Privacy Policy so we can reply.";
 
     const token = str(f, "cf-turnstile-response");
     if ((needToken && !token) || token.length > 2048) return "Please complete the spam check.";
 
-    return { name, company, email, phone, services: picked, message, token };
+    return { name, email, company, phone, country, service, budget, contact, message, token };
   } catch (msg) {
     return msg as string;
   }

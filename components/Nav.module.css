@@ -13,6 +13,7 @@
   width: min(100% - 2 * var(--pad), 1240px);
 }
 .bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -41,7 +42,8 @@
   display: flex;
   gap: 2px;
 }
-.links a {
+.links a,
+.drop {
   display: block;
   padding: 8px 14px;
   border-radius: 999px;
@@ -51,9 +53,79 @@
     opacity 0.2s,
     background-color 0.2s;
 }
-.links a:hover {
+.links a:hover,
+.drop:hover,
+.drop[aria-expanded="true"] {
   opacity: 1;
   background: rgba(140, 152, 180, 0.16);
+}
+.links a[aria-current="page"] {
+  opacity: 1;
+}
+
+/* Services dropdown: a panel under the whole bar, three pillar columns */
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.drop svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.drop[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.mega {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 16px;
+  padding: 16px;
+  border-radius: 24px;
+  background: var(--night-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ntext);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+}
+.mega[hidden] {
+  display: none;
+}
+.links .mega ul {
+  display: grid;
+  gap: 2px;
+}
+.links .mega a {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 1rem;
+  opacity: 0.86;
+}
+.links .mega a:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.all {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nline);
+}
+.links .all a {
+  color: var(--green-hi);
+  opacity: 1;
 }
 .end {
   display: flex;

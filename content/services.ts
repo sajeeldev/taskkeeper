@@ -1,28 +1,59 @@
-// The five services. Home bento, plan builder, nav, footer and the service pages read from here.
-// [Bracketed] values are placeholders until prices are confirmed.
+// The eight services, grouped into three pillars. Home, /services, plan builder, nav, footer,
+// contact form and the service pages all read from here.
+// [Bracketed] text is a placeholder until confirmed (see docs/Taskkeeper_Dev_Plan.md, "Fill in before publishing").
 
 import type { Qa } from "./faq";
+
+export type Pillar = "presence" | "growth" | "support";
+
+export const pillars: { id: Pillar; name: string; text: string }[] = [
+  {
+    id: "presence",
+    name: "Build your online presence",
+    text: "A professional website, a brand that looks the part, and marketing that keeps you visible.",
+  },
+  {
+    id: "growth",
+    name: "Generate new opportunities",
+    text: "The right prospects found, called and booked into your calendar.",
+  },
+  {
+    id: "support",
+    name: "Reliable operational support",
+    text: "The inbox, admin and customer queries handled during UK business hours.",
+  },
+];
 
 export type Service = {
   slug: string;
   name: string;
-  /** Card text on the home bento. */
+  pillar: Pillar;
+  /** Card text on the home and /services grid. */
   short: string;
-  /** One line in the plan builder result. */
+  /** One line in the plan builder result and "other services". */
   line: string;
+  /** Chips on the service card. */
   features: string[];
   price: string;
-  /** Service page copy (copy deck section 2). */
+  /** Service page copy. */
   page: {
     title: string;
     description: string;
     /** H1 in two parts: plain, then serif italic. */
     h1: [string, string];
     sub: string;
+    /** Main call to action; links to the quote form with this service chosen. */
+    cta: string;
+    overview: string;
+    /** Problems the service solves. */
+    problems: string[];
     included: string[];
     /** Optional line under the included list. */
     note?: string;
-    forWho: string[];
+    /** Features and benefits, only where the owner has listed them. */
+    features?: string[];
+    /** Platforms named in the blueprint; shown with a "to confirm" note until confirmed. */
+    tech?: string[];
     /** Lead under "How it works"; the shared steps follow. */
     how?: string;
     faq: Qa[];
@@ -31,30 +62,122 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    slug: "web-design-development",
+    name: "Web Design & Development",
+    pillar: "presence",
+    short:
+      "Business websites, landing pages and online shops that look professional, work on every phone and turn visitors into enquiries.",
+    line: "Websites, landing pages and online shops",
+    features: ["Business websites", "Landing pages", "E-commerce", "Redesign and maintenance"],
+    price: "From £250",
+    page: {
+      title: "Website Development Services UK | Taskkeeper",
+      description:
+        "Small business website design and development for UK businesses: business websites, landing pages, Shopify and WooCommerce stores, redesigns and maintenance.",
+      h1: ["A professional website,", "built for your business"],
+      sub: "We create modern, responsive websites that help you establish your online presence, show what you do and turn visitors into enquiries.",
+      cta: "Request a website quote",
+      overview:
+        "We create modern, responsive and user-friendly websites that help businesses establish their online presence, showcase their services and connect with customers. From a five-page business site to an online shop, you get one partner for the build and the upkeep.",
+      problems: [
+        "You don’t have a website yet, or it no longer reflects your business",
+        "Your site looks wrong or is hard to use on a phone",
+        "Visitors arrive but don’t get in touch",
+        "Nobody has time to keep the site updated",
+      ],
+      included: [
+        "Business and corporate websites",
+        "Small business websites",
+        "Landing pages, including lead-generation pages",
+        "E-commerce websites",
+        "Shopify store setup and customisation",
+        "WordPress websites",
+        "WooCommerce setup",
+        "Portfolio websites",
+        "Website redesign",
+        "Website maintenance",
+        "Website speed optimisation",
+        "Website SEO setup",
+      ],
+      features: [
+        "Mobile-friendly, responsive layouts",
+        "Custom page layouts",
+        "Contact and enquiry forms",
+        "Booking systems, where needed",
+        "WhatsApp integration",
+        "Social media integration",
+        "Google Maps integration",
+        "Payment integration, where supported",
+        "Analytics setup",
+        "Help setting up SSL",
+        "Basic on-page SEO",
+      ],
+      tech: ["WordPress", "Elementor", "Shopify", "WooCommerce", "HTML", "CSS", "JavaScript"],
+      how: "Tell us what the site needs to do, get a written quote, and we design, build and launch it with you. After launch we can keep it updated.",
+      faq: [
+        {
+          q: "Do you build WordPress websites?",
+          a: "Yes. We build WordPress websites, including WooCommerce online shops.",
+        },
+        {
+          q: "Can you create Shopify stores?",
+          a: "Yes. We set up and customise Shopify stores.",
+        },
+        {
+          q: "Are your websites mobile-friendly?",
+          a: "Yes. Every site we build is responsive, so it works on phones, tablets and desktops.",
+        },
+        {
+          q: "Can you redesign our existing website?",
+          a: "Yes. We quote each redesign on the size of the site and what needs to change.",
+        },
+        {
+          q: "How long does it take to build a website?",
+          a: "It depends on the size of the site. [Confirm a typical timeline, for example for a five-page business website.]",
+        },
+        {
+          q: "Will I own my website after completion?",
+          a: "[Confirm ownership terms: who owns the site, content and domain once the final invoice is paid.]",
+        },
+      ],
+    },
+  },
+  {
     slug: "sales-outsourcing",
     name: "Sales Outsourcing",
+    pillar: "growth",
     short:
       "We call businesses that match your target customer, follow up while interest is warm, and qualify against your criteria.",
     line: "Outbound calls, follow-up and qualification",
     features: ["Outbound calling", "Email follow-up", "Lead qualification", "Pipeline reports"],
     price: "Custom quote",
     page: {
-      title: "Sales Outsourcing for UK Businesses | Taskkeeper",
+      title: "Sales Outsourcing Services UK | Taskkeeper",
       description:
-        "An outsourced sales team that prospects, follows up and builds your pipeline. Flexible monthly terms, UK working hours.",
+        "Sales outsourcing services for UK businesses: outbound calling, SDR support, follow-ups and pipeline reporting, without building an in-house sales team.",
       h1: ["An extra sales team,", "without the hiring"],
       sub: "We prospect, call, follow up and keep your pipeline moving, so your team can spend its time closing.",
-      included: [
-        "Outbound calls to businesses that match your target customer",
-        "Follow-up by email [and LinkedIn: confirm]",
-        "Lead qualification against criteria you set",
-        "CRM updates after every conversation",
-        "[Weekly] pipeline reports",
+      cta: "Outsource your sales",
+      overview:
+        "Our sales outsourcing helps you connect with potential customers, develop sales opportunities and keep a consistent prospecting process going, without building an internal sales department.",
+      problems: [
+        "You’re still doing all your own sales",
+        "Your small sales team needs more conversations",
+        "You’re testing a new product or a new part of the UK market",
       ],
-      forWho: [
-        "Business owners still doing all their own sales",
-        "Small sales teams that need more conversations",
-        "Companies testing a new product or a new part of the UK market",
+      included: [
+        "B2B outbound sales",
+        "Cold calling",
+        "Sales development representative (SDR) services",
+        "Appointment setting",
+        "Lead qualification against criteria you set",
+        "Prospect follow-ups",
+        "Sales pipeline support",
+        "CRM management",
+        "Sales research",
+        "Sales activity reporting",
+        "Outbound email campaigns",
+        "LinkedIn prospecting",
       ],
       how: "Define your ideal customer, agree scripts and targets, and we start calling and following up. You receive qualified opportunities and regular reports.",
       faq: [
@@ -68,7 +191,7 @@ export const services: Service[] = [
         },
         {
           q: "How is it priced?",
-          a: "A monthly fee based on the hours and targets we agree. Book a call for a quote.",
+          a: "A monthly fee based on the hours and targets we agree. Ask for a free quote.",
         },
       ],
     },
@@ -76,6 +199,7 @@ export const services: Service[] = [
   {
     slug: "lead-generation",
     name: "Lead Generation",
+    pillar: "growth",
     short: "Businesses and decision-makers that fit, researched and checked. Never a bought list.",
     line: "Researched, verified contacts that fit",
     features: [
@@ -86,21 +210,32 @@ export const services: Service[] = [
     ],
     price: "Custom quote",
     page: {
-      title: "B2B Lead Generation for UK Businesses | Taskkeeper",
+      title: "B2B Lead Generation Services UK | Taskkeeper",
       description:
-        "Researched, qualified B2B leads that match your ideal customer, delivered to your CRM. No bought lists.",
+        "B2B lead generation services for UK businesses: researched, qualified prospect lists that match your ideal customer, delivered to your CRM. No bought lists.",
       h1: ["A steady pipeline", "of the right prospects"],
       sub: "We research and qualify businesses that match your ideal customer, so your team spends its time on people likely to buy.",
+      cta: "Get more qualified leads",
+      overview:
+        "We help you identify potential customers and build targeted prospect databases to support your sales and marketing. Every lead is researched against criteria you set.",
+      problems: [
+        "Your sales team spends more time searching than selling",
+        "You don’t have a steady flow of new leads",
+        "Your contact data is out of date or incomplete",
+      ],
       included: [
         "Building your ideal customer profile with you",
-        "Researching target companies and decision-makers",
-        "Verifying contact details",
-        "Qualifying leads by phone [confirm]",
-        "Delivering leads to your CRM or a shared spreadsheet",
-      ],
-      forWho: [
-        "Sales teams spending more time searching than selling",
-        "Businesses without a steady flow of new leads",
+        "B2B lead generation",
+        "B2C lead research, where appropriate",
+        "Prospect list building",
+        "Decision-maker identification",
+        "Company and business contact research",
+        "Industry-specific lead lists",
+        "Geographic targeting",
+        "LinkedIn lead research",
+        "Data enrichment",
+        "Lead qualification",
+        "Organising leads in your CRM or a shared spreadsheet",
       ],
       faq: [
         {
@@ -121,27 +256,36 @@ export const services: Service[] = [
   {
     slug: "appointment-setting",
     name: "Appointment Setting",
+    pillar: "growth",
     short: "We open the conversation, check need, budget and timing, and book the meeting.",
     line: "Qualified meetings in your calendar",
     features: ["First conversations", "Qualification", "Meetings booked", "Meeting notes"],
     price: "Custom quote",
     page: {
-      title: "Outsourced Appointment Setting UK | Taskkeeper",
+      title: "B2B Appointment Setting UK | Taskkeeper",
       description:
-        "We call your prospects and book qualified meetings with decision-makers straight into your calendar.",
+        "B2B appointment setting for UK businesses: we contact your prospects, qualify interest and book meetings with decision-makers straight into your calendar.",
       h1: ["Qualified meetings,", "booked into your calendar"],
-      sub: "We call your prospects, have the first conversation, and book meetings with the people who make the decisions.",
-      included: [
-        "Outbound calls to your target list",
-        "Qualification against your criteria, such as need, budget and timing",
-        "Meetings booked straight into your calendar",
-        "Reminder calls or emails to cut no-shows [confirm]",
-        "Notes on every booked meeting",
-        "[Weekly] reports on calls, conversations and meetings booked",
+      sub: "We contact your prospects, have the first conversation, and book meetings with the people who make the decisions.",
+      cta: "Book more meetings",
+      overview:
+        "We help you get in front of relevant prospects by managing outbound calls, emails and LinkedIn messages, qualifying interest and arranging sales meetings for your team.",
+      problems: [
+        "Your sales team would rather close than cold call",
+        "You need more meetings and less admin",
+        "Booked meetings don’t turn up",
       ],
-      forWho: [
-        "Sales teams who would rather close than cold call",
-        "Founders who need more meetings and less admin",
+      included: [
+        "Cold-call appointment setting",
+        "Email appointment setting",
+        "LinkedIn appointment setting",
+        "B2B meeting booking",
+        "Qualification against your criteria, such as need, budget and timing",
+        "Follow-up management",
+        "Calendar management",
+        "Appointment confirmation",
+        "Meeting coordination and notes",
+        "Appointment reporting",
       ],
       faq: [
         {
@@ -149,12 +293,60 @@ export const services: Service[] = [
           a: "We agree the criteria with you before we start. For example: a decision-maker with a real need and a timeframe.",
         },
         {
-          q: "Do you call from a UK number?",
-          a: "Yes. Prospects see a UK number when we call. [confirm once your dialer is set up]",
+          q: "Which industries do you work with?",
+          a: "Businesses across sectors such as IT and SaaS, recruitment, real estate and professional services. Tell us about yours and we’ll say honestly whether we’re a good fit.",
+        },
+      ],
+    },
+  },
+  {
+    slug: "virtual-assistance",
+    name: "Virtual Assistance",
+    pillar: "support",
+    short: "A dedicated assistant for the inbox, calendar, CRM, research and documents.",
+    line: "Inbox, calendar, CRM and research",
+    features: ["Inbox and calendar", "Data entry and CRM", "Research", "Documents"],
+    price: "From £[X]/hr",
+    page: {
+      title: "Virtual Assistant Services UK | Taskkeeper",
+      description:
+        "Virtual assistant services for UK businesses: inbox, calendar, data entry, research and daily admin. Part-time or full-time, during UK business hours.",
+      h1: ["A dedicated assistant", "for your daily admin"],
+      sub: "Inbox, calendar, data entry, research, CRM updates. Hand over the tasks that fill your day and get your hours back.",
+      cta: "Hire a virtual assistant",
+      overview:
+        "A virtual assistant takes on the everyday admin that keeps your business running, from email and scheduling to research and spreadsheets, working in your tools during UK business hours.",
+      problems: [
+        "You’re buried in admin instead of running the business",
+        "Your small team has no office support",
+        "Emails, files and records keep piling up",
+      ],
+      included: [
+        "Administrative assistance",
+        "Email management",
+        "Calendar management and appointment scheduling",
+        "Data entry",
+        "Internet research",
+        "Document preparation",
+        "Spreadsheet management",
+        "CRM updates",
+        "Travel research and coordination",
+        "File organisation",
+        "Online business support",
+      ],
+      note: "Part-time (20 hours a week) or full-time (40 hours a week).",
+      faq: [
+        {
+          q: "Will I work with the same assistant every day?",
+          a: "Yes. You get a dedicated assistant who learns how you work. [confirm]",
         },
         {
-          q: "Which industries do you work with?",
-          a: "[List them once decided.] Book a call and we’ll tell you honestly whether we’re a good fit.",
+          q: "What if it’s not the right fit?",
+          a: "Tell us and we’ll find a better match. [confirm your replacement policy]",
+        },
+        {
+          q: "How do we stay in touch?",
+          a: "By email, WhatsApp, Slack or Teams, whatever you already use.",
         },
       ],
     },
@@ -162,27 +354,37 @@ export const services: Service[] = [
   {
     slug: "customer-support",
     name: "Customer Support",
-    short: "Phone, email and helpdesk, answered in your business name and in your tone.",
-    line: "Phone, email and helpdesk in your name",
-    features: ["Phone and email", "Helpdesk tickets", "Escalation", "Volume reports"],
+    pillar: "support",
+    short: "Phone, email, live chat and helpdesk, answered in your business name and in your tone.",
+    line: "Phone, email, chat and helpdesk in your name",
+    features: ["Phone and email", "Live chat", "Helpdesk tickets", "Volume reports"],
     price: "From £[X]/hr",
     page: {
-      title: "Outsourced Customer Support for UK Businesses | Taskkeeper",
+      title: "Outsourced Customer Support UK | Taskkeeper",
       description:
-        "Phone, email and live chat support during UK hours, handled as part of your team.",
+        "Outsourced customer support for UK businesses: phone, email and live chat during UK hours, handled in your business name and your helpdesk.",
       h1: ["Customer support that feels", "like part of your team"],
       sub: "We answer your calls, emails and chats during UK hours, so every customer gets a quick, friendly reply.",
-      included: [
-        "Phone, email and live chat support [confirm channels]",
-        "Order, booking and account queries",
-        "Ticket handling in your helpdesk",
-        "Escalation of complex issues to your team",
-        "Reports on volumes, response times and common questions",
+      cta: "Outsource customer support",
+      overview:
+        "We provide remote customer support to help you respond to enquiries, manage customer requests and keep customers happy, using your business name, your tone and your processes.",
+      problems: [
+        "The owner still answers every call",
+        "Your team is falling behind on the support inbox",
+        "You need extra cover at busy times",
       ],
-      forWho: [
-        "Businesses where the owner still answers every call",
-        "Teams falling behind on the support inbox",
-        "Companies that need extra cover at busy times",
+      included: [
+        "Inbound call support",
+        "Outbound customer follow-ups",
+        "Email support",
+        "Live chat support",
+        "Ticket management in your helpdesk",
+        "Customer enquiry handling",
+        "Complaint management, with escalation to your team",
+        "Order tracking help",
+        "Customer onboarding support",
+        "CRM and helpdesk management",
+        "Reports on volumes, response times and common questions",
       ],
       faq: [
         {
@@ -201,42 +403,110 @@ export const services: Service[] = [
     },
   },
   {
-    slug: "virtual-assistance",
-    name: "Virtual Assistance",
-    short: "A dedicated assistant for the inbox, calendar, CRM, research and documents.",
-    line: "Inbox, calendar, CRM and research",
-    features: ["Inbox and calendar", "Data entry and CRM", "Research", "Documents"],
-    price: "From £[X]/hr",
+    slug: "digital-marketing",
+    name: "Digital Marketing",
+    pillar: "presence",
+    short:
+      "Social media, email newsletters, your Google Business Profile and SEO foundations, kept running every month.",
+    line: "Social media, email and SEO foundations",
+    features: ["Social media", "Email marketing", "Google Business Profile", "SEO"],
+    price: "From £150/month",
     page: {
-      title: "Virtual Assistants for UK Businesses | Taskkeeper",
+      title: "Digital Marketing Services UK | Taskkeeper",
       description:
-        "A dedicated virtual assistant for inbox, calendar, data entry and daily admin. Part-time or full-time, from £[X]/hour.",
-      h1: ["A dedicated assistant", "for your daily admin"],
-      sub: "Inbox, calendar, data entry, research, CRM updates. Hand over the tasks that fill your day and get your hours back.",
-      included: [
-        "Inbox and calendar management",
-        "Data entry and CRM upkeep",
-        "Research and list building",
-        "Document preparation and formatting",
-        "Order processing and invoicing support",
-        "Social media scheduling [confirm]",
+        "Digital marketing services for UK businesses: social media management, content, email newsletters, Google Business Profile and SEO foundations.",
+      h1: ["Stay visible online,", "without the daily effort"],
+      sub: "We plan, create and publish your social posts, newsletters and website updates, so your business keeps showing up where customers look.",
+      cta: "Grow your online presence",
+      overview:
+        "Consistent marketing takes time most small teams don’t have. We look after your social media, email newsletters, Google Business Profile and website content, and report on what we’ve done each month.",
+      problems: [
+        "Your social media goes quiet for weeks at a time",
+        "Nobody has time to write the newsletter",
+        "Your Google Business Profile and website are out of date",
       ],
-      note: "Part-time (20 hours a week) or full-time (40 hours a week), from £[X]/hour.",
-      forWho: ["Founders and managers buried in admin", "Small teams with no office support"],
+      included: [
+        "Social media management",
+        "Social media content creation",
+        "Facebook and Instagram marketing support",
+        "LinkedIn management",
+        "Email marketing and newsletters",
+        "Google Business Profile management",
+        "Search engine optimisation (SEO)",
+        "Website content updates",
+        "Marketing graphics",
+        "Digital campaign reporting",
+      ],
       faq: [
         {
-          q: "Will I work with the same assistant every day?",
-          a: "Yes. You get a dedicated assistant who learns how you work. [confirm]",
+          q: "Can you guarantee a top Google ranking?",
+          a: "No, and be wary of anyone who does. We set up sound SEO foundations and keep your content up to date, which gives your site the best chance to be found.",
         },
         {
-          q: "What if it’s not the right fit?",
-          a: "Tell us and we’ll find a better match. [confirm your replacement policy]",
+          q: "Which platforms do you manage?",
+          a: "Facebook, Instagram and LinkedIn, plus email newsletters and your Google Business Profile.",
         },
         {
-          q: "How do we stay in touch?",
-          a: "By email, WhatsApp, Slack or Teams, whatever you already use.",
+          q: "How much does social media management cost?",
+          a: "It depends on the platforms and how often you post. Ask for a free quote. [Confirm what’s included: platforms and posts per month.]",
+        },
+      ],
+    },
+  },
+  {
+    slug: "branding-graphic-design",
+    name: "Branding & Graphic Design",
+    pillar: "presence",
+    short:
+      "Logos, brand identity, print and social graphics that make your business look as good as it is.",
+    line: "Logos, brand identity and marketing design",
+    features: ["Logo design", "Brand identity", "Print design", "Social graphics"],
+    price: "Logos from £40",
+    page: {
+      title: "Branding & Graphic Design Services UK | Taskkeeper",
+      description:
+        "Branding and graphic design for UK businesses: logo design, brand identity, business cards, brochures, presentations and social media graphics.",
+      h1: ["A brand that looks", "as good as your work"],
+      sub: "From your logo to your brochures and social posts, we design the pieces that make your business look consistent and professional.",
+      cta: "Build your brand",
+      overview:
+        "We design logos, brand identities and the everyday materials your business needs, so everything from your business card to your social posts looks like it belongs together.",
+      problems: [
+        "You don’t have a logo, or it no longer fits your business",
+        "Your materials all look different from each other",
+        "You need marketing designs quickly, without hiring a designer",
+      ],
+      included: [
+        "Logo design",
+        "Brand identity",
+        "Business cards",
+        "Letterheads",
+        "Email signatures",
+        "Company profiles",
+        "Marketing brochures",
+        "Social media graphics",
+        "Promotional banners",
+        "Infographics",
+        "Presentation design",
+        "Advertising creatives",
+      ],
+      faq: [
+        {
+          q: "How much does a logo cost?",
+          a: "It depends on what you need, from a single logo to a full brand identity. Ask for a free quote.",
+        },
+        {
+          q: "What files do I get?",
+          a: "[Confirm the file formats you hand over and who owns the final designs.]",
+        },
+        {
+          q: "Can you design for print?",
+          a: "Yes: business cards, letterheads, brochures and company profiles. [Confirm whether you also arrange printing.]",
         },
       ],
     },
   },
 ];
+
+/** Services in a pillar, in the order above. */
+export const servicesIn = (p: Pillar) => services.filter((s) => s.pillar === p);

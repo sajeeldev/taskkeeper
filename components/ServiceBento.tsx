@@ -1,11 +1,62 @@
 import Link from "next/link";
 import Countdown from "./Countdown";
 import { TickBox } from "./icons";
-import { services } from "@/content/services";
+import { pillars, servicesIn, type Pillar } from "@/content/services";
+import { site } from "@/content/site";
 import styles from "./ServiceBento.module.css";
 
 // Example mini-visuals, one per service (by slug).
 const VIZ: Record<string, React.ReactNode> = {
+  "web-design-development": (
+    <div className={styles.viz}>
+      <span className="ex">Example</span>
+      <div
+        className={styles.web}
+        role="img"
+        aria-label="Example business website on a phone-friendly layout"
+      >
+        <p className={styles.url}>
+          <i />
+          <i />
+          <i />
+          <span>yourbusiness.co.uk</span>
+        </p>
+        <div className={styles.page}>
+          <b />
+          <b />
+          <span />
+          <span />
+          <em>Get a quote</em>
+        </div>
+      </div>
+      <p className={styles.ping}>
+        <span className={styles.ok}>New enquiry from your contact form</span>
+      </p>
+    </div>
+  ),
+  "digital-marketing": (
+    <div className={styles.viz}>
+      <p className={styles.vizHead}>This week</p>
+      <ul className={styles.todo}>
+        {["LinkedIn post scheduled", "Newsletter drafted", "Google profile updated"].map((t) => (
+          <li key={t}>
+            <TickBox />
+            {t}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ),
+  "branding-graphic-design": (
+    <div className={styles.viz}>
+      <p className={styles.vizHead}>Brand colours</p>
+      <ul className={styles.sw} role="img" aria-label="Example brand palette of four colours">
+        {["#012B7D", "#03B837", "#0A1022", "#F4F7FB"].map((c) => (
+          <li key={c} style={{ background: c }} />
+        ))}
+      </ul>
+    </div>
+  ),
   "sales-outsourcing": (
     <div className={styles.viz}>
       <span className="ex">Example</span>
@@ -117,32 +168,63 @@ export function ServiceViz({ slug }: { slug: string }) {
   return VIZ[slug];
 }
 
-/** The five services as a bento grid; each card links to its service page. */
+// Columns (of 12) each card spans, per pillar: desktop, then tablet.
+const SPANS: Record<Pillar, [number[], number[]]> = {
+  presence: [
+    [4, 4, 4],
+    [12, 6, 6],
+  ],
+  growth: [
+    [4, 4, 4],
+    [12, 6, 6],
+  ],
+  support: [
+    [6, 6],
+    [6, 6],
+  ],
+};
+
+/** The services in three pillar groups; each card links to its service page. Used on home and /services. */
 export default function ServiceBento() {
   return (
-    <div className={styles.bento}>
-      {services.map((s, i) => (
-        <article
-          key={s.slug}
-          className={styles.bx}
-          data-rv
-          style={{ "--d": [0, 1, 0, 1, 2][i] } as React.CSSProperties}
-        >
-          <div className={styles.head}>
-            <h3>
-              <Link href={`/services/${s.slug}`}>{s.name}</Link>
-            </h3>
-            <span className={styles.price}>{s.price}</span>
+    <div className={styles.groups}>
+      {pillars.map((p, n) => {
+        const list = servicesIn(p.id);
+        const [desk, tab] = SPANS[p.id];
+        return (
+          <div key={p.id} className={styles.group}>
+            <div className={styles.pillar} data-rv>
+              <span>0{n + 1}</span>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+            </div>
+            <div className={styles.bento}>
+              {list.map((s, i) => (
+                <article
+                  key={s.slug}
+                  className={styles.bx}
+                  data-rv
+                  style={{ "--d": i, "--span": desk[i], "--span-t": tab[i] } as React.CSSProperties}
+                >
+                  <div className={styles.head}>
+                    <h4>
+                      <Link href={`/services/${s.slug}`}>{s.name}</Link>
+                    </h4>
+                    {site.showPricing && <span className={styles.price}>{s.price}</span>}
+                  </div>
+                  <p className={styles.d}>{s.short}</p>
+                  <ul className={styles.chips}>
+                    {s.features.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+                  {VIZ[s.slug]}
+                </article>
+              ))}
+            </div>
           </div>
-          <p className={styles.d}>{s.short}</p>
-          <ul className={styles.chips}>
-            {s.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          {VIZ[s.slug]}
-        </article>
-      ))}
+        );
+      })}
     </div>
   );
 }

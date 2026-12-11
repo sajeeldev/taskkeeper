@@ -112,10 +112,12 @@
 }
 .alt {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 10px;
 }
 .alt :global(.btn) {
+  flex: 1 1 auto;
   height: 46px;
   font-size: 0.9375rem;
 }

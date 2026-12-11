@@ -25,14 +25,17 @@ _5 December 2026 · Homepage design: [modern/index.html](modern/index.html) · E
 |---|---|---|
 | **Night** | `#060A16` | Hero, plan builder, hours, call to action, footer |
 | **Night card** | `#121B36` | Board cards, dark surfaces |
-| **Electric blue** | `#1F5BFF` | Glows, the logo box, London timeline, links (a brighter take on brand blue `#1747C9` for dark grounds) |
-| **Tick green** | `#22B45E` / `#3EE07F` | Buttons, ticks, "Our Support.", Karachi timeline |
+| **Logo navy** | `#012B7D` | The logo box on light grounds (sampled from the logo, `design/brand/taskkeeper-logo-source.jpg`) |
+| **Electric blue** | `#1F5BFF` | Glows, London timeline (a brighter take on brand blue `#1747C9`, which is used for links on light grounds) |
+| **Tick green** | `#03B837` / `#3EE07F` | Logo tick, buttons, ticks; the brighter `#3EE07F` for "Our Support." and the Karachi timeline |
 | **Ink** | `#0A1022` | Text on light sections |
 | **Muted** | `#55607A` | Secondary text only |
 | **Soft** | `#F4F6FB` | Services and FAQ backgrounds |
 | **White** | `#FFFFFF` | Light sections and cards |
 
-**Rules:** text on green is near-black. Glows are soft radial light behind the hero, plan builder and final call to action, never on text blocks. Gradients appear only on the "Our Support." text, the featured price card border, and the timeline bars.
+**Rules:** text on green is near-black (`#03150A` on `#03B837` is 7:1). On dark grounds the logo box turns white (`--logo-box` in `globals.css`).
+
+**Updated 12 Dec 2026 for the new logo.** The blueprint's suggested palette (navy `#101B35`, blue `#2463EB`, green `#16A36A`, grey `#F4F7FB`) was reconciled with the logo rather than adopted: the logo's own navy and green replace the old blue box and `#22B45E`, headings stay ink `#0A1022` (close to the blueprint navy), links keep `#1747C9`, and soft grey is now `#F4F7FB`. No third blue was added. Glows are soft radial light behind the hero, plan builder and final call to action, never on text blocks. Gradients appear only on the "Our Support." text, the featured price card border, and the timeline bars.
 
 ## 4. Typography
 

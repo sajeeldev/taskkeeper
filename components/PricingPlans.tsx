@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Arrow, Tick } from "./icons";
 import { plans, included } from "@/content/pricing";
 import { site } from "@/content/site";
@@ -29,10 +30,10 @@ export default function PricingPlans() {
                 </li>
               ))}
             </ul>
-            <a className={p.featured ? "btn btn-go" : "btn btn-line"} href={site.bookingUrl}>
+            <Link className={p.featured ? "btn btn-go" : "btn btn-line"} href={site.quoteUrl}>
               {p.cta}
               {p.featured && <Arrow />}
-            </a>
+            </Link>
           </div>
         ))}
       </div>

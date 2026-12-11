@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import LiveBoard from "@/components/LiveBoard";
 import Logo from "@/components/Logo";
 import ScrollWords from "@/components/ScrollWords";
@@ -14,10 +15,13 @@ import { LiveDot, LiveShortStatus, LiveStatus, LiveTime } from "@/components/Clo
 import { Arrow, Tick, TickBox } from "@/components/icons";
 import { facts, youKeep, weTake } from "@/content/home";
 import { faq } from "@/content/faq";
+import { startingPrices } from "@/content/pricing";
 import { site } from "@/content/site";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const priceLine = startingPrices.filter((p) => p.home);
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
@@ -48,24 +52,27 @@ export default function Home() {
             </span>
           </h1>
           <p className={styles.sub} data-rv style={d(2)}>
-            Outsourced sales and support for UK businesses. We take on the leads, meetings,
-            customers and admin, and work your office hours.
+            <b>{site.kind} for UK businesses.</b> From professional websites to sales outsourcing
+            and virtual assistance, we help you simplify operations, win new opportunities and grow
+            with confidence.
           </p>
           <div className="cta-row" data-rv style={d(3)}>
-            <a className="btn btn-go" href={site.bookingUrl}>
-              Book a free 15-minute call <Arrow />
-            </a>
-            <a className="btn btn-ghost" href="#plan">
-              Build your plan
+            <Link className="btn btn-go" href={site.quoteUrl}>
+              Get a free quote <Arrow />
+            </Link>
+            <a className="btn btn-ghost" href="#services">
+              Explore our services
             </a>
           </div>
           <p className={styles.terms} data-rv style={d(4)}>
-            {["Monthly rolling", "[30 days’] notice", "Start within two weeks"].map((t) => (
-              <span key={t}>
-                <Tick />
-                {t}
-              </span>
-            ))}
+            {["One point of contact", "UK business hours", "Reply within one working day"].map(
+              (t) => (
+                <span key={t}>
+                  <Tick />
+                  {t}
+                </span>
+              ),
+            )}
           </p>
         </div>
         <div className={styles.stage} data-rv style={d(4)}>
@@ -94,7 +101,7 @@ export default function Home() {
             </h2>
             <ScrollWords
               className={styles.say}
-              text="Hand us the calls, the leads, the inbox and the admin. We work your office hours, so you can run the business."
+              text="Whether you need a professional website, qualified leads, booked meetings or reliable admin support, hand it to us. We work your office hours, so you can run the business."
             />
           </div>
           <div className={styles.swap}>
@@ -145,11 +152,11 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="svc-h" data-rv>
-              Five services. <em>One partner.</em>
+              Three needs. <em>One&nbsp;partner.</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
-              Use one, or combine them. Every service runs on UK hours, with the same reporting and
-              one point of contact.
+              Build your online presence, generate new opportunities and get reliable support for
+              the daily work. Use one service, or combine them with one point of contact.
             </p>
           </div>
           <ServiceBento />
@@ -169,7 +176,7 @@ export default function Home() {
               What’s on <em>your list?</em>
             </h2>
             <p className={`lead ${styles.pickLead}`} data-rv style={d(1)}>
-              Pick the tasks you’d hand over. We’ll match them to the right service and show what
+              Pick what you need help with. We’ll match it to the right services and show what
               happens next.
             </p>
           </PlanBuilder>
@@ -181,11 +188,11 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="how-h" data-rv>
-              From first call <em>to first report</em>
+              From first message <em>to finished work</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
-              Four stages, from a 15-minute call to regular reports. You always know which stage
-              you’re in, and who to talk to.
+              Four simple stages, for a one-off website or ongoing support. You always know which
+              stage you’re in, and who to talk to.
             </p>
           </div>
           <Steps />
@@ -201,9 +208,9 @@ export default function Home() {
                 Your hours. <em>Our working day.</em>
               </h2>
               <p className="lead" data-rv style={d(1)}>
-                We work Monday to Friday, 9am to 5pm UK time. In Pakistan that’s afternoon to
-                evening, so there are no night shifts, and the people on your account stay sharp,
-                and stay with you.
+                Our team works Monday to Friday, 9am to 5pm UK time, delivering remotely from
+                Pakistan. There it’s afternoon to evening, so there are no night shifts, and the
+                people on your account stay sharp, and stay with you.
               </p>
               <p className={styles.status} data-rv style={d(2)} aria-live="polite">
                 <LiveStatus />
@@ -249,20 +256,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="sec" id="pricing" data-theme="light" aria-labelledby="price-h">
-        <div className="wrap">
-          <div className="sec-head">
-            <h2 id="price-h" data-rv>
-              Simple monthly <em>pricing</em>
-            </h2>
-            <p className="lead" data-rv style={d(1)}>
-              No long contracts. No hidden fees. Pay for the hours you need.
+      {/* Pricing (hidden while site.showPricing is false) */}
+      {site.showPricing && (
+        <section className="sec" id="pricing" data-theme="light" aria-labelledby="price-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="price-h" data-rv>
+                Clear, simple <em>pricing</em>
+              </h2>
+              <p className="lead" data-rv style={d(1)}>
+                Monthly plans for ongoing support, with no long contracts or hidden fees. Projects
+                have clear starting prices.
+              </p>
+            </div>
+            <PricingPlans />
+            <p className={styles.from} data-rv>
+              {priceLine.map((p) => (
+                <span key={p.name}>
+                  {p.home} from <b>{p.price}</b>
+                  {p.unit}
+                </span>
+              ))}
+              <Link href="/pricing">
+                See all starting prices <Arrow />
+              </Link>
             </p>
           </div>
-          <PricingPlans />
-        </div>
-      </section>
+        </section>
+      )}
 
       <Faq items={faq} />
       <Cta />

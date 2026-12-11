@@ -13,7 +13,7 @@ _Decided 5 December 2026: **Next.js**, edited by developers only, on **free stat
 | **Fonts** | `next/font`: Geist and Instrument Serif | Self-hosted at build time, so visitors' browsers never contact Google (simpler for UK GDPR) and the text doesn't jump as fonts load. |
 | **Content** | Typed TypeScript files in `content/` (services, pricing, FAQ, site details) | Developers edit through Git. One source feeds the pages, plan builder, footer, sitemap and FAQ search data, so a price changes in one place. No CMS. |
 | **Interactive parts** | Client components: live board, plan builder, live clock and hours timeline, navigation colour switch, scroll reveals | Only these send JavaScript; everything else is plain HTML. They start from the existing vanilla JS. |
-| **Contact form** | A Next.js route handler (`app/api/contact/route.ts`, a Vercel function) with a honeypot and optional Turnstile spam protection, sending through Resend to hello@gotaskkeeper.com | Runs on the same host as the site. Form data stays with us rather than going to a form company. |
+| **Contact form** | A Next.js route handler (`app/api/contact/route.ts`, a Vercel function) with a honeypot and optional Turnstile spam protection, sending through Resend to ehsan@gotaskkeeper.com | Runs on the same host as the site. Form data stays with us rather than going to a form company. |
 | **Booking** | A link or embed from Cal.com or Calendly (to choose) | "Book a free call" opens the booking page. Until one is set up, it opens an email. |
 | **Images** | Pre-sized WebP files, `next/image` with `unoptimized: true` | Already the right sizes, so Vercel's image optimisation (and its plan limits) isn't needed. |
 | **SEO** | Metadata per page, `sitemap.ts`, `robots.ts`, an Open Graph image, structured data (Organization, Service, FAQPage), en-GB | Covers what search engines and link previews read. |
@@ -25,18 +25,25 @@ _Decided 5 December 2026: **Next.js**, edited by developers only, on **free stat
 | Page | Route |
 |---|---|
 | Home | `/` |
+| Services overview | `/services` |
+| Web Design & Development | `/services/web-design-development` |
 | Sales Outsourcing | `/services/sales-outsourcing` |
 | Lead Generation | `/services/lead-generation` |
 | Appointment Setting | `/services/appointment-setting` |
-| Customer Support | `/services/customer-support` |
 | Virtual Assistance | `/services/virtual-assistance` |
+| Customer Support | `/services/customer-support` |
+| Digital Marketing | `/services/digital-marketing` |
+| Branding & Graphic Design | `/services/branding-graphic-design` |
+| Industries | `/industries` |
 | How it works | `/how-it-works` |
 | Pricing | `/pricing` |
 | About | `/about` |
-| Contact | `/contact` |
+| FAQ | `/faq` |
+| Contact (quote form) | `/contact` (`?service=<slug>` preselects a service) |
 | Privacy, Cookies, Terms | `/privacy`, `/cookies`, `/terms` |
+| Contact form endpoint | `POST /api/contact` |
 
-The five service pages share one template (`services/[slug]`), built from `content/services.ts`.
+The eight service pages share one template (`services/[slug]`), built from `content/services.ts`. Services are grouped into three pillars (online presence, new opportunities, operational support) that drive the nav menu and the service grid.
 
 ## 3. Project structure
 
@@ -48,9 +55,11 @@ app/
   services/[slug]/page.tsx
   how-it-works/  pricing/  about/  contact/  privacy/  cookies/  terms/
   sitemap.ts  robots.ts
-components/           Nav, Footer, LiveBoard, PlanBuilder, HoursTimeline,
-                      ServiceBento, PricingPlans, Faq, Cta, Reveal
-content/              site.ts, services.ts, pricing.ts, faq.ts
+  services/page.tsx  industries/  faq/
+  icon.svg  apple-icon.png  opengraph-image.png
+components/           Nav (with Services menu), Footer, Logo, LiveBoard, PlanBuilder, HoursTimeline,
+                      ServiceBento, PricingPlans, Faq, Cta, ContactForm, Reveal
+content/              site.ts, services.ts, pricing.ts, faq.ts, home.ts, pages.ts
 app/api/contact/route.ts   contact form endpoint (Vercel function)
 lib/contact.ts             contact form validation
 public/images/        London and Karachi photos, Open Graph image

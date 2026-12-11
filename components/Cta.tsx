@@ -3,8 +3,14 @@ import { Arrow } from "./icons";
 import { site } from "@/content/site";
 import styles from "./Cta.module.css";
 
-/** Closing call-to-action band with email, phone and hours. */
-export default function Cta() {
+/** Closing call-to-action band with email, phone and hours. Service pages pass their own quote button. */
+export default function Cta({
+  label = "Get started today",
+  href = site.quoteUrl,
+}: {
+  label?: string;
+  href?: string;
+}) {
   return (
     <section
       className={`sec dark ${styles.cta}`}
@@ -14,19 +20,19 @@ export default function Cta() {
     >
       <div className="wrap">
         <h2 id="cta-h" data-rv>
-          Take something <em>off your list.</em>
+          Ready to move your business <em>forward?</em>
         </h2>
         <p className="lead" data-rv style={{ "--d": 1 } as React.CSSProperties}>
-          Book a free 15-minute call. Tell us what’s taking your time, and we’ll be honest about
-          whether we can help.
+          Let Taskkeeper take care of the tasks that keep your business running. Tell us what you
+          need and we’ll send a free quote, or book a 15-minute call first.
         </p>
         <div className="cta-row" data-rv style={{ "--d": 2 } as React.CSSProperties}>
-          <a className="btn btn-go" href={site.bookingUrl}>
-            Book a free 15-minute call <Arrow />
-          </a>
-          <Link className="btn btn-ghost" href="/#plan">
-            Build your plan first
+          <Link className="btn btn-go" href={href}>
+            {label} <Arrow />
           </Link>
+          <a className="btn btn-ghost" href={site.bookingUrl}>
+            Book a free 15-minute call
+          </a>
         </div>
         <div className={styles.contact} data-rv style={{ "--d": 3 } as React.CSSProperties}>
           <div>

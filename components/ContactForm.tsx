@@ -6,6 +6,7 @@ import Script from "next/script";
 import { Arrow } from "./icons";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { BUDGETS, METHODS, SERVICES } from "@/lib/contact";
 import styles from "./ContactForm.module.css";
 
 type Turnstile = {
@@ -28,6 +29,7 @@ export default function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const box = useRef<HTMLDivElement>(null);
+  const service = useRef<HTMLSelectElement>(null);
   const widget = useRef<string | null>(null);
 
   const renderWidget = () => {
@@ -35,6 +37,12 @@ export default function ContactForm() {
       widget.current = window.turnstile.render(box.current, { sitekey: SITE_KEY, theme: "light" });
     }
   };
+  // Links such as /contact?service=web-design-development preselect that service.
+  useEffect(() => {
+    const slug = new URLSearchParams(location.search).get("service");
+    const match = services.find((s) => s.slug === slug);
+    if (match && service.current) service.current.value = match.name;
+  }, []);
   useEffect(
     () => () => {
       if (widget.current) window.turnstile?.remove(widget.current);
@@ -87,47 +95,93 @@ export default function ContactForm() {
       <div className={styles.row}>
         <label>
           <span>
-            Name <i aria-hidden="true">*</i>
+            Full name <i aria-hidden="true">*</i>
           </span>
           <input name="name" type="text" autoComplete="name" required maxLength={100} />
         </label>
         <label>
           <span>
-            Company <i aria-hidden="true">*</i>
+            Business email <i aria-hidden="true">*</i>
           </span>
-          <input name="company" type="text" autoComplete="organization" required maxLength={100} />
+          <input name="email" type="email" autoComplete="email" required maxLength={200} />
         </label>
       </div>
       <div className={styles.row}>
         <label>
           <span>
-            Email <i aria-hidden="true">*</i>
+            Company name <i aria-hidden="true">*</i>
           </span>
-          <input name="email" type="email" autoComplete="email" required maxLength={200} />
+          <input name="company" type="text" autoComplete="organization" required maxLength={100} />
         </label>
         <label>
-          <span>Phone</span>
+          <span>Phone number (optional)</span>
           <input name="phone" type="tel" autoComplete="tel" maxLength={30} />
         </label>
       </div>
-      <fieldset className={styles.services}>
-        <legend>Services you need</legend>
-        {services.map((s) => (
-          <label key={s.slug}>
-            <input type="checkbox" name="services" value={s.name} />
-            <span>{s.name}</span>
-          </label>
-        ))}
+      <div className={styles.row}>
         <label>
-          <input type="checkbox" name="services" value="Not sure yet" />
-          <span>Not sure yet</span>
+          <span>
+            Country <i aria-hidden="true">*</i>
+          </span>
+          <input
+            name="country"
+            type="text"
+            autoComplete="country-name"
+            required
+            maxLength={60}
+            defaultValue="United Kingdom"
+          />
         </label>
-      </fieldset>
+        <label>
+          <span>
+            Service required <i aria-hidden="true">*</i>
+          </span>
+          <select ref={service} name="service" required defaultValue="">
+            <option value="" disabled>
+              Choose a service
+            </option>
+            {SERVICES.map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Estimated budget</span>
+        <select name="budget" defaultValue="">
+          <option value="">Choose a range (optional)</option>
+          {BUDGETS.map((x) => (
+            <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
       <label>
         <span>
-          How can we help? <i aria-hidden="true">*</i>
+          Project description <i aria-hidden="true">*</i>
         </span>
-        <textarea name="message" rows={5} required maxLength={2000} />
+        <textarea
+          name="message"
+          rows={5}
+          required
+          maxLength={2000}
+          placeholder="What do you need, and by when?"
+        />
+      </label>
+      <fieldset className={styles.services}>
+        <legend>Preferred contact method</legend>
+        {METHODS.map((x) => (
+          <label key={x}>
+            <input type="radio" name="contact" value={x} defaultChecked={x === "Email"} />
+            <span>{x}</span>
+          </label>
+        ))}
+      </fieldset>
+      <label className={styles.consent}>
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>
+          I agree that Taskkeeper may use my details to reply to this enquiry, as described in the{" "}
+          <Link href="/privacy">Privacy Policy</Link>. <i aria-hidden="true">*</i>
+        </span>
       </label>
       <label className={styles.trap} aria-hidden="true">
         Leave this empty
@@ -135,20 +189,16 @@ export default function ContactForm() {
       </label>
       {SITE_KEY && <div ref={box} className={styles.turnstile} />}
       <button className="btn btn-ink" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Sending…" : "Send message"} <Arrow />
+        {state === "sending" ? "Sending…" : "Submit your enquiry"} <Arrow />
       </button>
-      <p className={styles.small}>
-        We’ll only use your details to reply to your enquiry. See our{" "}
-        <Link href="/privacy">Privacy Policy</Link>.
-      </p>
       <p className={styles.done} role="status">
-        {state === "sending" && "Sending your message…"}
-        {state === "sent" && "Thanks, we’ve got your message. We’ll reply within one working day."}
+        {state === "sending" && "Sending your enquiry…"}
+        {state === "sent" && "Thanks, we’ve got your enquiry. We’ll reply within one working day."}
       </p>
       <div role="alert">
         {state === "error" && (
           <p className={styles.error}>
-            Sorry, your message didn’t send. {error} Please try again, or email us at{" "}
+            Sorry, your enquiry didn’t send. {error} Please try again, or email us at{" "}
             <a href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
         )}

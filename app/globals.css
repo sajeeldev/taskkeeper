@@ -3,7 +3,7 @@
 
 :root {
   --bg: #ffffff;
-  --soft: #f4f6fb;
+  --soft: #f4f7fb;
   --line: #e3e8f1;
   --text: #0a1022;
   --muted: #55607a;
@@ -13,10 +13,16 @@
   --nline: rgba(255, 255, 255, 0.09);
   --ntext: #eef2ff;
   --nmuted: #9aa6c3;
+  /* Logo colours, sampled from design/brand/taskkeeper-logo-source.jpg */
+  --navy: #012b7d;
+  --green: #03b837;
+  /* Brighter takes for dark grounds and links */
   --blue: #1f5bff;
   --brand-blue: #1747c9;
-  --green: #22b45e;
   --green-hi: #3ee07f;
+  /* Logo box: navy on light grounds, white on dark ones (components/Logo.tsx) */
+  --logo-box: var(--navy);
+  --logo-tick: var(--green);
   /* --font-geist and --font-serif come from next/font in app/layout.tsx */
   --sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: var(--font-serif), Georgia, serif;
@@ -94,6 +100,13 @@ section {
   background: var(--night);
   color: var(--ntext);
 }
+.dark,
+[data-theme="dark"] {
+  --logo-box: #fff;
+}
+[data-theme="light"] {
+  --logo-box: var(--navy);
+}
 em {
   font-family: var(--serif);
   font-style: italic;
@@ -130,6 +143,14 @@ h3 {
 }
 .dark .lead {
   color: var(--nmuted);
+}
+.lead a {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dark .lead a {
+  color: var(--ntext);
 }
 .sec {
   padding-block: clamp(80px, 9vw, 128px);
@@ -274,10 +295,10 @@ h3 {
   color: #03150a;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 10px 30px -10px rgba(34, 180, 94, 0.7);
+    0 10px 30px -10px rgba(3, 184, 55, 0.6);
 }
 .btn-go:hover {
-  background: #2ac868;
+  background: #14c847;
   transform: translateY(-1px);
 }
 .btn-ghost {

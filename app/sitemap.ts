@@ -7,9 +7,11 @@ export const dynamic = "force-static";
 
 const pages = [
   "",
+  "/services",
+  "/industries",
   "/how-it-works",
-  "/pricing",
   "/about",
+  "/faq",
   "/contact",
   "/privacy",
   "/cookies",
@@ -17,7 +19,11 @@ const pages = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...pages, ...services.map((s) => `/services/${s.slug}`)].map((path) => ({
+  return [
+    ...pages,
+    ...(site.showPricing ? ["/pricing"] : []),
+    ...services.map((s) => `/services/${s.slug}`),
+  ].map((path) => ({
     url: `${site.url}${path}`,
   }));
 }

@@ -7,11 +7,12 @@ import { TickBox } from "./icons";
 import { site } from "@/content/site";
 import styles from "./LiveBoard.module.css";
 
-type Tag = "Sales" | "Leads" | "Meetings" | "Support" | "Admin";
+type Tag = "Web" | "Sales" | "Leads" | "Meetings" | "Support" | "Admin";
 type Task = [text: string, tag: Tag, day: string];
 type Card = { id: number; task: Task; moved?: boolean };
 
 const COLOUR: Record<Tag, string> = {
+  Web: "#2DD4BF",
   Sales: "#5B8CFF",
   Leads: "#38BDF8",
   Meetings: "#A78BFA",
@@ -35,6 +36,9 @@ const POOL: Task[] = [
   ["Verify contacts on the trade show list", "Leads", "Wed"],
   ["Write notes for Thursday’s meeting", "Meetings", "Thu"],
   ["Close resolved helpdesk tickets", "Support", "Today"],
+  ["Publish the new services page", "Web", "Thu"],
+  ["Connect the contact form to your inbox", "Web", "Today"],
+  ["Design this week’s social posts", "Web", "Wed"],
 ];
 
 let nextId = 0;
@@ -47,7 +51,7 @@ const START = {
     ["Close resolved helpdesk tickets", "Support", "Today"],
   ]),
   doing: cards([
-    ["Reply to new support emails", "Support", "Today"],
+    ["Publish the new services page", "Web", "Thu"],
     ["Update the CRM after today’s calls", "Admin", "Today"],
   ]),
   done: cards([

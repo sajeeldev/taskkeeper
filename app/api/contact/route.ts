@@ -59,7 +59,11 @@ export async function POST(request: Request) {
     `Company: ${e.company}`,
     `Email: ${e.email}`,
     `Phone: ${e.phone || "-"}`,
-    `Services: ${e.services.join(", ") || "Not given"}`,
+    `Country: ${e.country}`,
+    `Service: ${e.service}`,
+    `Budget: ${e.budget || "Not given"}`,
+    `Contact by: ${e.contact}`,
+    "Privacy Policy: agreed",
     "",
     e.message,
   ].join("\n");
@@ -72,7 +76,7 @@ export async function POST(request: Request) {
         from: CONTACT_FROM || "Taskkeeper website <website@gotaskkeeper.com>",
         to: CONTACT_TO || site.email,
         reply_to: e.email,
-        subject: `Enquiry from ${e.name}, ${e.company}`,
+        subject: `Quote request: ${e.service}, from ${e.name} (${e.company})`,
         text,
       }),
     });
