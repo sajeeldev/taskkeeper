@@ -42,7 +42,7 @@ const form = (fields: Record<string, string | string[]>) => {
   return f;
 };
 
-const ok = validate(form({ budget: "£250 to £500", message: "  Hi\r\nthere  " }));
+const ok = validate(form({ budget: "$300 to $600", message: "  Hi\r\nthere  " }));
 assert.deepEqual(ok, {
   name: "Jo Bloggs",
   email: "jo@bloggs.co.uk",
@@ -50,7 +50,7 @@ assert.deepEqual(ok, {
   phone: "",
   country: "United Kingdom",
   service: "Web Design & Development",
-  budget: "£250 to £500",
+  budget: "$300 to $600",
   contact: "Email",
   message: "Hi\nthere",
   token: "XXXX.DUMMY.TOKEN.XXXX",
@@ -72,7 +72,7 @@ assert.equal(validate(form({ country: "" })), "Please enter your country.");
 assert.equal(validate(form({ service: "Hacking" })), "Please choose a service from the list.");
 assert.equal(validate(form({ service: "" })), "Please choose a service from the list.");
 assert.equal(validate(form({ service: "Not sure yet" })).constructor, Object);
-assert.equal(validate(form({ budget: "£1m" })), "Please choose a budget from the list.");
+assert.equal(validate(form({ budget: "£250 to £500" })), "Please choose a budget from the list.");
 assert.equal(validate(form({ budget: "" })).constructor, Object);
 assert.equal(validate(form({ contact: "Fax" })), "Please choose how we should contact you.");
 // Phone or WhatsApp as the contact method needs a number.

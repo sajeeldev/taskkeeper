@@ -20,9 +20,9 @@ export default function Services() {
     <>
       <PageHero h1={c.h1} sub={c.sub}>
         <div className="cta-row">
-          <Link className="btn btn-go" href={site.quoteUrl}>
-            Get a free quote <Arrow />
-          </Link>
+          <a className="btn btn-go" href={site.bookingUrl}>
+            Book a free consultation <Arrow />
+          </a>
           <Link className="btn btn-ghost" href="/#plan">
             Not sure? Build your plan
           </Link>

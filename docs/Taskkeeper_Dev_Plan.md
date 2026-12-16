@@ -36,7 +36,7 @@ Goal: the home page matches the design, driven by content files.
 - [x] Services bento (`components/ServiceBento`), each card linking to its service page
 - [x] Plan builder (`components/PlanBuilder`, client): results open Cal.com, WhatsApp or email with the chosen services
 - [x] How it works steps
-- [x] Hours section (`components/HoursTimeline`, client): London and Karachi photos as pre-sized WebP
+- [x] Hours section (since replaced by "Wherever you are. One team."; HoursTimeline removed)
 - [x] Pricing preview (`components/PricingPlans`)
 - [x] FAQ (`components/Faq`), plain `<details>`, no JavaScript
 - [x] Closing CTA (`components/Cta`)
@@ -93,7 +93,7 @@ Source: [Taskkeeper_Website_Blueprint.md](Taskkeeper_Website_Blueprint.md) (a Ch
 - [x] New pages: `/industries` (no regulated-service claims), `/faq` (27 questions in four groups; unknown answers left as `[Confirm …]`)
 - [x] Pricing: blueprint starting prices as "From £…" cards with a scope note; monthly plans kept
 - [x] **Prices hidden for now (12 Dec 2026, owner's request):** `showPricing = false` in `content/site.ts` removes the Pricing nav/footer link, the home pricing section, prices on service cards, the plan builder and service pages, and `/pricing` from the sitemap (the route serves the 404 page). FAQ answers and page descriptions no longer quote prices. The prices stay in `content/pricing.ts` and `content/services.ts`; set the switch to `true` to bring them back
-- [x] Contact: ehsan@gotaskkeeper.com; quote form with full name, business email, company, phone, country, service, budget, description, contact method and a required privacy consent; validation and tests updated
+- [x] Contact: info@gotaskkeeper.com; quote form with full name, business email, company, phone, country, service, budget, description, contact method and a required privacy consent; validation and tests updated
 - [x] New logo traced to SVG (`public/logo.svg`, `components/Logo.tsx`, `app/icon.svg` with a dark-mode variant, `app/apple-icon.png`, Open Graph image); colour tokens aligned with the logo
 - [x] SEO: UK keyword titles and descriptions per page, sitemap, Service JSON-LD for all eight, one FAQPage on `/faq`
 - [x] Removed the dialer question ("Do you call from a UK number?")
@@ -108,10 +108,10 @@ Every placeholder still on the site, by file. Search for `[` in these files to f
 
 | Placeholder | File |
 |---|---|
-| UK phone number | `content/site.ts` (`phone`) |
+| Phone number (removed until it exists; add `phone` back in `content/site.ts`, then show it in Cta, Footer and Contact) | `content/site.ts` |
 | WhatsApp number (empty hides WhatsApp buttons) | `content/site.ts` (`whatsapp`) |
 | LinkedIn company page (empty hides it) | `content/site.ts` (`social`) |
-| Registered company name, number and address | `components/Footer.tsx` |
+| Registered company name, number and address (removed for now; add to the footer copyright line) | `components/Footer.tsx` |
 | Hourly prices `£[X]` (virtual assistance, customer support), hidden while `showPricing` is false | `content/pricing.ts`, `content/services.ts` |
 | Confirm the blueprint's starting prices (£250 website, £100 landing page, £500 e-commerce, £200 redesign, £40/month maintenance, £100 SEO, £40 logo, £150/month social media). The blueprint calls them proposed introductory prices. Hidden while `showPricing` is false | `content/pricing.ts`, `content/services.ts` (notes and FAQs) |
 | Notice period `[30 days’]`, `[one-month]` pilot | `content/faq.ts`, `content/pricing.ts` |
@@ -120,7 +120,8 @@ Every placeholder still on the site, by file. Search for `[` in these files to f
 | Website timeline, domain and hosting, maintenance scope, ownership terms | `content/faq.ts`, `content/services.ts` (web FAQ) |
 | Platforms you support (WordPress, Elementor, Shopify, WooCommerce, HTML, CSS, JavaScript) | `app/services/[slug]/page.tsx` note; list in `content/services.ts` (`tech`) |
 | Social media package contents; design file formats, ownership and printing | `content/services.ts` (marketing and branding FAQs) |
-| Whether you take clients outside the UK | `content/faq.ts` |
+| Six generated pictures (a navy placeholder shows until each file exists); prompts in `docs/Taskkeeper_Image_Prompts.md` | `public/images/` |
+| Prices are in £ in the (hidden) pricing content; switch to USD before turning `showPricing` back on, to match the USD budget list | `content/pricing.ts`, `content/services.ts` |
 | Closing deals or not; extended support hours; dedicated assistant and replacement policy; PECR/CTPS screening | `content/services.ts`, `content/faq.ts` |
 | Founder name, story and photo | `content/pages.ts` (`about`), `app/about/page.tsx` |
 | Privacy, Cookies and Terms text (the form now asks for privacy consent, so the Privacy Policy must be live first) | `components/LegalPage.tsx` |
@@ -130,7 +131,7 @@ Every placeholder still on the site, by file. Search for `[` in these files to f
 | Item | Needed by |
 |---|---|
 | ~~Logo file~~ received 12 Dec 2026 (traced to SVG) | Phase 1 |
-| WhatsApp business number, UK phone number | Phase 1 |
+| WhatsApp business number, phone number | Phase 1 |
 | Prices, VAT, setup fees, notice period, pilot terms | Phase 2 |
 | Founder name, story and photo; team photo | Phase 3 |
 | Privacy, Cookies and Terms text | Phase 3 |

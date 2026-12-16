@@ -480,7 +480,7 @@ Whether you need a website, more sales opportunities, or additional business sup
 
 - Company: Taskkeeper
 - Website: https://gotaskkeeper.com
-- Email: ehsan@gotaskkeeper.com
+- Email: info@gotaskkeeper.com
 - Delivery: Remote services for UK businesses
 
 ### Contact form fields
@@ -762,7 +762,7 @@ Digital solutions and business support to help your business move forward.
 
 ### Get in Touch
 
-- ehsan@gotaskkeeper.com
+- info@gotaskkeeper.com
 - gotaskkeeper.com
 
 ### Legal
@@ -853,7 +853,7 @@ We help businesses build their digital presence, generate new opportunities, and
 **Target market:** UK businesses  
 **Delivery model:** Remote services  
 **Website:** https://gotaskkeeper.com  
-**Contact:** ehsan@gotaskkeeper.com
+**Contact:** info@gotaskkeeper.com
 
 ---
 

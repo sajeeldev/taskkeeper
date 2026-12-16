@@ -123,14 +123,7 @@ export default function ContactForm() {
           <span>
             Country <i aria-hidden="true">*</i>
           </span>
-          <input
-            name="country"
-            type="text"
-            autoComplete="country-name"
-            required
-            maxLength={60}
-            defaultValue="United Kingdom"
-          />
+          <input name="country" type="text" autoComplete="country-name" required maxLength={60} />
         </label>
         <label>
           <span>

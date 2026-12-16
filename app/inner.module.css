@@ -164,18 +164,27 @@
 .photo {
   aspect-ratio: 4 / 5;
   border-radius: var(--r-lg);
-  border: 2px dashed #c9d1e0;
+  overflow: hidden;
   background: var(--soft);
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  font-weight: 500;
+}
+.photo > * {
+  width: 100%;
+  height: 100%;
+}
+.photo img {
+  object-fit: cover;
+  /* The portrait sits on white: multiply turns that white into the soft panel colour. */
+  mix-blend-mode: multiply;
 }
 .big {
   font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1.35;
+}
+.sign {
+  margin-top: 16px;
+  font-weight: 600;
 }
 .body {
   margin-top: 22px;
@@ -318,13 +327,32 @@
   display: grid;
   align-content: start;
   gap: 10px;
-  padding: 28px 24px;
+  padding: 14px 14px 24px;
   border-radius: var(--r);
   background: #fff;
   border: 1px solid var(--line);
 }
 .inds p {
   color: var(--muted);
+}
+.inds h3,
+.inds p,
+.inds ul {
+  padding-inline: 10px;
+}
+.indPic {
+  margin-bottom: 8px;
+  border-radius: calc(var(--r) - 6px);
+  overflow: hidden;
+  aspect-ratio: 3/2;
+}
+.indPic > div {
+  height: 100%;
+}
+.indPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .inds ul {
   display: flex;

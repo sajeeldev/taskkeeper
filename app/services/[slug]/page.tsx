@@ -39,7 +39,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   if (!s) notFound();
   const p = s.page;
 
-  const quote = `${site.quoteUrl}?service=${s.slug}`;
+  const form = `${site.contactUrl}?service=${s.slug}`;
 
   // Section order follows the content blueprint: overview, problems, included, features, process, FAQ, call to action.
   return (
@@ -55,11 +55,11 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         aside={<ServiceViz slug={s.slug} />}
       >
         <div className="cta-row">
-          <Link className="btn btn-go" href={quote}>
+          <Link className="btn btn-go" href={form}>
             {p.cta} <Arrow />
           </Link>
           <a className="btn btn-ghost" href={site.bookingUrl}>
-            Book a free call
+            Book a free consultation
           </a>
         </div>
       </PageHero>
@@ -180,7 +180,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         </div>
       </section>
 
-      <Cta label={p.cta} href={quote} />
+      <Cta label={p.cta} href={form} />
       {/* No offers/price until prices are confirmed. */}
       <JsonLd
         data={{
@@ -194,7 +194,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             "@id": `${site.url}/#organization`,
             name: site.name,
           },
-          areaServed: { "@type": "Country", name: "United Kingdom" },
+          areaServed: { "@type": "Place", name: "Worldwide" },
         }}
       />
     </>

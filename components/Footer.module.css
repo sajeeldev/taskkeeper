@@ -58,10 +58,7 @@
   line-height: 0.8;
   text-align: center;
   white-space: nowrap;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--night-2);
   user-select: none;
 }
 .base {

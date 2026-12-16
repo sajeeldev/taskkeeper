@@ -127,7 +127,7 @@ export default function Nav() {
                 ))}
                 <p className={styles.all}>
                   <Link href="/services">All services</Link>
-                  <Link href={site.quoteUrl}>Not sure? Get a free quote</Link>
+                  <a href={site.bookingUrl}>Not sure? Book a free consultation</a>
                 </p>
               </div>
             </li>
@@ -141,11 +141,11 @@ export default function Nav() {
           </ul>
         </nav>
         <div className={styles.end}>
-          <Link className={`btn btn-go ${styles.cta}`} href={site.quoteUrl}>
+          <a className={`btn btn-go ${styles.cta}`} href={site.bookingUrl}>
             <span>
-              Get a<span className={styles.long}> free</span> quote
+              Book a<span className={styles.long}> free</span> call
             </span>
-          </Link>
+          </a>
           <button
             ref={menuBtn}
             type="button"
@@ -183,12 +183,12 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <Link className="btn btn-go" href={site.quoteUrl}>
-            Get a free quote
-          </Link>
-          <a className="btn btn-ghost" href={site.bookingUrl}>
-            Book a free 15-minute call
+          <a className="btn btn-go" href={site.bookingUrl}>
+            Book a free consultation
           </a>
+          <Link className="btn btn-ghost" href={site.contactUrl}>
+            Send us a message
+          </Link>
         </nav>
       </div>
     </header>

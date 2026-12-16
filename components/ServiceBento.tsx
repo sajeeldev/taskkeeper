@@ -19,14 +19,14 @@ const VIZ: Record<string, React.ReactNode> = {
           <i />
           <i />
           <i />
-          <span>yourbusiness.co.uk</span>
+          <span>yourbusiness.com</span>
         </p>
         <div className={styles.page}>
           <b />
           <b />
           <span />
           <span />
-          <em>Get a quote</em>
+          <em>Contact us</em>
         </div>
       </div>
       <p className={styles.ping}>
@@ -93,21 +93,21 @@ const VIZ: Record<string, React.ReactNode> = {
         </thead>
         <tbody>
           <tr>
-            <td>Kestrel Dental, Leeds</td>
+            <td>Kestrel Dental, Toronto</td>
             <td>Practice manager</td>
             <td>
               <span className={styles.ok}>Verified</span>
             </td>
           </tr>
           <tr>
-            <td>Alder Logistics, Hull</td>
+            <td>Alder Logistics, Rotterdam</td>
             <td>Ops director</td>
             <td>
               <span className={styles.ok}>Verified</span>
             </td>
           </tr>
           <tr>
-            <td>Moorgate Print, York</td>
+            <td>Moorgate Print, Austin</td>
             <td>Owner</td>
             <td>
               <span className={styles.wait}>Checking</span>

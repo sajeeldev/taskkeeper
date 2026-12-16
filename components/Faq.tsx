@@ -23,7 +23,7 @@ export default function Faq({
   items,
   id = "faq",
   title = ["Questions,", "answered"],
-  lead = "The things UK businesses ask us most before they start.",
+  lead = "The things businesses ask us most before they start.",
   jsonLd = true,
   plain = false,
   ask = true,
@@ -45,7 +45,7 @@ export default function Faq({
           </p>
           {ask && (
             <div className={styles.ask} data-rv style={{ "--d": 2 } as React.CSSProperties}>
-              <p>Still deciding? Ask us anything on a free 15-minute call.</p>
+              <p>Still deciding? Ask us anything on a free consultation.</p>
               <a className="btn btn-ink" href={site.bookingUrl}>
                 Book a free call <Arrow />
               </a>

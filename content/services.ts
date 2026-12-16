@@ -20,7 +20,7 @@ export const pillars: { id: Pillar; name: string; text: string }[] = [
   {
     id: "support",
     name: "Reliable operational support",
-    text: "The inbox, admin and customer queries handled during UK business hours.",
+    text: "The inbox, admin and customer queries handled every working day.",
   },
 ];
 
@@ -42,7 +42,7 @@ export type Service = {
     /** H1 in two parts: plain, then serif italic. */
     h1: [string, string];
     sub: string;
-    /** Main call to action; links to the quote form with this service chosen. */
+    /** Main call to action; links to the contact form with this service chosen. */
     cta: string;
     overview: string;
     /** Problems the service solves. */
@@ -71,12 +71,12 @@ export const services: Service[] = [
     features: ["Business websites", "Landing pages", "E-commerce", "Redesign and maintenance"],
     price: "From £250",
     page: {
-      title: "Website Development Services UK | Taskkeeper",
+      title: "Website Design & Development Services | Taskkeeper",
       description:
-        "Small business website design and development for UK businesses: business websites, landing pages, Shopify and WooCommerce stores, redesigns and maintenance.",
+        "Website design and development for small and growing businesses worldwide: business websites, landing pages, Shopify and WooCommerce stores, redesigns and maintenance.",
       h1: ["A professional website,", "built for your business"],
       sub: "We create modern, responsive websites that help you establish your online presence, show what you do and turn visitors into enquiries.",
-      cta: "Request a website quote",
+      cta: "Start your website project",
       overview:
         "We create modern, responsive and user-friendly websites that help businesses establish their online presence, showcase their services and connect with customers. From a five-page business site to an online shop, you get one partner for the build and the upkeep.",
       problems: [
@@ -113,7 +113,7 @@ export const services: Service[] = [
         "Basic on-page SEO",
       ],
       tech: ["WordPress", "Elementor", "Shopify", "WooCommerce", "HTML", "CSS", "JavaScript"],
-      how: "Tell us what the site needs to do, get a written quote, and we design, build and launch it with you. After launch we can keep it updated.",
+      how: "Tell us on a free consultation what the site needs to do, agree the scope and price, and we design, build and launch it with you. After launch we can keep it updated.",
       faq: [
         {
           q: "Do you build WordPress websites?",
@@ -129,7 +129,7 @@ export const services: Service[] = [
         },
         {
           q: "Can you redesign our existing website?",
-          a: "Yes. We quote each redesign on the size of the site and what needs to change.",
+          a: "Yes. We price each redesign on the size of the site and what needs to change.",
         },
         {
           q: "How long does it take to build a website?",
@@ -152,9 +152,9 @@ export const services: Service[] = [
     features: ["Outbound calling", "Email follow-up", "Lead qualification", "Pipeline reports"],
     price: "Custom quote",
     page: {
-      title: "Sales Outsourcing Services UK | Taskkeeper",
+      title: "Sales Outsourcing Services | Taskkeeper",
       description:
-        "Sales outsourcing services for UK businesses: outbound calling, SDR support, follow-ups and pipeline reporting, without building an in-house sales team.",
+        "Outsourced sales for businesses worldwide: outbound calling, SDR support, follow-ups and pipeline reporting, without building an in-house sales team.",
       h1: ["An extra sales team,", "without the hiring"],
       sub: "We prospect, call, follow up and keep your pipeline moving, so your team can spend its time closing.",
       cta: "Outsource your sales",
@@ -163,7 +163,7 @@ export const services: Service[] = [
       problems: [
         "You’re still doing all your own sales",
         "Your small sales team needs more conversations",
-        "You’re testing a new product or a new part of the UK market",
+        "You’re testing a new product or a new market",
       ],
       included: [
         "B2B outbound sales",
@@ -191,7 +191,7 @@ export const services: Service[] = [
         },
         {
           q: "How is it priced?",
-          a: "A monthly fee based on the hours and targets we agree. Ask for a free quote.",
+          a: "A monthly fee based on the hours and targets we agree together on a free consultation.",
         },
       ],
     },
@@ -210,9 +210,9 @@ export const services: Service[] = [
     ],
     price: "Custom quote",
     page: {
-      title: "B2B Lead Generation Services UK | Taskkeeper",
+      title: "B2B Lead Generation Services | Taskkeeper",
       description:
-        "B2B lead generation services for UK businesses: researched, qualified prospect lists that match your ideal customer, delivered to your CRM. No bought lists.",
+        "B2B lead generation for businesses worldwide: researched, qualified prospect lists that match your ideal customer, delivered to your CRM. No bought lists.",
       h1: ["A steady pipeline", "of the right prospects"],
       sub: "We research and qualify businesses that match your ideal customer, so your team spends its time on people likely to buy.",
       cta: "Get more qualified leads",
@@ -248,7 +248,7 @@ export const services: Service[] = [
         },
         {
           q: "Is it compliant?",
-          a: "We follow UK GDPR and PECR rules for B2B outreach, including screening numbers against the Corporate Telephone Preference Service. [confirm]",
+          a: "We follow the data protection and marketing rules of each market we contact. For UK outreach that means UK GDPR and PECR, including screening numbers against the Corporate Telephone Preference Service. [confirm]",
         },
       ],
     },
@@ -262,9 +262,9 @@ export const services: Service[] = [
     features: ["First conversations", "Qualification", "Meetings booked", "Meeting notes"],
     price: "Custom quote",
     page: {
-      title: "B2B Appointment Setting UK | Taskkeeper",
+      title: "B2B Appointment Setting Services | Taskkeeper",
       description:
-        "B2B appointment setting for UK businesses: we contact your prospects, qualify interest and book meetings with decision-makers straight into your calendar.",
+        "B2B appointment setting for businesses worldwide: we contact your prospects, qualify interest and book meetings with decision-makers straight into your calendar.",
       h1: ["Qualified meetings,", "booked into your calendar"],
       sub: "We contact your prospects, have the first conversation, and book meetings with the people who make the decisions.",
       cta: "Book more meetings",
@@ -308,14 +308,14 @@ export const services: Service[] = [
     features: ["Inbox and calendar", "Data entry and CRM", "Research", "Documents"],
     price: "From £[X]/hr",
     page: {
-      title: "Virtual Assistant Services UK | Taskkeeper",
+      title: "Remote Virtual Assistant Services | Taskkeeper",
       description:
-        "Virtual assistant services for UK businesses: inbox, calendar, data entry, research and daily admin. Part-time or full-time, during UK business hours.",
+        "Remote virtual assistant services for businesses worldwide: inbox, calendar, data entry, research and daily admin. Part-time or full-time.",
       h1: ["A dedicated assistant", "for your daily admin"],
       sub: "Inbox, calendar, data entry, research, CRM updates. Hand over the tasks that fill your day and get your hours back.",
       cta: "Hire a virtual assistant",
       overview:
-        "A virtual assistant takes on the everyday admin that keeps your business running, from email and scheduling to research and spreadsheets, working in your tools during UK business hours.",
+        "A virtual assistant takes on the everyday admin that keeps your business running, from email and scheduling to research and spreadsheets, working in your tools, Monday to Friday.",
       problems: [
         "You’re buried in admin instead of running the business",
         "Your small team has no office support",
@@ -360,11 +360,11 @@ export const services: Service[] = [
     features: ["Phone and email", "Live chat", "Helpdesk tickets", "Volume reports"],
     price: "From £[X]/hr",
     page: {
-      title: "Outsourced Customer Support UK | Taskkeeper",
+      title: "Outsourced Customer Support Services | Taskkeeper",
       description:
-        "Outsourced customer support for UK businesses: phone, email and live chat during UK hours, handled in your business name and your helpdesk.",
+        "Outsourced customer support for businesses worldwide: phone, email and live chat, handled in your business name and inside your helpdesk.",
       h1: ["Customer support that feels", "like part of your team"],
-      sub: "We answer your calls, emails and chats during UK hours, so every customer gets a quick, friendly reply.",
+      sub: "We answer your calls, emails and chats during our working hours, so every customer gets a quick, friendly reply.",
       cta: "Outsource customer support",
       overview:
         "We provide remote customer support to help you respond to enquiries, manage customer requests and keep customers happy, using your business name, your tone and your processes.",
@@ -393,7 +393,7 @@ export const services: Service[] = [
         },
         {
           q: "What hours do you cover?",
-          a: "Monday to Friday, 9am–5pm UK time. [Extended hours on request: confirm]",
+          a: "Monday to Friday, 9am–5pm UK time. The site shows these hours in your own time zone. [Extended or different hours on request: confirm]",
         },
         {
           q: "How do you learn our products?",
@@ -412,9 +412,9 @@ export const services: Service[] = [
     features: ["Social media", "Email marketing", "Google Business Profile", "SEO"],
     price: "From £150/month",
     page: {
-      title: "Digital Marketing Services UK | Taskkeeper",
+      title: "Digital Marketing Services | Taskkeeper",
       description:
-        "Digital marketing services for UK businesses: social media management, content, email newsletters, Google Business Profile and SEO foundations.",
+        "Digital marketing for small businesses worldwide: social media management, content, email newsletters, Google Business Profile and SEO foundations.",
       h1: ["Stay visible online,", "without the daily effort"],
       sub: "We plan, create and publish your social posts, newsletters and website updates, so your business keeps showing up where customers look.",
       cta: "Grow your online presence",
@@ -448,7 +448,7 @@ export const services: Service[] = [
         },
         {
           q: "How much does social media management cost?",
-          a: "It depends on the platforms and how often you post. Ask for a free quote. [Confirm what’s included: platforms and posts per month.]",
+          a: "It depends on the platforms and how often you post. We agree it on a free consultation. [Confirm what’s included: platforms and posts per month.]",
         },
       ],
     },
@@ -463,9 +463,9 @@ export const services: Service[] = [
     features: ["Logo design", "Brand identity", "Print design", "Social graphics"],
     price: "Logos from £40",
     page: {
-      title: "Branding & Graphic Design Services UK | Taskkeeper",
+      title: "Branding & Graphic Design Services | Taskkeeper",
       description:
-        "Branding and graphic design for UK businesses: logo design, brand identity, business cards, brochures, presentations and social media graphics.",
+        "Branding and graphic design for businesses worldwide: logo design, brand identity, business cards, brochures, presentations and social media graphics.",
       h1: ["A brand that looks", "as good as your work"],
       sub: "From your logo to your brochures and social posts, we design the pieces that make your business look consistent and professional.",
       cta: "Build your brand",
@@ -493,7 +493,7 @@ export const services: Service[] = [
       faq: [
         {
           q: "How much does a logo cost?",
-          a: "It depends on what you need, from a single logo to a full brand identity. Ask for a free quote.",
+          a: "It depends on what you need, from a single logo to a full brand identity. We agree it on a free consultation.",
         },
         {
           q: "What files do I get?",

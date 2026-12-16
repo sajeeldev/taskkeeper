@@ -8,7 +8,7 @@ import { services } from "@/content/services";
 import { site, whatsappUrl } from "@/content/site";
 import styles from "./PlanBuilder.module.css";
 
-/** "What's on your list?": task chips map to services; the result card links to the quote form, Cal.com, WhatsApp or email. */
+/** "What's on your list?": task chips map to services; the result card links to Cal.com, the contact form, WhatsApp or email. */
 export default function PlanBuilder({ children }: { children: React.ReactNode }) {
   const [on, setOn] = useState(() => planTasks.map((t) => !!t.on));
   const count = on.filter(Boolean).length;
@@ -21,10 +21,10 @@ export default function PlanBuilder({ children }: { children: React.ReactNode })
   // Cal.com fills its "Additional notes" field from ?notes=.
   const booking = `${site.bookingUrl}?notes=${encodeURIComponent(message)}`;
   const whatsapp = whatsappUrl(message);
-  const subject = `Free 15-minute call${picked.length ? `: ${names}` : ""}`;
+  const subject = `Free consultation${picked.length ? `: ${names}` : ""}`;
   const mail = `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
-  // The quote form preselects the first chosen service.
-  const quote = picked.length ? `${site.quoteUrl}?service=${picked[0].slug}` : site.quoteUrl;
+  // The contact form preselects the first chosen service.
+  const form = picked.length ? `${site.contactUrl}?service=${picked[0].slug}` : site.contactUrl;
 
   return (
     <div className={styles.grid}>
@@ -76,22 +76,22 @@ export default function PlanBuilder({ children }: { children: React.ReactNode })
           </ul>
         </div>
         <dl className={styles.dl}>
-          <dt>Quote</dt>
-          <dd>Free, in writing</dd>
+          <dt>First step</dt>
+          <dd>A free consultation</dd>
           <dt>Contact</dt>
           <dd>One named point of contact</dd>
           <dt>Hours</dt>
-          <dd>Monday to Friday, UK time</dd>
+          <dd>{site.hours.short}</dd>
           <dt>Reply</dt>
           <dd>Within one working day</dd>
         </dl>
-        <Link className="btn btn-go" href={quote}>
-          Get a quote for this plan <Arrow />
-        </Link>
+        <a className="btn btn-go" href={booking}>
+          Talk this plan through <Arrow />
+        </a>
         <div className={styles.alt}>
-          <a className="btn btn-ghost" href={booking}>
-            Book a call
-          </a>
+          <Link className="btn btn-ghost" href={form}>
+            Send a message
+          </Link>
           {whatsapp && (
             <a className="btn btn-ghost" href={whatsapp}>
               WhatsApp us

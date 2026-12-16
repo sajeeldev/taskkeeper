@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
-import { LiveStatus, LiveTime } from "@/components/Clock";
 import { Arrow } from "@/components/icons";
 import { contact as c } from "@/content/pages";
 import { site, whatsappUrl } from "@/content/site";
@@ -24,10 +23,13 @@ export default function Contact() {
         <div className={`wrap ${styles.contact}`}>
           <div className={styles.reach}>
             <div className={`dark ${styles.book}`} data-rv>
-              <h2>Prefer to talk first?</h2>
-              <p>Book a free 15-minute call about what you need. Pick a slot that suits you.</p>
+              <h2>Book a free consultation</h2>
+              <p>
+                Pick a time that suits you. We’ll talk through what you need and agree the scope,
+                people and price together.
+              </p>
               <a className="btn btn-go" href={site.bookingUrl}>
-                Book a free 15-minute call <Arrow />
+                Book a free consultation <Arrow />
               </a>
               {whatsapp && (
                 <a className="btn btn-ghost" href={whatsapp}>
@@ -42,31 +44,17 @@ export default function Contact() {
                 <dd>
                   <a href={`mailto:${site.email}`}>{site.email}</a>
                 </dd>
-                <dt>Phone</dt>
-                <dd>{site.phone}</dd>
                 <dt>Hours</dt>
                 <dd>{site.hours.label}</dd>
                 <dt>Delivery</dt>
-                <dd>Remote services for UK businesses</dd>
-                <dt>Right now</dt>
-                <dd>
-                  London{" "}
-                  <b>
-                    <LiveTime zone="uk" />
-                  </b>{" "}
-                  · {site.team.city}{" "}
-                  <b>
-                    <LiveTime zone="team" />
-                  </b>
-                </dd>
+                <dd>Remote, for businesses worldwide</dd>
+                <dt>Reply</dt>
+                <dd>Within one working day</dd>
               </dl>
-              <p className={styles.status} aria-live="polite">
-                <LiveStatus />
-              </p>
             </div>
           </div>
           <div data-rv style={{ "--d": 1 } as React.CSSProperties}>
-            <h2 className={`${styles.h3} ${styles.formH}`}>Request a free quote</h2>
+            <h2 className={`${styles.h3} ${styles.formH}`}>Send us a message</h2>
             <ContactForm />
           </div>
         </div>

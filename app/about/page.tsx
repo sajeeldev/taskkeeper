@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
+import Photo from "@/components/Photo";
 import Cta from "@/components/Cta";
 import { about as c } from "@/content/pages";
 import styles from "@/app/inner.module.css";
@@ -13,19 +14,33 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <PageHero h1={c.h1} sub={c.sub} />
+      <PageHero
+        h1={c.h1}
+        sub={c.sub}
+        image={{
+          src: "/images/about-workspace.webp",
+          alt: "Two colleagues planning work together at a laptop in a bright office",
+        }}
+      />
 
       <section className="sec" data-theme="light" aria-labelledby="team-h">
         <div className={`wrap ${styles.story}`}>
-          {/* Placeholder until a real photo arrives: the copy deck rules out stock photos of people. */}
+          {/* The founder's own photo (never a generated or stock one). */}
           <div className={styles.photo} data-rv>
-            [Founder photo]
+            <Photo
+              src="/images/founder.webp"
+              alt={`Portrait of ${c.founder}, Founder & CEO of Taskkeeper`}
+              width={960}
+              height={1200}
+              sizes="(max-width: 1020px) 100vw, 480px"
+            />
           </div>
           <div data-rv style={{ "--d": 1 } as React.CSSProperties}>
             <h2 id="team-h" className={styles.h2s}>
               Our <em>team</em>
             </h2>
             <p className={styles.big}>{c.story}</p>
+            <p className={styles.sign}>{c.founder}, Founder &amp; CEO</p>
             <p className={styles.body}>{c.team}</p>
           </div>
         </div>

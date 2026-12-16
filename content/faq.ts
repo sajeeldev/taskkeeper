@@ -6,7 +6,7 @@ export type Qa = { q: string; a: string };
 const general = {
   what: {
     q: "What is Taskkeeper?",
-    a: "A business support and digital solutions company for UK businesses. We build websites, find and contact new prospects, and take on day-to-day admin and customer support, delivered remotely during UK business hours.",
+    a: "A business support and digital solutions company for businesses worldwide. We build websites, find and contact new prospects, and take on day-to-day admin and customer support, delivered by our remote team.",
   },
   services: {
     q: "What services does Taskkeeper provide?",
@@ -14,7 +14,7 @@ const general = {
   },
   countries: {
     q: "Which countries do you serve?",
-    a: "We focus on businesses in the UK. [Confirm whether you also take clients outside the UK.]",
+    a: "Businesses anywhere in the world. We work remotely and in English, so it doesn’t matter where you’re based. Tell us your country and we’ll show how our working hours line up with yours.",
   },
   small: {
     q: "Do you work with startups and small businesses?",
@@ -22,30 +22,30 @@ const general = {
   },
   project: {
     q: "Can I hire Taskkeeper for one project?",
-    a: "Yes. Websites, landing pages, redesigns, logos and other design work are quoted as one-off projects.",
+    a: "Yes. Websites, landing pages, redesigns, logos and other design work are agreed as one-off projects.",
   },
   monthly: {
     q: "Do you offer ongoing monthly support?",
     a: "Yes. Virtual assistance, customer support, sales, lead generation, social media and website maintenance run monthly, on a rolling agreement with [30 days’] notice.",
   },
   quote: {
-    q: "How can I request a quote?",
-    a: "Fill in the form on our contact page, email ehsan@gotaskkeeper.com, or book a free 15-minute call. Quotes are free, and we reply within one working day.",
+    q: "How do we get started?",
+    a: "Book a free consultation, or send the form on our contact page or an email to info@gotaskkeeper.com. On the call we agree the scope, the people and the price together, then confirm it in writing. We reply to every enquiry within one working day.",
   },
   based: {
-    q: "Where is your team based?",
-    a: "In Pakistan. We work UK business hours, and our team speaks fluent English. Your customers and prospects deal with trained professionals who represent your business properly.",
+    q: "When is your team available?",
+    a: "Monday to Friday, 9am–5pm UK time (the site shows this in your own time zone). We work remotely and speak fluent English. Your customers and prospects deal with trained professionals who represent your business properly.",
   },
   data: {
     q: "How do you keep our data safe?",
-    a: "Every team member signs an NDA. We only access the systems we need, share passwords through a secure password manager, and follow UK GDPR rules for personal data.",
+    a: "Every team member signs an NDA. We only access the systems we need, share passwords through a secure password manager, and handle personal data under GDPR principles, or the rules of your own market.",
   },
 };
 
 const sales = {
   uk: {
-    q: "Do you provide UK business outreach?",
-    a: "Yes. Our sales, lead generation and appointment-setting work focuses on UK businesses, during UK business hours.",
+    q: "Can you reach prospects in other countries?",
+    a: "Yes. We contact businesses in the markets you sell to, in English, and agree the target countries and calling times with you before we start.",
   },
   calling: {
     q: "Can you handle cold calling?",
@@ -79,8 +79,8 @@ const support = {
     a: "Yes. We handle email, live chat and phone support in your business name and tone, inside your helpdesk.",
   },
   hours: {
-    q: "Can you work UK business hours?",
-    a: "Yes. We work Monday to Friday, 9am to 5pm UK time. [Extended hours on request: confirm]",
+    q: "Can you work in my time zone?",
+    a: "Our standard hours are Monday to Friday, 9am to 5pm UK time, and the site shows them in your own time zone. [Extended or different hours on request: confirm]",
   },
   time: {
     q: "Can you provide part-time or full-time support?",
@@ -156,7 +156,7 @@ export const faq: Qa[] = [
   general.data,
   {
     q: "Do I have to sign a long contract?",
-    a: "No. Monthly services run on a rolling agreement with [30 days’] notice. Projects are quoted up front.",
+    a: "No. Monthly services run on a rolling agreement with [30 days’] notice. Projects are agreed up front.",
   },
   sales.crm,
 ];

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/content/site";
+import { about } from "@/content/pages";
 import "./globals.css";
 
 // Variable font: one file covers the 400/500/600 weights the design uses.
@@ -19,11 +20,11 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Taskkeeper | Website Development, Sales Outsourcing & Business Support UK",
+    default: "Taskkeeper | Website Development, Sales Outsourcing & Remote Business Support",
     template: "%s | Taskkeeper",
   },
   description:
-    "Digital solutions and business support for UK businesses: website development, sales outsourcing, lead generation, appointment setting, virtual assistants and customer support.",
+    "Digital solutions and business support for businesses worldwide: website development, sales outsourcing, lead generation, appointment setting, virtual assistants and customer support.",
   // Pages set only title, description and alternates.canonical; og/twitter title, description
   // and url follow from those, and the image comes from app/opengraph-image.png.
   openGraph: { siteName: site.name, locale: "en_GB", type: "website" },
@@ -58,14 +59,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             logo: `${site.url}/logo.svg`,
             slogan: site.tagline,
             description: site.summary,
-            areaServed: { "@type": "Country", name: "United Kingdom" },
+            areaServed: { "@type": "Place", name: "Worldwide" },
             ...(site.social.length && { sameAs: site.social.map((l) => l.href) }),
             email: site.email,
+            founder: { "@type": "Person", name: about.founder },
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer service",
               email: site.email,
-              areaServed: "GB",
               availableLanguage: "English",
             },
           }}

@@ -51,7 +51,7 @@ export const plans: Plan[] = [
 ];
 
 export const included = [
-  "UK working hours",
+  "Fixed weekday working hours",
   "One named point of contact",
   "NDAs and secure data handling",
   "Monthly rolling terms",

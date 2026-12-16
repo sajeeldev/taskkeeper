@@ -6,13 +6,14 @@
   --soft: #f4f7fb;
   --line: #e3e8f1;
   --text: #0a1022;
-  --muted: #55607a;
-  --night: #060a16;
-  --night-2: #0c1328;
-  --night-3: #121b36;
+  --muted: #424c63;
+  /* Dark grounds: deep navy, in the family of the logo's #012b7d */
+  --night: #04122f;
+  --night-2: #0a1c42;
+  --night-3: #112652;
   --nline: rgba(255, 255, 255, 0.09);
   --ntext: #eef2ff;
-  --nmuted: #9aa6c3;
+  --nmuted: #a9b5d1;
   /* Logo colours, sampled from design/brand/taskkeeper-logo-source.jpg */
   --navy: #012b7d;
   --green: #03b837;
@@ -293,21 +294,20 @@ h3 {
 .btn-go {
   background: var(--green);
   color: #03150a;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 10px 30px -10px rgba(3, 184, 55, 0.6);
 }
 .btn-go:hover {
   background: #14c847;
   transform: translateY(-1px);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--nline);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--ntext);
 }
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.18);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
 }
 .btn-ink {
   background: var(--text);
@@ -318,11 +318,10 @@ h3 {
   transform: translateY(-1px);
 }
 .btn-line {
-  border: 1px solid var(--line);
-  background: #fff;
+  background: var(--soft);
 }
 .btn-line:hover {
-  border-color: #c9d1e0;
+  background: var(--line);
 }
 
 /* scroll reveal: .js is set in <head> (app/layout.tsx); .in is added by components/Reveal */

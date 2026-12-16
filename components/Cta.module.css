@@ -1,80 +1,60 @@
+/* The closing band: a whole field of the logo's navy, the ask left and the ways to reach us right. */
 .cta {
-  overflow: hidden;
-  isolation: isolate;
-  text-align: center;
+  background: var(--navy);
 }
-.cta::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: -520px;
-  width: 1400px;
-  height: 900px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    closest-side,
-    rgba(31, 91, 255, 0.55),
-    rgba(34, 180, 94, 0.12) 60%,
-    transparent
-  );
+.grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
 }
 .cta h2 {
-  font-size: clamp(2.6rem, 6.4vw, 6rem);
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
   letter-spacing: -0.05em;
-  line-height: 0.98;
+  line-height: 1;
 }
 .cta h2 em {
-  background: linear-gradient(100deg, #3ee07f, #a9f7c8 55%, #3ee07f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--green-hi);
 }
 .cta :global(.lead) {
-  margin: 24px auto 0;
+  margin-top: 24px;
+  max-width: 30em;
+  color: var(--ntext);
+}
+.cta :global(.cta-row) {
+  justify-content: flex-start;
 }
 .contact {
-  margin-top: clamp(56px, 7vw, 88px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--nline);
-  border-radius: var(--r-lg);
-  background: rgba(6, 10, 22, 0.5);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  text-align: left;
+  gap: 8px;
 }
-.contact > * {
-  padding: 24px 28px;
-  border-left: 1px solid var(--nline);
+.contact > div {
+  padding: 22px 28px;
+  border-radius: var(--r);
+  background: rgba(4, 18, 47, 0.5);
 }
-.contact > :first-child {
-  border-left: 0;
-}
-.contact small {
-  display: block;
-  font-size: 0.8125rem;
+.contact dt {
+  font-size: 0.875rem;
   color: var(--nmuted);
-  margin-bottom: 6px;
 }
-.contact a,
-.contact span {
-  font-size: 1.125rem;
+.contact dd {
+  margin-top: 4px;
+  font-size: 1.1875rem;
   font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.contact a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 4px;
 }
 .contact a:hover {
   color: var(--green-hi);
+  text-decoration-color: currentColor;
 }
 
 @media (max-width: 1020px) {
-  .contact {
+  .grid {
     grid-template-columns: 1fr;
-  }
-  .contact > * {
-    border-left: 0;
-    border-top: 1px solid var(--nline);
-  }
-  .contact > :first-child {
-    border-top: 0;
   }
 }

@@ -1,13 +1,57 @@
-// Home page lists: facts strip, handover, plan builder tasks, steps (also used on service pages).
+// Home page lists: why card, commitments, handover, plan builder tasks, steps (also used on service pages).
 
-export const facts = [
-  "Websites, sales and support in one place",
-  "UK hours, Monday to Friday",
-  "One named point of contact",
-  "Free, no-obligation quotes",
+/** Hero card. Only promises the rest of the site already makes. */
+export const why = [
+  "One point of contact for everything",
+  "A reply within one working day",
+  "A free consultation to plan it together",
+  "Start small, scale up or down",
+  "No long contracts",
   "NDAs on every account",
-  "UK GDPR data handling",
-  "Your tools, your tone of voice",
+];
+
+/** Commitments band: what a client can count on, in place of the usual company statistics. */
+export const commitments = [
+  {
+    big: "1 day",
+    title: "Reply time",
+    text: "Every enquiry gets an answer within one working day.",
+  },
+  {
+    big: "Free",
+    title: "Consultation",
+    text: "We agree the scope, people and price together on a call. No obligation.",
+  },
+  {
+    big: "Mon–Fri",
+    title: "Working hours",
+    text: "9am–5pm UK time.",
+  },
+  {
+    big: "Monthly",
+    title: "No lock-in",
+    text: "Ongoing work runs month to month. Projects are agreed up front.",
+  },
+];
+
+/** "Wherever you are. One team.": how remote work with us runs day to day. */
+export const together = [
+  {
+    title: "One point of contact",
+    text: "One person who knows your account and answers your questions.",
+  },
+  {
+    title: "Inside your tools",
+    text: "We work in your CRM, inbox, helpdesk and calendar, so everything stays in one place.",
+  },
+  {
+    title: "Clear updates",
+    text: "Regular notes on what’s done and what’s next, so nothing comes as a surprise.",
+  },
+  {
+    title: "Set working hours",
+    text: "Monday to Friday, 9am–5pm UK time, with a reply within one working day.",
+  },
 ];
 
 export const youKeep = [
@@ -48,14 +92,14 @@ export const planTasks: { label: string; service: string; on?: boolean }[] = [
 
 export const steps = [
   {
-    title: "Tell us what you need",
-    text: "Share your goals through the quote form or on a free 15-minute call. We’ll be honest about whether we can help.",
+    title: "Book a free consultation",
+    text: "Tell us what’s taking up your time and what success looks like. We’ll be honest about whether we can help.",
     chip: "Free, no obligation",
   },
   {
-    title: "Get a tailored solution",
-    text: "A written proposal with the scope, deliverables, start date and price. Nothing hidden for later.",
-    chip: "In writing",
+    title: "Plan it together",
+    text: "On the call we agree the scope, the people, the start date and the price, then confirm it in writing.",
+    chip: "Agreed with you",
   },
   {
     title: "We get to work",

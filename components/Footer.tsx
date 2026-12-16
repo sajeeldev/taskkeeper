@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import Clock from "./Clock";
 import { site } from "@/content/site";
 import styles from "./Footer.module.css";
 
@@ -16,13 +15,13 @@ export default function Footer() {
             </Link>
             <p className={styles.tag}>{site.tagline}</p>
             <p className={styles.summary}>
-              Digital solutions and business support to help your business move forward.
+              Digital solutions and business support to help your business move forward. Based in{" "}
+              {site.team.city}, {site.team.country}, working with businesses worldwide.
             </p>
             <ul className={styles.contact}>
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
-              <li>{site.phone}</li>
               {site.social.map((l) => (
                 <li key={l.href}>
                   <a href={l.href}>{l.label}</a>
@@ -51,8 +50,9 @@ export default function Footer() {
             </ul>
           </nav>
           <div className={styles.time}>
-            <h2>Right now</h2>
-            <Clock />
+            <h2>Hours</h2>
+            <p>{site.hours.short}</p>
+            <p>Replies within one working day</p>
           </div>
         </div>
         <p className={styles.word} aria-hidden="true">
@@ -60,25 +60,13 @@ export default function Footer() {
         </p>
         <div className={styles.base}>
           <p>
-            © {new Date().getFullYear()} {site.name}. [Registered company name, number and address.]{" "}
+            © {new Date().getFullYear()} {site.name}.{" "}
             {site.legal.map((l, i) => (
               <span key={l.href}>
                 {i > 0 && " · "}
                 <Link href={l.href}>{l.label}</Link>
               </span>
             ))}
-          </p>
-          <p className={styles.credits}>
-            Photos:{" "}
-            <a href="https://commons.wikimedia.org/w/index.php?curid=85303462">
-              “City of London skyline 27.12.2019”
-            </a>{" "}
-            by QuintusPetillius,{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>;{" "}
-            <a href="https://commons.wikimedia.org/w/index.php?curid=174898053">
-              “Karachi Skyline”
-            </a>{" "}
-            by Ktownboy103, CC0. Via Wikimedia Commons.
           </p>
         </div>
       </div>

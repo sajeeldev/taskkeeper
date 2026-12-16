@@ -14,24 +14,23 @@ export const site = {
   tagline: "Your Task. Our Support.",
   /** Positioning line under the logo. */
   kind: "Digital Solutions & Business Support",
-  summary: "Digital solutions and business support for UK businesses.",
+  summary: "Digital solutions and business support for businesses worldwide.",
   url: "https://gotaskkeeper.com",
-  email: "ehsan@gotaskkeeper.com",
-  // Placeholder until the number exists; then also link it with tel:.
-  phone: "[UK phone number]",
+  email: "info@gotaskkeeper.com",
   // Digits only with country code, no "+" or spaces, e.g. "447700900123". Empty hides WhatsApp links.
   whatsapp: "",
   bookingUrl: "https://cal.com/taskkeeper/free-call",
   showPricing,
-  /** The main call to action everywhere: the quote form. */
-  quoteUrl: "/contact",
+  /** The second call to action: the contact form. The main one is bookingUrl, a free consultation. */
+  contactUrl: "/contact",
   hours: {
-    label: "Monday to Friday, 9am–5pm UK",
-    short: "Mon–Fri, 9am–5pm UK",
+    label: "Monday to Friday, 9am–5pm UK time",
+    short: "Mon–Fri, 9am–5pm UK time",
     timeZone: "Europe/London",
     open: 9,
     close: 17,
   },
+  // Shown only in the footer ("Based in …"); the clocks use timeZone.
   team: { city: "Karachi", country: "Pakistan", timeZone: "Asia/Karachi" },
   // Add the LinkedIn company page here once it exists; the footer and Organization data pick it up.
   social: [] as Link[],

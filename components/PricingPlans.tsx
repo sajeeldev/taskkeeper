@@ -30,7 +30,7 @@ export default function PricingPlans() {
                 </li>
               ))}
             </ul>
-            <Link className={p.featured ? "btn btn-go" : "btn btn-line"} href={site.quoteUrl}>
+            <Link className={p.featured ? "btn btn-go" : "btn btn-line"} href={site.contactUrl}>
               {p.cta}
               {p.featured && <Arrow />}
             </Link>

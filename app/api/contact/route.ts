@@ -76,7 +76,7 @@ export async function POST(request: Request) {
         from: CONTACT_FROM || "Taskkeeper website <website@gotaskkeeper.com>",
         to: CONTACT_TO || site.email,
         reply_to: e.email,
-        subject: `Quote request: ${e.service}, from ${e.name} (${e.company})`,
+        subject: `Enquiry: ${e.service}, from ${e.name} (${e.company})`,
         text,
       }),
     });

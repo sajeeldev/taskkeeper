@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import Photo from "@/components/Photo";
 import Cta from "@/components/Cta";
 import { Arrow } from "@/components/icons";
 import { industries as c } from "@/content/pages";
@@ -19,14 +20,21 @@ const name = (slug: string) => services.find((s) => s.slug === slug)!.name;
 export default function Industries() {
   return (
     <>
-      <PageHero h1={c.h1} sub={c.sub}>
+      <PageHero
+        h1={c.h1}
+        sub={c.sub}
+        image={{
+          src: "/images/industries.webp",
+          alt: "Small business owners from different trades talking together in a bright shared workspace",
+        }}
+      >
         <div className="cta-row">
-          <Link className="btn btn-go" href={site.quoteUrl}>
-            Get a free quote <Arrow />
-          </Link>
-          <a className="btn btn-ghost" href={site.bookingUrl}>
-            Book a free call
+          <a className="btn btn-go" href={site.bookingUrl}>
+            Book a free consultation <Arrow />
           </a>
+          <Link className="btn btn-ghost" href={site.contactUrl}>
+            Send us a message
+          </Link>
         </div>
       </PageHero>
 
@@ -38,6 +46,15 @@ export default function Industries() {
           <ul className={styles.inds}>
             {c.list.map((x, i) => (
               <li key={x.name} data-rv style={{ "--d": i % 3 } as React.CSSProperties}>
+                <div className={styles.indPic}>
+                  <Photo
+                    src={`/images/industry-${x.slug}.webp`}
+                    alt={x.alt}
+                    width={1200}
+                    height={800}
+                    sizes="(max-width: 600px) 100vw, (max-width: 1020px) 50vw, 400px"
+                  />
+                </div>
                 <h3>{x.name}</h3>
                 <p>{x.text}</p>
                 <ul aria-label={`Services for ${x.name}`}>

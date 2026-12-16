@@ -3,45 +3,13 @@
   overflow: hidden;
   isolation: isolate;
 }
-/* Grid lines and glow, as on the home hero. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 20%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 70% at 30% 20%, #000 20%, transparent 75%);
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 30%;
-  top: -320px;
-  width: 1200px;
-  height: 900px;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    closest-side,
-    rgba(31, 91, 255, 0.45),
-    rgba(31, 91, 255, 0.12) 55%,
-    transparent
-  );
-}
 .hero h1 {
   font-size: clamp(2.6rem, 6vw, 5.4rem);
   line-height: 0.98;
   max-width: 13em;
 }
 .hero h1 em {
-  background: linear-gradient(100deg, #3ee07f 10%, #a9f7c8 55%, #3ee07f 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--green-hi);
 }
 .eyebrow {
   margin-bottom: 22px;
@@ -59,7 +27,7 @@
 .sub {
   margin-top: 26px;
   font-size: clamp(1.125rem, 1.6vw, 1.35rem);
-  color: var(--nmuted);
+  color: var(--ntext);
   max-width: 34em;
 }
 .extra {
@@ -84,7 +52,11 @@
   border-radius: var(--r-lg);
   background: #fff;
   color: var(--text);
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+/* A picture on the right instead of a card. */
+.pic {
+  border-radius: var(--r-lg);
+  overflow: hidden;
 }
 
 @media (max-width: 1020px) {

@@ -17,13 +17,14 @@ export type Enquiry = {
 };
 
 export const SERVICES = [...services.map((s) => s.name), "Not sure yet"];
+// In USD for a worldwide audience; prices themselves stay hidden (site.showPricing).
 export const BUDGETS = [
-  "Under £250",
-  "£250 to £500",
-  "£500 to £1,000",
-  "£1,000 to £2,500",
-  "£2,500 to £5,000",
-  "Over £5,000",
+  "Under $300",
+  "$300 to $600",
+  "$600 to $1,200",
+  "$1,200 to $3,000",
+  "$3,000 to $6,000",
+  "Over $6,000",
   "Not sure yet",
 ];
 export const METHODS = ["Email", "Phone", "WhatsApp"];

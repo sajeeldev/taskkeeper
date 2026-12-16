@@ -1,3 +1,4 @@
+import Photo from "./Photo";
 import styles from "./PageHero.module.css";
 
 type Props = {
@@ -9,13 +10,15 @@ type Props = {
   children?: React.ReactNode;
   /** Visual on the right (stacks below on small screens). */
   aside?: React.ReactNode;
+  /** Or a picture on the right, from public/ (a placeholder shows until the file exists). */
+  image?: { src: string; alt: string };
 };
 
 /** Dark hero for inner pages: grid lines and blue glow from the home hero, H1 in two parts. */
-export default function PageHero({ h1, sub, eyebrow, children, aside }: Props) {
+export default function PageHero({ h1, sub, eyebrow, children, aside, image }: Props) {
   return (
     <section className={`dark ${styles.hero}`} data-theme="dark" data-hero aria-labelledby="h1">
-      <div className={`wrap ${aside ? styles.split : ""}`}>
+      <div className={`wrap ${aside || image ? styles.split : ""}`}>
         <div>
           {eyebrow && (
             <p className={styles.eyebrow} data-rv>
@@ -37,6 +40,11 @@ export default function PageHero({ h1, sub, eyebrow, children, aside }: Props) {
         {aside && (
           <div className={styles.aside} data-rv style={{ "--d": 3 } as React.CSSProperties}>
             {aside}
+          </div>
+        )}
+        {image && (
+          <div className={styles.pic} data-rv style={{ "--d": 3 } as React.CSSProperties}>
+            <Photo {...image} width={1200} height={900} sizes="(max-width: 1020px) 100vw, 560px" />
           </div>
         )}
       </div>
