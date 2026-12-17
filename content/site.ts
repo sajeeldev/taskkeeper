@@ -31,7 +31,7 @@ export const site = {
     close: 17,
   },
   // Shown only in the footer ("Based in …"); the clocks use timeZone.
-  team: { city: "Karachi", country: "Pakistan", timeZone: "Asia/Karachi" },
+  team: { city: "Islamabad", country: "Pakistan", timeZone: "Asia/Karachi" },
   // Add the LinkedIn company page here once it exists; the footer and Organization data pick it up.
   social: [] as Link[],
 

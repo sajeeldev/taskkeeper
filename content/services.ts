@@ -1,8 +1,8 @@
-// The eight services, grouped into three pillars. Home, /services, plan builder, nav, footer,
+// The nine services, grouped into three pillars. Home, /services, plan builder, nav, footer,
 // contact form and the service pages all read from here.
 // [Bracketed] text is a placeholder until confirmed (see docs/Taskkeeper_Dev_Plan.md, "Fill in before publishing").
 
-import type { Qa } from "./faq";
+import { ai, type Qa } from "./faq";
 
 export type Pillar = "presence" | "growth" | "support";
 
@@ -20,7 +20,7 @@ export const pillars: { id: Pillar; name: string; text: string }[] = [
   {
     id: "support",
     name: "Reliable operational support",
-    text: "The inbox, admin and customer queries handled every working day.",
+    text: "The inbox, admin and customer queries handled every working day, and the repetitive work automated.",
   },
 ];
 
@@ -504,6 +504,60 @@ export const services: Service[] = [
           a: "Yes: business cards, letterheads, brochures and company profiles. [Confirm whether you also arrange printing.]",
         },
       ],
+    },
+  },
+  {
+    slug: "ai-automation",
+    name: "AI Automation & Agents",
+    pillar: "support",
+    short:
+      "Workflows that run themselves and custom AI agents that draft, sort and follow up, with a person approving anything that matters.",
+    line: "Workflow automation and custom AI agents",
+    features: [
+      "Workflow automation",
+      "Custom AI agents",
+      "GoHighLevel workflows",
+      "Human approval",
+    ],
+    price: "Quoted per project",
+    page: {
+      title: "AI Automation & AI Agent Services for Businesses | Taskkeeper",
+      description:
+        "AI automation and custom AI agents for businesses worldwide: n8n and GoHighLevel workflows, AI chat and lead follow-up agents, document extraction and CRM automation, with human approval built in.",
+      h1: ["AI automation and agents,", "with a person in charge"],
+      sub: "We automate the repetitive steps in your business and build AI agents that draft, sort and follow up, while a person approves anything that matters.",
+      cta: "Talk about automating a task",
+      overview:
+        "Most businesses have tasks that follow the same steps every time: copying enquiries into a CRM, chasing new leads, answering the same questions, pulling data out of documents. We map those steps, automate the ones that are safe to automate, and build custom AI agents for the ones that need judgement. Every agent works only with the tools you allow, keeps a log of what it did, and asks a person before it sends, books or changes anything important.",
+      problems: [
+        "Your team copies the same data between forms, inboxes, sheets and the CRM",
+        "New leads wait hours for a first reply",
+        "The same customer questions come in every day",
+        "Information is stuck in PDFs, invoices and emails",
+        "You tried an AI tool but don’t trust it to act on its own",
+      ],
+      included: [
+        "A process review: which tasks to automate, and which to leave to people",
+        "Workflow automation with n8n",
+        "GoHighLevel workflows, pipelines and webhooks",
+        "Custom AI agents built on the Claude and OpenAI APIs",
+        "AI chat agents for your website or WhatsApp, answering from your own content",
+        "Lead follow-up agents that reply, qualify and hand over to your team",
+        "Document and data extraction into your sheets or CRM",
+        "Internal assistants that answer staff questions from your own documents",
+        "Connecting your CRM, forms, inbox and calendar through their APIs",
+        "Monitoring, fixes and changes after launch",
+      ],
+      features: [
+        "A person approves before an agent sends, books or changes anything important",
+        "Each agent can only use the tools and data you allow",
+        "A log of every action an agent takes",
+        "Tested on real examples from your business before launch",
+        "Spending caps on AI usage",
+        "Handover notes, so your team knows how it works",
+      ],
+      how: "Tell us on a free call which task you want off your plate. We map the steps, agree what the automation or agent will and won’t do, and build a small pilot on real examples. Once it works, we launch it, watch it and adjust it as your business changes.",
+      faq: ai,
     },
   },
 ];

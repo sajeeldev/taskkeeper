@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | Taskkeeper",
   },
   description:
-    "Digital solutions and business support for businesses worldwide: website development, sales outsourcing, lead generation, appointment setting, virtual assistants and customer support.",
+    "Digital solutions and business support for businesses worldwide: website development, sales outsourcing, lead generation, appointment setting, virtual assistants, customer support and AI automation.",
   // Pages set only title, description and alternates.canonical; og/twitter title, description
   // and url follow from those, and the image comes from app/opengraph-image.png.
   openGraph: { siteName: site.name, locale: "en_GB", type: "website" },

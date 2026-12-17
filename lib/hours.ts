@@ -55,7 +55,7 @@ export function teamTime(date: Date, hours: Hours, teamTimeZone: string, localTi
     next,
     /** Minutes since midnight in the UK, for the hours timeline. */
     ukMinutes,
-    /** Team clock minus UK clock, in hours (5 in UK winter, 4 in summer for Karachi). */
+    /** Team clock minus UK clock, in hours (5 in UK winter, 4 in summer for Pakistan). */
     offset: wall(team) - wall(uk),
     /** Visitor's clock minus UK clock, in hours (may be negative or fractional). */
     localOffset,

@@ -141,6 +141,13 @@ const VIZ: Record<string, React.ReactNode> = {
       <span className={`${styles.res} ${styles.ok}`}>Resolved in your helpdesk</span>
     </div>
   ),
+  "ai-automation": (
+    <div className={`${styles.viz} ${styles.chat}`}>
+      <p className={styles.q}>New enquiry: do you ship internationally?</p>
+      <p className={styles.a}>Agent drafted a reply from your FAQ. Waiting for your OK.</p>
+      <span className={`${styles.res} ${styles.ok}`}>Approved, sent and logged in your CRM</span>
+    </div>
+  ),
   "virtual-assistance": (
     <div className={styles.viz}>
       <div className={styles.inbox}>
@@ -179,8 +186,8 @@ const SPANS: Record<Pillar, [number[], number[]]> = {
     [12, 6, 6],
   ],
   support: [
-    [6, 6],
-    [6, 6],
+    [4, 4, 4],
+    [6, 6, 12],
   ],
 };
 

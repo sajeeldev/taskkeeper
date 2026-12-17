@@ -10,7 +10,7 @@ const general = {
   },
   services: {
     q: "What services does Taskkeeper provide?",
-    a: "Web design and development, sales outsourcing, lead generation, appointment setting, virtual assistance, customer support, digital marketing, and branding and graphic design. Use one, or combine them.",
+    a: "Web design and development, sales outsourcing, lead generation, appointment setting, virtual assistance, customer support, AI automation and agents, digital marketing, and branding and graphic design. Use one, or combine them.",
   },
   countries: {
     q: "Which countries do you serve?",
@@ -88,6 +88,30 @@ const support = {
   },
 };
 
+/** Also the FAQ on the AI Automation & Agents service page. */
+export const ai: Qa[] = [
+  {
+    q: "Will the AI act on its own?",
+    a: "Only where you agree it should. By default our agents draft and prepare, and a person approves before anything is sent, booked or changed. Simple rule-based steps, like copying a form into your CRM, can run on their own.",
+  },
+  {
+    q: "Is our data safe?",
+    a: "Each agent only gets access to the systems and data it needs, and every action it takes is logged. Every team member signs an NDA, and we handle personal data under GDPR principles, or the rules of your own market.",
+  },
+  {
+    q: "Can you work with the tools we already use?",
+    a: "Usually, yes. If a tool has an API or webhooks, we can connect it. We also build workflows inside GoHighLevel.",
+  },
+  {
+    q: "What if the AI gets something wrong?",
+    a: "We test each agent on real examples from your business before launch and keep a person approving important actions. The log shows exactly what happened, so mistakes are quick to find and fix.",
+  },
+  {
+    q: "What does it cost to run?",
+    a: "We quote the build up front. AI and automation tools charge for usage, so we estimate the monthly running cost before launch and set spending caps.",
+  },
+];
+
 const web: Qa[] = [
   {
     q: "How long does it take to build a website?",
@@ -145,6 +169,12 @@ export const faqGroups: { id: string; title: [string, string]; lead: string; ite
     title: ["Assistance and", "customer support"],
     lead: "Virtual assistants and customer support for your business.",
     items: Object.values(support),
+  },
+  {
+    id: "ai",
+    title: ["AI automation", "and agents"],
+    lead: "Workflows, custom AI agents and how we keep them safe.",
+    items: ai,
   },
 ];
 

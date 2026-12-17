@@ -62,7 +62,7 @@ touchstonebpo.com was studied for layout and rhythm. No text, brand, images or c
 
 ## 5. Time zones
 
-Facts: the team is in Karachi (PKT, UTC+5, no DST). The Cal.com booking page and the working hours are Monday to Friday, 9am–5pm Europe/London.
+Facts: the team is in Islamabad (PKT, UTC+5, no DST). The Cal.com booking page and the working hours are Monday to Friday, 9am–5pm Europe/London.
 
 - `lib/hours.ts` also returns the visitor's local time and the local equivalent of the working hours, using the browser's own time zone (`Intl`). No location lookup, no permission prompt.
 - Wording: "Monday to Friday, 9am–5pm UK time" stays as the anchor (it matches the booking calendar) and the site adds "that's 2pm–10pm for you" once the browser knows the visitor's zone.
@@ -101,6 +101,6 @@ Pexels, "Close-up of Hands Typing on Laptop Keyboard" by Tech Box Hindi, https:/
 
 - **Positioning** follows the Touchstone BPO model at our size: a remote outsourcing partner for websites, sales and daily operations, organised by service and by industry.
 - **No quotes or plans.** Scope, people and price are agreed on a free consultation, then confirmed in writing. The main button everywhere is "Book a free consultation" (Cal.com); the second is "Send us a message" (`site.contactUrl`, the old `quoteUrl`).
-- **Location** appears only in the footer ("Based in Karachi, Pakistan, working with businesses worldwide"). The example task board, the Karachi clock, photo and timeline row are gone. Hours show on the visitor's clock and in UK time.
+- **Location** appears only in the footer ("Based in Islamabad, Pakistan, working with businesses worldwide"). The example task board, the Karachi clock, photo and timeline row are gone. Hours show on the visitor's clock and in UK time.
 - **Industries** on the home page are six photo cards with a service label. The Industries page shows a picture on every card.
 - **Pictures** now show people (see `Taskkeeper_Image_Prompts.md`, 16 images): studio cut-outs with line icons for the service rows, and real scenes for the industries.

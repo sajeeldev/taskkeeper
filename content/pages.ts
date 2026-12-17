@@ -4,7 +4,7 @@
 export const servicesPage = {
   title: "Services: Websites, Sales Outsourcing & Business Support | Taskkeeper",
   description:
-    "Website development, sales outsourcing, lead generation, appointment setting, virtual assistance, customer support, digital marketing and branding for businesses worldwide.",
+    "Website development, sales outsourcing, lead generation, appointment setting, virtual assistance, customer support, AI automation, digital marketing and branding for businesses worldwide.",
   h1: ["Digital solutions and", "business support"] as [string, string],
   sub: "We help businesses build their online presence, generate new opportunities and streamline daily operations. Use one service, or combine them with one point of contact.",
 };
@@ -164,10 +164,10 @@ export const about = {
   h1: ["About", "Taskkeeper"] as [string, string],
   sub: "Taskkeeper is a business support and digital solutions company. We help businesses manage essential tasks, run more smoothly and build stronger digital foundations.",
   // Draft in the founder’s voice from the brief; the founder should confirm it matches their own reason for starting.
-  founder: "Ehsan ur Rehman",
+  founder: "Ehsan Khattak",
   story:
     "I started Taskkeeper after seeing how many good small businesses lose their evenings to work that isn’t really theirs to do: chasing leads, answering the same emails, fixing a website that never quite works. Larger companies have whole teams for that. Most small ones just have the owner. So we take those tasks off your desk, do them properly and tell you plainly what’s been done.",
-  team: "Taskkeeper brings web development, sales outsourcing, lead generation and virtual assistance together under one service partner. We’re led by Ehsan ur Rehman, Founder & CEO, with a remote team that works with businesses wherever they are, on fixed weekday hours, and take ownership of every task we’re given.",
+  team: "Taskkeeper brings web development, sales outsourcing, lead generation and virtual assistance together under one service partner. We’re led by Ehsan Khattak, Founder & CEO, with a remote team that works with businesses wherever they are, on fixed weekday hours, and take ownership of every task we’re given.",
   mission:
     "To make professional business support accessible, flexible and reliable for businesses of all sizes.",
   vision:
