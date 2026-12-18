@@ -51,10 +51,6 @@ export const costCompare: { inHouse: string; withUs: string }[] = [
     withUs: "Cover arranged by us, so the work carries on",
   },
   {
-    inHouse: "Software seats, equipment and desk space",
-    withUs: "Our remote team works on its own equipment",
-  },
-  {
     inHouse: "Your time spent managing several people or freelancers",
     withUs: "One point of contact for all of it",
   },
