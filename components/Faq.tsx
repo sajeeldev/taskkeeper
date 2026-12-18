@@ -45,7 +45,7 @@ export default function Faq({
           </p>
           {ask && (
             <div className={styles.ask} data-rv style={{ "--d": 2 } as React.CSSProperties}>
-              <p>Still deciding? Ask us anything on a free consultation.</p>
+              <p>Still deciding? Ask us anything on a free workflow review.</p>
               <a className="btn btn-ink" href={site.bookingUrl}>
                 Book a free call <Arrow />
               </a>

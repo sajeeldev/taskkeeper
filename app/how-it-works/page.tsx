@@ -22,7 +22,7 @@ export default function HowItWorks() {
       <PageHero h1={c.h1} sub={c.sub}>
         <div className="cta-row">
           <a className="btn btn-go" href={site.bookingUrl}>
-            Book a free consultation <Arrow />
+            Book a free workflow review <Arrow />
           </a>
           <Link className="btn btn-ghost" href={site.contactUrl}>
             Send us a message
@@ -37,14 +37,36 @@ export default function HowItWorks() {
               From first message <em>to finished work</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
-              Four stages. You always know which one you’re in, and who to talk to.
+              Four stages, for a one-off website or ongoing support. You always know which one
+              you’re in, and who to talk to.
             </p>
           </div>
           <Steps items={c.steps} />
         </div>
       </section>
 
-      <section className={`sec ${styles.soft}`} data-theme="light" aria-labelledby="deal-h">
+      <section className={`sec ${styles.soft}`} data-theme="light" aria-labelledby="month-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="month-h" data-rv>
+              Your first <em>month</em>
+            </h2>
+            <p className="lead" data-rv style={d(1)}>
+              The usual timings for ongoing support. We agree the exact plan with you on the call.
+            </p>
+          </div>
+          <ul className={styles.values}>
+            {c.firstMonth.map((x, i) => (
+              <li key={x.title} data-rv style={d(i)}>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec" data-theme="light" aria-labelledby="deal-h">
         <div className="wrap">
           <h2 id="deal-h" className={styles.h2s} data-rv>
             What to <em>expect</em>

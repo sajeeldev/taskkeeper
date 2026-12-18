@@ -10,7 +10,7 @@ import Faq from "@/components/Faq";
 import Cta from "@/components/Cta";
 import { LiveDot, LiveShortStatus } from "@/components/Clock";
 import { Arrow, Tick, TickBox } from "@/components/icons";
-import { commitments, why, youKeep, weTake, together } from "@/content/home";
+import { commitments, costCompare, method, why, youKeep, weTake, together } from "@/content/home";
 import { industries } from "@/content/pages";
 import { faq } from "@/content/faq";
 import { startingPrices } from "@/content/pricing";
@@ -50,16 +50,16 @@ export default function Home() {
               </span>
             </h1>
             <p className={styles.sub} data-rv style={d(1)}>
-              <b>Your remote team for websites, sales and day-to-day operations.</b> We build your
-              online presence, fill your pipeline and run the admin and customer support, so you can
-              scale without growing your overheads.
+              <b>Spend less running your business, and get the work done faster.</b> We simplify how
+              the work is done, automate what repeats, and our remote team handles the rest: your
+              website, your leads and sales follow-up, your inbox and your customers.
             </p>
             <div className="cta-row" data-rv style={d(2)}>
               <a className="btn btn-go" href={site.bookingUrl}>
-                Book a free consultation <Arrow />
+                Book a free workflow review <Arrow />
               </a>
-              <a className="btn btn-ghost" href="#services">
-                Explore our services
+              <a className="btn btn-ghost" href="#method">
+                See how it works
               </a>
             </div>
             <p className={styles.live} data-rv style={d(3)}>
@@ -80,18 +80,43 @@ export default function Home() {
               ))}
             </ul>
             <a className={styles.whyLink} href={site.bookingUrl}>
-              Book a free consultation <Arrow />
+              Book a free workflow review <Arrow />
             </a>
           </div>
         </div>
       </section>
 
-      {/* Commitments: what a client can count on (in place of company statistics) */}
+      {/* Where your money goes: the hidden costs of hiring, then what a client can count on (no statistics) */}
       <section className={`sec ${styles.promise}`} data-theme="light" aria-labelledby="promise-h">
         <div className="wrap">
-          <h2 id="promise-h" data-rv>
-            What you can <em>count on</em>
-          </h2>
+          <div className="sec-head">
+            <h2 id="promise-h" data-rv>
+              Hiring for it, <em>or handing it over</em>
+            </h2>
+            <p className="lead" data-rv style={d(1)}>
+              A new hire costs more than their salary. Here’s what changes when the work comes to
+              us.
+            </p>
+          </div>
+          <table className={styles.compare} data-rv>
+            <thead>
+              <tr>
+                <th scope="col">Hiring in-house</th>
+                <th scope="col">With Taskkeeper</th>
+              </tr>
+            </thead>
+            <tbody>
+              {costCompare.map((r) => (
+                <tr key={r.inHouse}>
+                  <td>{r.inHouse}</td>
+                  <td>
+                    <Tick />
+                    {r.withUs}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <ul className={styles.promises}>
             {commitments.map((c, i) => (
               <li key={c.title} data-rv style={d(i)}>
@@ -113,7 +138,7 @@ export default function Home() {
             </h2>
             <ScrollWords
               className={styles.say}
-              text="Need a website, qualified leads, booked meetings or reliable admin support? Hand it to us, and get back to running the business."
+              text="Hand us the work that fills your week but doesn’t need you. You keep the decisions, the relationships and your evenings."
             />
           </div>
           <div className={styles.swap}>
@@ -167,8 +192,8 @@ export default function Home() {
               Three needs. <em>One&nbsp;partner.</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
-              Build your online presence, generate new opportunities and get reliable support for
-              the daily work. Use one service, or combine them with one point of contact.
+              Use one service or several. Either way you get one point of contact, one plan and one
+              monthly report, instead of a handful of freelancers to manage.
             </p>
           </div>
           <div className={styles.rows}>
@@ -224,8 +249,8 @@ export default function Home() {
               What’s on <em>your list?</em>
             </h2>
             <p className={`lead ${styles.pickLead}`} data-rv style={d(1)}>
-              Pick what you need help with. We’ll match it to the right services and show what
-              happens next.
+              Tick the jobs taking up your week. We’ll show which service covers each one, and what
+              we’d look at first on a free workflow review.
             </p>
           </PlanBuilder>
         </div>
@@ -239,8 +264,8 @@ export default function Home() {
               Support that fits <em>your industry</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
-              We work where outsourcing helps most: businesses that need more leads, faster replies
-              and less admin. Here’s what we take on in each.
+              The work that slows a business down looks different in every sector. Here’s what we
+              usually take on.
             </p>
           </div>
           <ul className={styles.indCards}>
@@ -269,19 +294,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className={`sec ${styles.how}`} id="how" data-theme="light" aria-labelledby="how-h">
+      {/* The method behind every service: review, simplify, automate, run */}
+      <section
+        className={`sec ${styles.how}`}
+        id="method"
+        data-theme="light"
+        aria-labelledby="how-h"
+      >
         <div className="wrap">
           <div className="sec-head">
             <h2 id="how-h" data-rv>
-              From first message <em>to finished work</em>
+              How we make the work <em>faster</em>
             </h2>
             <p className="lead" data-rv style={d(1)}>
-              Four simple stages, for a one-off website or ongoing support. You always know which
-              stage you’re in, and who to talk to.
+              Before we take anything on, we look at how it’s done. Often the quickest saving is a
+              step nobody needs.
             </p>
           </div>
-          <Steps />
+          <Steps items={method} />
+          <p className={styles.more} data-rv>
+            <Link className="btn btn-ink" href="/how-it-works">
+              How getting started works <Arrow />
+            </Link>
+          </p>
         </div>
       </section>
 

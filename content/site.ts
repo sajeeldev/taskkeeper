@@ -21,7 +21,7 @@ export const site = {
   whatsapp: "",
   bookingUrl: "https://cal.com/taskkeeper/free-call",
   showPricing,
-  /** The second call to action: the contact form. The main one is bookingUrl, a free consultation. */
+  /** The second call to action: the contact form. The main one is bookingUrl, a free workflow review. */
   contactUrl: "/contact",
   hours: {
     label: "Monday to Friday, 9am–5pm UK time",

@@ -3,10 +3,25 @@
 
 export type Qa = { q: string; a: string };
 
+/** Asked on every service page, and in the general group. */
+export const cheaper: Qa = {
+  q: "Is this cheaper than hiring someone?",
+  a: "For most small businesses, yes, because you pay for the hours or the project you need, not for recruitment, training, equipment or cover. On the free workflow review we’ll show you both, so you can decide.",
+};
+
 const general = {
   what: {
     q: "What is Taskkeeper?",
-    a: "A business support and digital solutions company for businesses worldwide. We build websites, find and contact new prospects, and take on day-to-day admin and customer support, delivered by our remote team.",
+    a: "A business support company that lowers what it costs to run a small business and makes the daily work faster. We simplify how the work is done, automate the steps that repeat, and our remote team handles the rest: websites, leads and sales follow-up, admin and customer support.",
+  },
+  cost: {
+    q: "How much does it cost?",
+    a: "It depends on the work. Projects such as websites are priced up front; ongoing support is a monthly fee for the hours we agree. You get a written price after the free workflow review, before anything starts.",
+  },
+  cheaper,
+  start: {
+    q: "Can we start small?",
+    a: "Yes. Many businesses start with one task or a part-time assistant and add more once it’s working.",
   },
   services: {
     q: "What services does Taskkeeper provide?",
@@ -26,11 +41,23 @@ const general = {
   },
   monthly: {
     q: "Do you offer ongoing monthly support?",
-    a: "Yes. Virtual assistance, customer support, sales, lead generation, social media and website maintenance run monthly, on a rolling agreement with [30 days’] notice.",
+    a: "Yes. Virtual assistance, customer support, sales, lead generation, social media and website maintenance run monthly, on a rolling agreement with 30 days’ notice.",
+  },
+  quality: {
+    q: "How do you make sure the work is done well?",
+    a: "Each account has one point of contact who checks the work, a written process for every recurring task, and a regular report you can question.",
+  },
+  away: {
+    q: "What happens if my assistant is away?",
+    a: "We arrange cover, so the work carries on.",
+  },
+  ai: {
+    q: "Do you use AI to do the work?",
+    a: "Where it’s safe and you agree. Repetitive steps can be automated; anything that matters is checked by a person.",
   },
   quote: {
     q: "How do we get started?",
-    a: "Book a free consultation, or send the form on our contact page or an email to info@gotaskkeeper.com. On the call we agree the scope, the people and the price together, then confirm it in writing. We reply to every enquiry within one working day.",
+    a: "Book a free workflow review, or send the form on our contact page or an email to info@gotaskkeeper.com. On the call we look at the tasks taking your time, then agree the scope, the people and the price, and confirm it in writing. We reply to every enquiry within one working day.",
   },
   based: {
     q: "When is your team available?",
@@ -46,6 +73,10 @@ const sales = {
   uk: {
     q: "Can you reach prospects in other countries?",
     a: "Yes. We contact businesses in the markets you sell to, in English, and agree the target countries and calling times with you before we start.",
+  },
+  speed: {
+    q: "How quickly do you follow up new leads?",
+    a: "The same working day, and faster where we’ve set up automated first replies.",
   },
   calling: {
     q: "Can you handle cold calling?",
@@ -65,14 +96,14 @@ const sales = {
   },
   reports: {
     q: "Do you provide daily or weekly reports?",
-    a: "You get regular reports on calls, conversations and meetings booked. [Confirm: weekly as standard, daily on request?]",
+    a: "Yes. You get a report on calls, conversations and meetings booked weekly as standard, or daily on request.",
   },
 };
 
 const support = {
   dedicated: {
     q: "Can I hire a dedicated virtual assistant?",
-    a: "Yes. You get a dedicated assistant who learns how you work. [confirm]",
+    a: "Yes. You get a dedicated assistant who learns how you work.",
   },
   channels: {
     q: "Do you provide email and chat support?",
@@ -80,7 +111,11 @@ const support = {
   },
   hours: {
     q: "Can you work in my time zone?",
-    a: "Our standard hours are Monday to Friday, 9am to 5pm UK time, and the site shows them in your own time zone. [Extended or different hours on request: confirm]",
+    a: "Our standard hours are Monday to Friday, 9am to 5pm UK time. Other hours can be arranged; ask on the call.",
+  },
+  switch: {
+    q: "Can you take over from our current provider?",
+    a: "Yes. We plan the handover with you so nothing is dropped.",
   },
   time: {
     q: "Can you provide part-time or full-time support?",
@@ -115,7 +150,7 @@ export const ai: Qa[] = [
 const web: Qa[] = [
   {
     q: "How long does it take to build a website?",
-    a: "It depends on the size of the site. [Confirm a typical timeline, for example for a five-page business website.]",
+    a: "It depends on the size of the site. A five-page business website usually takes two to four weeks from the content being ready.",
   },
   {
     q: "Do you develop WordPress websites?",
@@ -128,7 +163,7 @@ const web: Qa[] = [
   },
   {
     q: "Do you provide domain and hosting?",
-    a: "[Confirm whether you register domains and provide hosting, or help clients set up their own.]",
+    a: "We can set them up in your name, or work with the domain and hosting you already have.",
   },
   {
     q: "Can you redesign an existing website?",
@@ -136,11 +171,11 @@ const web: Qa[] = [
   },
   {
     q: "Do you provide website maintenance?",
-    a: "Yes, as a monthly service. [Confirm what maintenance includes.]",
+    a: "Yes, as a monthly service: updates, plugin and security updates, backups and small content changes.",
   },
   {
     q: "Will I own my website after completion?",
-    a: "[Confirm ownership terms: who owns the site, content and domain once the final invoice is paid.]",
+    a: "Yes. Once the final invoice is paid, the site, its content and the domain are yours.",
   },
 ];
 
@@ -181,12 +216,14 @@ export const faqGroups: { id: string; title: [string, string]; lead: string; ite
 /** Home FAQ. */
 export const faq: Qa[] = [
   general.what,
+  general.cost,
+  cheaper,
   general.project,
   general.based,
   general.data,
   {
     q: "Do I have to sign a long contract?",
-    a: "No. Monthly services run on a rolling agreement with [30 days’] notice. Projects are agreed up front.",
+    a: "No. Monthly services run on a rolling agreement with 30 days’ notice. Projects are agreed up front.",
   },
   sales.crm,
 ];
@@ -203,5 +240,5 @@ export const pricingFaq: Qa[] = [
     a: "[State this clearly once your tax position is confirmed.]",
   },
   { q: "How do I pay?", a: "[Bank transfer / card: confirm, and deposit terms for projects.]" },
-  { q: "Can I cancel?", a: "Monthly services can be cancelled with [30 days’] notice." },
+  { q: "Can I cancel?", a: "Monthly services can be cancelled with 30 days’ notice." },
 ];

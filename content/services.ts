@@ -10,17 +10,17 @@ export const pillars: { id: Pillar; name: string; text: string }[] = [
   {
     id: "presence",
     name: "Build your online presence",
-    text: "A professional website, a brand that looks the part, and marketing that keeps you visible.",
+    text: "A website that brings in enquiries, a brand that looks the part, and marketing that runs every month without you.",
   },
   {
     id: "growth",
     name: "Generate new opportunities",
-    text: "The right prospects found, called and booked into your calendar.",
+    text: "The right prospects found, called and followed up while they’re interested, then booked into your calendar.",
   },
   {
     id: "support",
     name: "Reliable operational support",
-    text: "The inbox, admin and customer queries handled every working day, and the repetitive work automated.",
+    text: "Your inbox, admin and customer replies handled every working day, and the repetitive steps automated.",
   },
 ];
 
@@ -47,6 +47,8 @@ export type Service = {
     overview: string;
     /** Problems the service solves. */
     problems: string[];
+    /** "Where the saving comes from": how the service lowers cost or saves time. Mechanisms only, no figures. */
+    saves: string[];
     included: string[];
     /** Optional line under the included list. */
     note?: string;
@@ -75,7 +77,7 @@ export const services: Service[] = [
       description:
         "Website design and development for small and growing businesses worldwide: business websites, landing pages, Shopify and WooCommerce stores, redesigns and maintenance.",
       h1: ["A professional website,", "built for your business"],
-      sub: "We create modern, responsive websites that help you establish your online presence, show what you do and turn visitors into enquiries.",
+      sub: "A website that answers your customers’ questions and brings in enquiries, so you spend less time on the phone explaining what you do.",
       cta: "Start your website project",
       overview:
         "We create modern, responsive and user-friendly websites that help businesses establish their online presence, showcase their services and connect with customers. From a five-page business site to an online shop, you get one partner for the build and the upkeep.",
@@ -84,6 +86,11 @@ export const services: Service[] = [
         "Your site looks wrong or is hard to use on a phone",
         "Visitors arrive but don’t get in touch",
         "Nobody has time to keep the site updated",
+      ],
+      saves: [
+        "One partner for the build and the upkeep, so there’s no developer to hire or chase",
+        "Forms, bookings and WhatsApp connected to your inbox or CRM, so enquiries arrive ready to act on",
+        "Updates and fixes handled by us when you ask, not left for a free evening",
       ],
       included: [
         "Business and corporate websites",
@@ -113,7 +120,7 @@ export const services: Service[] = [
         "Basic on-page SEO",
       ],
       tech: ["WordPress", "Elementor", "Shopify", "WooCommerce", "HTML", "CSS", "JavaScript"],
-      how: "Tell us on a free consultation what the site needs to do, agree the scope and price, and we design, build and launch it with you. After launch we can keep it updated.",
+      how: "Tell us on a free workflow review what the site needs to do, agree the scope and price, and we design, build and launch it with you. After launch we can keep it updated.",
       faq: [
         {
           q: "Do you build WordPress websites?",
@@ -133,11 +140,11 @@ export const services: Service[] = [
         },
         {
           q: "How long does it take to build a website?",
-          a: "It depends on the size of the site. [Confirm a typical timeline, for example for a five-page business website.]",
+          a: "It depends on the size of the site. A five-page business website usually takes two to four weeks from the content being ready.",
         },
         {
           q: "Will I own my website after completion?",
-          a: "[Confirm ownership terms: who owns the site, content and domain once the final invoice is paid.]",
+          a: "Yes. Once the final invoice is paid, the site, its content and the domain are yours.",
         },
       ],
     },
@@ -156,7 +163,7 @@ export const services: Service[] = [
       description:
         "Outsourced sales for businesses worldwide: outbound calling, SDR support, follow-ups and pipeline reporting, without building an in-house sales team.",
       h1: ["An extra sales team,", "without the hiring"],
-      sub: "We prospect, call, follow up and keep your pipeline moving, so your team can spend its time closing.",
+      sub: "Callers, follow-up and a working pipeline without hiring a sales team. You pay for the hours and targets we agree, and your team spends its time closing.",
       cta: "Outsource your sales",
       overview:
         "Our sales outsourcing helps you connect with potential customers, develop sales opportunities and keep a consistent prospecting process going, without building an internal sales department.",
@@ -164,6 +171,11 @@ export const services: Service[] = [
         "You’re still doing all your own sales",
         "Your small sales team needs more conversations",
         "You’re testing a new product or a new market",
+      ],
+      saves: [
+        "No recruitment, salary or training for a sales development rep",
+        "Follow-up the same working day, while interest is still warm",
+        "Calls, notes and outcomes logged in your CRM, so nothing lives in someone’s head",
       ],
       included: [
         "B2B outbound sales",
@@ -183,7 +195,7 @@ export const services: Service[] = [
       faq: [
         {
           q: "Do you close deals?",
-          a: "We open conversations and qualify interest, and your team closes. [Or: we can close straightforward sales too. Confirm.]",
+          a: "No. We open conversations and qualify interest, and your team closes.",
         },
         {
           q: "Will you sound like our business?",
@@ -191,7 +203,7 @@ export const services: Service[] = [
         },
         {
           q: "How is it priced?",
-          a: "A monthly fee based on the hours and targets we agree together on a free consultation.",
+          a: "A monthly fee based on the hours and targets we agree together on a free workflow review.",
         },
       ],
     },
@@ -214,7 +226,7 @@ export const services: Service[] = [
       description:
         "B2B lead generation for businesses worldwide: researched, qualified prospect lists that match your ideal customer, delivered to your CRM. No bought lists.",
       h1: ["A steady pipeline", "of the right prospects"],
-      sub: "We research and qualify businesses that match your ideal customer, so your team spends its time on people likely to buy.",
+      sub: "Researched, checked contacts that match your ideal customer, delivered to your CRM, so your sales time goes on conversations, not searching.",
       cta: "Get more qualified leads",
       overview:
         "We help you identify potential customers and build targeted prospect databases to support your sales and marketing. Every lead is researched against criteria you set.",
@@ -222,6 +234,11 @@ export const services: Service[] = [
         "Your sales team spends more time searching than selling",
         "You don’t have a steady flow of new leads",
         "Your contact data is out of date or incomplete",
+      ],
+      saves: [
+        "No bought lists wasting your team’s calling time",
+        "Every contact checked before it reaches you",
+        "Leads arrive organised in the tool you already use",
       ],
       included: [
         "Building your ideal customer profile with you",
@@ -248,7 +265,7 @@ export const services: Service[] = [
         },
         {
           q: "Is it compliant?",
-          a: "We follow the data protection and marketing rules of each market we contact. For UK outreach that means UK GDPR and PECR, including screening numbers against the Corporate Telephone Preference Service. [confirm]",
+          a: "We follow the data protection and marketing rules of each market we contact. For UK outreach that means UK GDPR and PECR, including screening numbers against the Corporate Telephone Preference Service.",
         },
       ],
     },
@@ -266,7 +283,7 @@ export const services: Service[] = [
       description:
         "B2B appointment setting for businesses worldwide: we contact your prospects, qualify interest and book meetings with decision-makers straight into your calendar.",
       h1: ["Qualified meetings,", "booked into your calendar"],
-      sub: "We contact your prospects, have the first conversation, and book meetings with the people who make the decisions.",
+      sub: "We have the first conversation and book qualified meetings into your calendar, so your team only talks to people who’ve already agreed to meet.",
       cta: "Book more meetings",
       overview:
         "We help you get in front of relevant prospects by managing outbound calls, emails and LinkedIn messages, qualifying interest and arranging sales meetings for your team.",
@@ -274,6 +291,11 @@ export const services: Service[] = [
         "Your sales team would rather close than cold call",
         "You need more meetings and less admin",
         "Booked meetings don’t turn up",
+      ],
+      saves: [
+        "Your closers stop spending their hours on cold outreach",
+        "Confirmations and reminders sent, so fewer meetings are missed",
+        "Notes on every prospect before the meeting starts",
       ],
       included: [
         "Cold-call appointment setting",
@@ -312,7 +334,7 @@ export const services: Service[] = [
       description:
         "Remote virtual assistant services for businesses worldwide: inbox, calendar, data entry, research and daily admin. Part-time or full-time.",
       h1: ["A dedicated assistant", "for your daily admin"],
-      sub: "Inbox, calendar, data entry, research, CRM updates. Hand over the tasks that fill your day and get your hours back.",
+      sub: "A dedicated assistant for the inbox, calendar, CRM and research, part-time or full-time, without adding to your payroll.",
       cta: "Hire a virtual assistant",
       overview:
         "A virtual assistant takes on the everyday admin that keeps your business running, from email and scheduling to research and spreadsheets, working in your tools, Monday to Friday.",
@@ -320,6 +342,11 @@ export const services: Service[] = [
         "You’re buried in admin instead of running the business",
         "Your small team has no office support",
         "Emails, files and records keep piling up",
+      ],
+      saves: [
+        "Pay for 20 or 40 hours a week, not a full-time salary plus overheads",
+        "Cover arranged by us when your assistant is away",
+        "Each task written down as a process, so the work doesn’t stop if someone leaves",
       ],
       included: [
         "Administrative assistance",
@@ -338,11 +365,11 @@ export const services: Service[] = [
       faq: [
         {
           q: "Will I work with the same assistant every day?",
-          a: "Yes. You get a dedicated assistant who learns how you work. [confirm]",
+          a: "Yes. You get a dedicated assistant who learns how you work.",
         },
         {
           q: "What if it’s not the right fit?",
-          a: "Tell us and we’ll find a better match. [confirm your replacement policy]",
+          a: "Tell us and we’ll find a better match at no extra cost.",
         },
         {
           q: "How do we stay in touch?",
@@ -364,7 +391,7 @@ export const services: Service[] = [
       description:
         "Outsourced customer support for businesses worldwide: phone, email and live chat, handled in your business name and inside your helpdesk.",
       h1: ["Customer support that feels", "like part of your team"],
-      sub: "We answer your calls, emails and chats during our working hours, so every customer gets a quick, friendly reply.",
+      sub: "Calls, emails and chats answered in your name, quickly and in your tone, without hiring a support team.",
       cta: "Outsource customer support",
       overview:
         "We provide remote customer support to help you respond to enquiries, manage customer requests and keep customers happy, using your business name, your tone and your processes.",
@@ -372,6 +399,11 @@ export const services: Service[] = [
         "The owner still answers every call",
         "Your team is falling behind on the support inbox",
         "You need extra cover at busy times",
+      ],
+      saves: [
+        "The owner stops answering every call",
+        "Common questions answered from a shared knowledge base, so replies get faster over time",
+        "Repeat questions handed to an AI agent where it’s safe, with a person checking",
       ],
       included: [
         "Inbound call support",
@@ -393,7 +425,7 @@ export const services: Service[] = [
         },
         {
           q: "What hours do you cover?",
-          a: "Monday to Friday, 9am–5pm UK time. The site shows these hours in your own time zone. [Extended or different hours on request: confirm]",
+          a: "Monday to Friday, 9am–5pm UK time. Other hours can be arranged; ask on the call.",
         },
         {
           q: "How do you learn our products?",
@@ -416,7 +448,7 @@ export const services: Service[] = [
       description:
         "Digital marketing for small businesses worldwide: social media management, content, email newsletters, Google Business Profile and SEO foundations.",
       h1: ["Stay visible online,", "without the daily effort"],
-      sub: "We plan, create and publish your social posts, newsletters and website updates, so your business keeps showing up where customers look.",
+      sub: "Your social posts, newsletter and Google Business Profile kept up every month, without a marketing hire.",
       cta: "Grow your online presence",
       overview:
         "Consistent marketing takes time most small teams don’t have. We look after your social media, email newsletters, Google Business Profile and website content, and report on what we’ve done each month.",
@@ -424,6 +456,11 @@ export const services: Service[] = [
         "Your social media goes quiet for weeks at a time",
         "Nobody has time to write the newsletter",
         "Your Google Business Profile and website are out of date",
+      ],
+      saves: [
+        "One monthly plan instead of a freelancer for each channel",
+        "Content planned a month ahead and approved by you in one go",
+        "A monthly report on what was published",
       ],
       included: [
         "Social media management",
@@ -448,7 +485,7 @@ export const services: Service[] = [
         },
         {
           q: "How much does social media management cost?",
-          a: "It depends on the platforms and how often you post. We agree it on a free consultation. [Confirm what’s included: platforms and posts per month.]",
+          a: "It depends on the platforms and how often you post. We agree the platforms and posts per month with you on a free workflow review.",
         },
       ],
     },
@@ -467,7 +504,7 @@ export const services: Service[] = [
       description:
         "Branding and graphic design for businesses worldwide: logo design, brand identity, business cards, brochures, presentations and social media graphics.",
       h1: ["A brand that looks", "as good as your work"],
-      sub: "From your logo to your brochures and social posts, we design the pieces that make your business look consistent and professional.",
+      sub: "A logo and a set of templates your team can reuse, so every new flyer, post and proposal doesn’t start from scratch.",
       cta: "Build your brand",
       overview:
         "We design logos, brand identities and the everyday materials your business needs, so everything from your business card to your social posts looks like it belongs together.",
@@ -475,6 +512,11 @@ export const services: Service[] = [
         "You don’t have a logo, or it no longer fits your business",
         "Your materials all look different from each other",
         "You need marketing designs quickly, without hiring a designer",
+      ],
+      saves: [
+        "Reusable templates for your everyday posts and documents",
+        "One designer who already knows your brand",
+        "Files organised and handed over, so you can find them later",
       ],
       included: [
         "Logo design",
@@ -493,15 +535,15 @@ export const services: Service[] = [
       faq: [
         {
           q: "How much does a logo cost?",
-          a: "It depends on what you need, from a single logo to a full brand identity. We agree it on a free consultation.",
+          a: "It depends on what you need, from a single logo to a full brand identity. We agree it on a free workflow review.",
         },
         {
           q: "What files do I get?",
-          a: "[Confirm the file formats you hand over and who owns the final designs.]",
+          a: "Print and web files (PDF, PNG and SVG), and full ownership of the final designs once paid.",
         },
         {
           q: "Can you design for print?",
-          a: "Yes: business cards, letterheads, brochures and company profiles. [Confirm whether you also arrange printing.]",
+          a: "Yes: business cards, letterheads, brochures and company profiles. We prepare print-ready files; you arrange the printing.",
         },
       ],
     },
@@ -528,13 +570,18 @@ export const services: Service[] = [
       sub: "We automate the repetitive steps in your business and build AI agents that draft, sort and follow up, while a person approves anything that matters.",
       cta: "Talk about automating a task",
       overview:
-        "Most businesses have tasks that follow the same steps every time: copying enquiries into a CRM, chasing new leads, answering the same questions, pulling data out of documents. We map those steps, automate the ones that are safe to automate, and build custom AI agents for the ones that need judgement. Every agent works only with the tools you allow, keeps a log of what it did, and asks a person before it sends, books or changes anything important.",
+        "Most businesses have tasks that follow the same steps every time: copying enquiries into a CRM, chasing new leads, answering the same questions, pulling data out of documents. We map those steps, automate the ones that are safe to automate, and build custom AI agents for the ones that need judgement. Every agent works only with the tools you allow, keeps a log of what it did, and asks a person before it sends, books or changes anything important. We start with the task that costs you the most time, so the first automation pays for itself sooner.",
       problems: [
         "Your team copies the same data between forms, inboxes, sheets and the CRM",
         "New leads wait hours for a first reply",
         "The same customer questions come in every day",
         "Information is stuck in PDFs, invoices and emails",
         "You tried an AI tool but don’t trust it to act on its own",
+      ],
+      saves: [
+        "Steps that took minutes now run in seconds, the same way every time",
+        "Leads answered while they’re still on your website",
+        "Your team stops copying data between tools",
       ],
       included: [
         "A process review: which tasks to automate, and which to leave to people",

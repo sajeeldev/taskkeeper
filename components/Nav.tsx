@@ -127,7 +127,7 @@ export default function Nav() {
                 ))}
                 <p className={styles.all}>
                   <Link href="/services">All services</Link>
-                  <a href={site.bookingUrl}>Not sure? Book a free consultation</a>
+                  <a href={site.bookingUrl}>Not sure? Book a free workflow review</a>
                 </p>
               </div>
             </li>
@@ -184,7 +184,7 @@ export default function Nav() {
             ))}
           </ul>
           <a className="btn btn-go" href={site.bookingUrl}>
-            Book a free consultation
+            Book a free workflow review
           </a>
           <Link className="btn btn-ghost" href={site.contactUrl}>
             Send us a message

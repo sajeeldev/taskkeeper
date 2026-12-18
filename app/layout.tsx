@@ -20,11 +20,11 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Taskkeeper | Website Development, Sales Outsourcing & Remote Business Support",
+    default: "Taskkeeper | Outsourced Business Support, Sales & Automation",
     template: "%s | Taskkeeper",
   },
   description:
-    "Digital solutions and business support for businesses worldwide: website development, sales outsourcing, lead generation, appointment setting, virtual assistants, customer support and AI automation.",
+    "Lower your running costs with a remote team and automation: websites, lead generation, sales outsourcing, virtual assistants and customer support for small businesses worldwide.",
   // Pages set only title, description and alternates.canonical; og/twitter title, description
   // and url follow from those, and the image comes from app/opengraph-image.png.
   openGraph: { siteName: site.name, locale: "en_GB", type: "website" },

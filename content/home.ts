@@ -1,16 +1,44 @@
 // Home page lists: why card, commitments, handover, plan builder tasks, steps (also used on service pages).
 
-/** Hero card. Only promises the rest of the site already makes. */
+/** Hero card. Cost and speed first, then trust. Only promises the rest of the site already makes. */
 export const why = [
+  "Pay for the work you need, not a full-time hire",
+  "No recruitment, training or cover to arrange",
+  "Repetitive steps automated, with a person in charge",
   "One point of contact for everything",
   "A reply within one working day",
-  "A free consultation to plan it together",
-  "Start small, scale up or down",
-  "No long contracts",
-  "NDAs on every account",
+  "Month to month, NDAs on every account",
 ];
 
-/** Commitments band: what a client can count on, in place of the usual company statistics. */
+/** "Where your money goes": the hidden costs of hiring in-house, next to how we handle each one. No figures. */
+export const costCompare: { inHouse: string; withUs: string }[] = [
+  {
+    inHouse: "A full-time salary, even when the work is part-time",
+    withUs: "Pay for the hours or the project we agree",
+  },
+  {
+    inHouse: "Recruitment, interviews and notice periods",
+    withUs: "We find, train and manage the people",
+  },
+  {
+    inHouse: "Weeks of training on your tools and processes",
+    withUs: "We learn your tools, then write the process down",
+  },
+  {
+    inHouse: "Cover for holidays, sickness and leavers",
+    withUs: "Cover arranged by us, so the work carries on",
+  },
+  {
+    inHouse: "Software seats, equipment and desk space",
+    withUs: "Our remote team works on its own equipment",
+  },
+  {
+    inHouse: "Your time spent managing several people or freelancers",
+    withUs: "One point of contact for all of it",
+  },
+];
+
+/** Small facts under the comparison: what a client can count on, in place of company statistics. */
 export const commitments = [
   {
     big: "1 day",
@@ -19,18 +47,38 @@ export const commitments = [
   },
   {
     big: "Free",
-    title: "Consultation",
-    text: "We agree the scope, people and price together on a call. No obligation.",
+    title: "Workflow review",
+    text: "We look at your work and agree the scope and price with you. No obligation.",
   },
-  {
-    big: "Mon–Fri",
-    title: "Working hours",
-    text: "9am–5pm UK time.",
-  },
+  { big: "Mon–Fri", title: "Working hours", text: "9am–5pm UK time." },
   {
     big: "Monthly",
     title: "No lock-in",
     text: "Ongoing work runs month to month. Projects are agreed up front.",
+  },
+];
+
+/** The method behind every service (home "How we make the work faster"). */
+export const method = [
+  {
+    title: "Review",
+    text: "We look at the work as it’s done today: the steps, the tools and the hours it takes.",
+    chip: "Free workflow review",
+  },
+  {
+    title: "Simplify",
+    text: "We cut the steps nobody needs and agree a clear process with you, written down.",
+    chip: "Fewer steps",
+  },
+  {
+    title: "Automate",
+    text: "Steps that repeat run on their own, like new enquiries copied into your CRM and answered straight away. A person approves anything that matters.",
+    chip: "A person in charge",
+  },
+  {
+    title: "Run",
+    text: "Our team handles the rest every working day, inside your tools, and reports on what’s done.",
+    chip: "One point of contact",
   },
 ];
 
@@ -46,7 +94,7 @@ export const together = [
   },
   {
     title: "Clear updates",
-    text: "Regular notes on what’s done and what’s next, so nothing comes as a surprise.",
+    text: "A short report on what’s done, what’s next and where time was saved.",
   },
   {
     title: "Set working hours",
@@ -70,6 +118,7 @@ export const weTake = [
   "Booking meetings into your calendar",
   "The support inbox and helpdesk",
   "Inbox, calendar and CRM upkeep",
+  "Repeating tasks we can automate",
 ];
 
 /** Plan builder chips: each task maps to a service slug in content/services.ts. */
@@ -88,27 +137,30 @@ export const planTasks: { label: string; service: string; on?: boolean }[] = [
   { label: "Research and documents", service: "virtual-assistance" },
   { label: "Social media and newsletters", service: "digital-marketing" },
   { label: "A logo or brand refresh", service: "branding-graphic-design" },
+  { label: "Repetitive data entry", service: "ai-automation" },
+  { label: "Answering the same questions", service: "ai-automation" },
 ];
 
+/** Getting started (home copy for service pages; /how-it-works has a longer version in content/pages.ts). */
 export const steps = [
   {
-    title: "Book a free consultation",
-    text: "Tell us what’s taking up your time and what success looks like. We’ll be honest about whether we can help.",
+    title: "Book a free workflow review",
+    text: "Tell us which tasks are taking up your time. We look at how they’re done today and say honestly whether we can help.",
     chip: "Free, no obligation",
   },
   {
-    title: "Plan it together",
-    text: "On the call we agree the scope, the people, the start date and the price, then confirm it in writing.",
+    title: "Get a plan and a price",
+    text: "We agree what we’ll cut, automate and take on, the people, the start date and the price, then confirm it in writing.",
     chip: "Agreed with you",
   },
   {
-    title: "We get to work",
-    text: "We learn your business and tone of voice, agree access to your tools, then start on your project or tasks.",
+    title: "We set it up",
+    text: "We learn your business and tone, get access to your tools, write the process down and automate the steps that repeat.",
     chip: "Your tools, your tone",
   },
   {
-    title: "Review and grow",
-    text: "Review progress, share feedback and scale your support up or down as your business changes.",
+    title: "We run it and report",
+    text: "We handle the work every working day, report on what’s done and scale it up or down as your business changes.",
     chip: "One point of contact",
   },
 ];

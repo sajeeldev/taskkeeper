@@ -9,6 +9,7 @@ import Cta from "@/components/Cta";
 import JsonLd from "@/components/JsonLd";
 import { Arrow, Tick } from "@/components/icons";
 import { services } from "@/content/services";
+import { cheaper } from "@/content/faq";
 import { site } from "@/content/site";
 import styles from "@/app/inner.module.css";
 
@@ -59,7 +60,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             {p.cta} <Arrow />
           </Link>
           <a className="btn btn-ghost" href={site.bookingUrl}>
-            Book a free consultation
+            Book a free workflow review
           </a>
         </div>
       </PageHero>
@@ -80,6 +81,17 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           <ul className={styles.probs}>
             {p.problems.map((x, i) => (
               <li key={x} data-rv style={d(i)}>
+                {x}
+              </li>
+            ))}
+          </ul>
+          <h3 className={`${styles.kicker} ${styles.kickerGap}`} data-rv>
+            Where the saving comes from
+          </h3>
+          <ul className={`${styles.probs} ${styles.saves}`}>
+            {p.saves.map((x, i) => (
+              <li key={x} data-rv style={d(i)}>
+                <Tick />
                 {x}
               </li>
             ))}
@@ -131,8 +143,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
                 </ul>
                 {p.tech && (
                   <p className={styles.note}>
-                    Platforms and tools: <b>{p.tech.join(", ")}</b>. [Confirm the platforms you
-                    support.]
+                    Platforms and tools: <b>{p.tech.join(", ")}</b>.
                   </p>
                 )}
               </div>
@@ -149,14 +160,14 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             </h2>
             <p className="lead" data-rv style={d(1)}>
               {p.how ??
-                "Four simple stages, from your first message to regular reviews. You always know which stage you’re in, and who to talk to."}
+                "Four stages, from a free workflow review to regular reports. You always know which stage you’re in, and who to talk to."}
             </p>
           </div>
           <Steps />
         </div>
       </section>
 
-      <Faq items={p.faq} />
+      <Faq items={[...p.faq, cheaper]} />
 
       <section className="sec" data-theme="light" aria-labelledby="more-h">
         <div className="wrap">

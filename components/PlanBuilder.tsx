@@ -21,7 +21,7 @@ export default function PlanBuilder({ children }: { children: React.ReactNode })
   // Cal.com fills its "Additional notes" field from ?notes=.
   const booking = `${site.bookingUrl}?notes=${encodeURIComponent(message)}`;
   const whatsapp = whatsappUrl(message);
-  const subject = `Free consultation${picked.length ? `: ${names}` : ""}`;
+  const subject = `Free workflow review${picked.length ? `: ${names}` : ""}`;
   const mail = `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
   // The contact form preselects the first chosen service.
   const form = picked.length ? `${site.contactUrl}?service=${picked[0].slug}` : site.contactUrl;
@@ -77,7 +77,7 @@ export default function PlanBuilder({ children }: { children: React.ReactNode })
         </div>
         <dl className={styles.dl}>
           <dt>First step</dt>
-          <dd>A free consultation</dd>
+          <dd>A free workflow review</dd>
           <dt>Contact</dt>
           <dd>One named point of contact</dd>
           <dt>Hours</dt>

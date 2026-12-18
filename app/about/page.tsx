@@ -72,6 +72,17 @@ export default function About() {
         </div>
       </section>
 
+      <section className="sec" data-theme="light" aria-labelledby="remote-h">
+        <div className="wrap">
+          <h2 id="remote-h" className={styles.h2s} data-rv>
+            Why we work <em>remotely</em>
+          </h2>
+          <p className={styles.big} data-rv style={{ "--d": 1 } as React.CSSProperties}>
+            {c.remote}
+          </p>
+        </div>
+      </section>
+
       <Cta />
     </>
   );

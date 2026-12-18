@@ -30,7 +30,7 @@ export default function Industries() {
       >
         <div className="cta-row">
           <a className="btn btn-go" href={site.bookingUrl}>
-            Book a free consultation <Arrow />
+            Book a free workflow review <Arrow />
           </a>
           <Link className="btn btn-ghost" href={site.contactUrl}>
             Send us a message

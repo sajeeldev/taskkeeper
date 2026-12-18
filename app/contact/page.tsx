@@ -23,13 +23,13 @@ export default function Contact() {
         <div className={`wrap ${styles.contact}`}>
           <div className={styles.reach}>
             <div className={`dark ${styles.book}`} data-rv>
-              <h2>Book a free consultation</h2>
+              <h2>Book a free workflow review</h2>
               <p>
-                Pick a time that suits you. We’ll talk through what you need and agree the scope,
-                people and price together.
+                Pick a time that suits you. We’ll look at the tasks taking your time and show what
+                we’d cut, automate and take on, and what it would cost.
               </p>
               <a className="btn btn-go" href={site.bookingUrl}>
-                Book a free consultation <Arrow />
+                Book a free workflow review <Arrow />
               </a>
               {whatsapp && (
                 <a className="btn btn-ghost" href={whatsapp}>
@@ -56,6 +56,12 @@ export default function Contact() {
           <div data-rv style={{ "--d": 1 } as React.CSSProperties}>
             <h2 className={`${styles.h3} ${styles.formH}`}>Send us a message</h2>
             <ContactForm />
+            <h3 className={`${styles.h3} ${styles.nextH}`}>What happens next</h3>
+            <ol className={styles.next}>
+              {c.next.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

@@ -84,6 +84,27 @@
   font-weight: 500;
   color: var(--muted);
 }
+.kickerGap {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+.probs.saves li {
+  background: #effaf2;
+  border-color: #cdeed6;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.saves svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .probs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -193,7 +214,7 @@
 }
 .values {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 16px;
 }
 .values li {
@@ -205,6 +226,26 @@
 .values p {
   margin-top: 10px;
   color: var(--muted);
+}
+.values .links {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+.nextH {
+  margin-top: 40px;
+}
+.next {
+  margin-top: 12px;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+.next li::marker {
+  color: var(--navy);
+  font-weight: 600;
 }
 
 .mv {

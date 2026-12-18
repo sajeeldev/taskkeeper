@@ -5,7 +5,7 @@ import styles from "./Cta.module.css";
 
 /** Closing call-to-action band: the ask on the left, how to reach us on the right. Service pages pass their own contact-form button. */
 export default function Cta({
-  label = "Book a free consultation",
+  label = "Book a free workflow review",
   href = site.bookingUrl,
 }: {
   label?: string;
@@ -21,11 +21,11 @@ export default function Cta({
       <div className={`wrap ${styles.grid}`}>
         <div>
           <h2 id="cta-h" data-rv>
-            Ready to move <em>forward?</em>
+            Find out what you could <em>hand over</em>
           </h2>
           <p className="lead" data-rv style={{ "--d": 1 } as React.CSSProperties}>
-            Tell us what’s taking up your time. On a free consultation we’ll plan the right support
-            with you. No obligation, no long contracts.
+            Book a free workflow review. We’ll look at the tasks taking your time and show you what
+            we’d cut, automate and take on, and what it would cost. No obligation.
           </p>
           <div className="cta-row" data-rv style={{ "--d": 2 } as React.CSSProperties}>
             <Link className="btn btn-go" href={href}>
@@ -37,7 +37,7 @@ export default function Cta({
               </Link>
             ) : (
               <a className="btn btn-ghost" href={site.bookingUrl}>
-                Book a free consultation
+                Book a free workflow review
               </a>
             )}
           </div>
