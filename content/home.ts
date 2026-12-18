@@ -1,20 +1,42 @@
 // Home page lists: why card, commitments, handover, plan builder tasks, steps (also used on service pages).
 
-/** Hero card. Cost and speed first, then trust. Only promises the rest of the site already makes. */
+/** Hero card: business outcomes first (owner's wording, 19 Dec 2026). Part-time and full-time support are both offered. */
 export const why = [
-  "Pay for the work you need, not a full-time hire",
-  "No recruitment, training or cover to arrange",
-  "Repetitive steps automated, with a person in charge",
-  "One point of contact for everything",
-  "A reply within one working day",
-  "Month to month, NDAs on every account",
+  {
+    title: "Lower operating costs",
+    text: "Reduce staffing expenses without compromising on quality.",
+  },
+  {
+    title: "No hiring headaches",
+    text: "Skip recruitment, onboarding, training and employee management.",
+  },
+  {
+    title: "Flexible business support",
+    text: "Get the right people and services as your business needs change.",
+  },
+  {
+    title: "Focus on what matters",
+    text: "Spend less time managing routine operations and more time growing your business.",
+  },
+  {
+    title: "A reliable outsourcing partner",
+    text: "A dedicated team that understands your business goals.",
+  },
+  {
+    title: "Built around your business",
+    text: "Practical, scalable support without long-term commitments.",
+  },
 ];
+
+/** Under the hero card. */
+export const promise =
+  "We take the pressure of everyday operations off your shoulders, so you save time, control costs and focus on growing your business.";
 
 /** "Where your money goes": the hidden costs of hiring in-house, next to how we handle each one. No figures. */
 export const costCompare: { inHouse: string; withUs: string }[] = [
   {
-    inHouse: "A full-time salary, even when the work is part-time",
-    withUs: "Pay for the hours or the project we agree",
+    inHouse: "Salary, payroll taxes and benefits on top",
+    withUs: "One monthly fee for part-time or full-time support",
   },
   {
     inHouse: "Recruitment, interviews and notice periods",

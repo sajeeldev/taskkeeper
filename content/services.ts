@@ -344,7 +344,7 @@ export const services: Service[] = [
         "Emails, files and records keep piling up",
       ],
       saves: [
-        "Pay for 20 or 40 hours a week, not a full-time salary plus overheads",
+        "Part-time or full-time for one monthly fee, with no payroll, benefits or office costs",
         "Cover arranged by us when your assistant is away",
         "Each task written down as a process, so the work doesn’t stop if someone leaves",
       ],

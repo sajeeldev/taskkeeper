@@ -10,7 +10,16 @@ import Faq from "@/components/Faq";
 import Cta from "@/components/Cta";
 import { LiveDot, LiveShortStatus } from "@/components/Clock";
 import { Arrow, Tick, TickBox } from "@/components/icons";
-import { commitments, costCompare, method, why, youKeep, weTake, together } from "@/content/home";
+import {
+  commitments,
+  costCompare,
+  method,
+  promise,
+  why,
+  youKeep,
+  weTake,
+  together,
+} from "@/content/home";
 import { industries } from "@/content/pages";
 import { faq } from "@/content/faq";
 import { startingPrices } from "@/content/pricing";
@@ -73,12 +82,18 @@ export default function Home() {
             <h2>Why Taskkeeper</h2>
             <ul>
               {why.map((x) => (
-                <li key={x}>
+                <li key={x.title}>
                   <Tick />
-                  {x}
+                  <span>
+                    <b>{x.title}</b>
+                    {x.text}
+                  </span>
                 </li>
               ))}
             </ul>
+            <p className={styles.promiseLine}>
+              <b>Our promise:</b> {promise}
+            </p>
             <a className={styles.whyLink} href={site.bookingUrl}>
               Book a free workflow review <Arrow />
             </a>

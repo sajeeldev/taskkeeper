@@ -1,6 +1,6 @@
 /* A plain full-width bar: wordmark, links, one action. Colours follow the section under it. */
 .nav {
-  --edge: max(var(--pad), calc((100% - 1240px) / 2));
+  --edge: max(var(--pad), calc((100% - 1320px) / 2));
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
@@ -14,7 +14,7 @@
   pointer-events: auto;
 }
 .panel {
-  width: min(100% - 2 * var(--pad), 1240px);
+  width: min(100% - 2 * var(--pad), 1320px);
 }
 .bar {
   position: relative;

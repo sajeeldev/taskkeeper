@@ -90,7 +90,7 @@ ul {
 }
 
 .wrap {
-  width: min(100% - 2 * var(--pad), 1240px);
+  width: min(100% - 2 * var(--pad), 1320px);
   margin-inline: auto;
 }
 /* Keeps glow pseudo-elements from causing sideways scroll. */

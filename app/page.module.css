@@ -2,7 +2,11 @@
 
 /* hero: clip under a navy scrim, text left, "why" card right */
 .hero {
-  padding-block: clamp(128px, 13vw, 176px) clamp(72px, 8vw, 112px);
+  /* Fills the first screen, so no strip of the next section shows under it. */
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-block: clamp(112px, 11vw, 144px) clamp(56px, 6vw, 88px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -28,12 +32,17 @@
 }
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.35fr 0.75fr;
-  gap: clamp(32px, 5vw, 80px);
-  align-items: end;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 4.5vw, 72px);
+  align-items: center;
+}
+/* Smaller than the site h1 so each half of the tagline stays on one line beside the card. */
+.hero h1 {
+  font-size: clamp(3.1rem, 7vw, 7.5rem);
 }
 .hero h1 span {
   display: block;
+  white-space: nowrap;
 }
 .hero h1 em {
   color: var(--green-hi);
@@ -73,12 +82,40 @@
   letter-spacing: -0.02em;
   margin-bottom: 14px;
 }
+/* six points as two columns of three, so the card stays short */
+.why ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+}
 .why li {
   display: flex;
   gap: 12px;
-  align-items: center;
-  padding: 9px 0;
+  align-items: flex-start;
+  padding: 7px 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--nmuted);
+}
+.why li svg {
+  margin-top: 3px;
+}
+.why li b {
+  display: block;
   font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ntext);
+}
+.promiseLine {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--nline);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--nmuted);
+}
+.promiseLine b {
+  color: var(--ntext);
 }
 .why li svg,
 .rowText li svg {
@@ -322,6 +359,9 @@
   }
 }
 @media (max-width: 600px) {
+  .why ul {
+    grid-template-columns: 1fr;
+  }
   .promises,
   .indCards {
     grid-template-columns: 1fr;
