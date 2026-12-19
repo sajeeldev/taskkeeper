@@ -81,7 +81,6 @@ export const roles: Role[] = [
       "Excellent written and spoken English",
       "Polite, patient and clear with customers",
       "Available Monday to Friday, 9am–5pm UK time",
-      "Your own laptop or PC, a stable internet connection and backup power",
       "A quiet place to work and a headset with a microphone",
     ],
     nice: [
