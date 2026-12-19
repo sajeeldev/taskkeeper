@@ -11,6 +11,7 @@ const pages = [
   "/industries",
   "/how-it-works",
   "/about",
+  "/careers",
   "/faq",
   "/contact",
   "/privacy",

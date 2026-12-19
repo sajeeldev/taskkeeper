@@ -34,6 +34,7 @@ Vercel project → **Settings** → **Environment Variables**. Add for **Product
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key | Optional, with the secret. Read at build time |
 | `TURNSTILE_SECRET_KEY` | Turnstile secret key | Optional, with the site key. Mark **Sensitive** |
 | `CONTACT_TO` | `info@gotaskkeeper.com` | Optional (this is the default) |
+| `CAREERS_TO` | `careers@gotaskkeeper.com` | Optional. Where /careers applications (with the CV attached) go |
 | `CONTACT_FROM` | `Taskkeeper website <website@gotaskkeeper.com>` | Optional (this is the default) |
 
 Never put these keys in the repo, committed files or chat messages.

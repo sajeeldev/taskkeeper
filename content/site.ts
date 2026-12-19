@@ -17,6 +17,8 @@ export const site = {
   summary: "Digital solutions and business support for businesses worldwide.",
   url: "https://gotaskkeeper.com",
   email: "info@gotaskkeeper.com",
+  /** Job applications from /careers go here (CAREERS_TO overrides it). */
+  careersEmail: "careers@gotaskkeeper.com",
   // Digits only with country code, no "+" or spaces, e.g. "447700900123". Empty hides WhatsApp links.
   whatsapp: "",
   bookingUrl: "https://cal.com/taskkeeper/free-call",
@@ -40,6 +42,7 @@ export const site = {
     { label: "Industries", href: "/industries" },
     { label: "About", href: "/about" },
     ...pricingLink,
+    { label: "Careers", href: "/careers" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ] as Link[],
@@ -55,6 +58,7 @@ export const site = {
     { label: "How it works", href: "/how-it-works" },
     ...pricingLink,
     { label: "About", href: "/about" },
+    { label: "Careers", href: "/careers" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
   ] as Link[],

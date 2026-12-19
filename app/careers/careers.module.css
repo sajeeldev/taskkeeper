@@ -1,0 +1,23 @@
+.role {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+.role h3 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+}
+.role h4 {
+  margin-bottom: 14px;
+}
+.meta {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.role :global(.btn) {
+  justify-self: start;
+}
+/* The step numbers are in the headings, so the list's own markers would repeat them. */
+.steps {
+  list-style: none;
+  padding: 0;
+}

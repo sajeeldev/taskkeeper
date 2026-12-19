@@ -26,6 +26,7 @@
 }
 .form label {
   display: grid;
+  align-content: start;
   gap: 8px;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -37,6 +38,7 @@
 .form input[type="text"],
 .form input[type="email"],
 .form input[type="tel"],
+.form input[type="url"],
 .form select,
 .form textarea {
   width: 100%;
@@ -47,6 +49,10 @@
   border-radius: 12px;
   border: 1px solid #c9d1e0;
   background: #fff;
+}
+.form small {
+  font-weight: 400;
+  color: var(--muted);
 }
 .form textarea {
   resize: vertical;
@@ -144,4 +150,157 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* CV drop zone on the careers apply form (components/ApplyForm.tsx). */
+.field {
+  display: grid;
+  gap: 8px;
+}
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 20px;
+  border: 1.5px dashed #b9c3d6;
+  border-radius: 16px;
+  background: var(--soft);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop:hover,
+.drop.over {
+  border-color: var(--blue);
+  background: #eef3ff;
+}
+.drop:has(input:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.drop.has {
+  border-style: solid;
+  border-color: var(--green);
+  background: #f0fbf3;
+}
+.drop.bad {
+  border-color: #c0392b;
+  background: #fdf3f2;
+}
+.dropIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--navy);
+}
+.has .dropIcon {
+  color: var(--green);
+}
+.bad .dropIcon {
+  color: #c0392b;
+}
+.dropIcon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dropText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.dropText b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dropText u {
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+.dropText span {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+/* Sits above the full-size file input so it gets the click. */
+.dropRemove {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  flex: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+.dropRemove:hover {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+.dropRemove:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.form .fieldError {
+  color: #c0392b;
+  font-size: 0.875rem;
+}
+@media (max-width: 520px) {
+  .drop {
+    gap: 12px;
+    padding: 16px 14px;
+  }
+  .dropIcon {
+    width: 40px;
+    height: 40px;
+  }
+  .replace {
+    display: none;
+  }
+}
+
+/* Inline errors (components/useFieldErrors.ts) instead of the browser's bubbles. */
+.form [aria-invalid="true"]:not([type="checkbox"]):not([type="file"]) {
+  border-color: #c0392b;
+  background: #fffafa;
+}
+.form .consent {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+  cursor: pointer;
+}
+.form .consent:has(input[aria-invalid="true"]) {
+  border-color: #c0392b;
+  background: #fdf3f2;
+}
+.consent input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }

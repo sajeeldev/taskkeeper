@@ -3,6 +3,7 @@
 // Other methods get Next's automatic 405.
 
 import { validate } from "@/lib/contact";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { site } from "@/content/site";
 
 const json = (body: { ok: boolean; error?: string }, status = 200) =>
@@ -33,25 +34,9 @@ export async function POST(request: Request) {
   }
 
   if (TURNSTILE_SECRET_KEY) {
-    try {
-      const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-        method: "POST",
-        body: new URLSearchParams({
-          secret: TURNSTILE_SECRET_KEY,
-          response: e.token,
-          // Vercel sets x-real-ip to the visitor's address.
-          remoteip: request.headers.get("x-real-ip") ?? "",
-        }),
-      });
-      const result = (await check.json()) as { success?: boolean; "error-codes"?: string[] };
-      if (!result.success) {
-        console.warn("contact: turnstile rejected", result["error-codes"]);
-        return json({ ok: false, error: "The spam check didn’t pass." }, 403);
-      }
-    } catch (err) {
-      console.error("contact: turnstile request failed", err);
-      return json({ ok: false, error: "The spam check couldn’t run." }, 502);
-    }
+    const check = await verifyTurnstile(TURNSTILE_SECRET_KEY, e.token, request, "contact");
+    if (check === "rejected") return json({ ok: false, error: "The spam check didn’t pass." }, 403);
+    if (check === "error") return json({ ok: false, error: "The spam check couldn’t run." }, 502);
   }
 
   const text = [
